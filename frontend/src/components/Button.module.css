@@ -1,0 +1,86 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  font-family: var(--font-family);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-button-line);
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+/* ── 크기 ── */
+.large {
+  height: var(--button-height-lg);
+  padding: 0 var(--spacing-2xl);
+}
+
+.medium {
+  height: var(--button-height-md);
+  padding: 0 var(--spacing-xl);
+}
+
+/* ── 모양 ──
+   눌림: 실제로 누를 때(:active)와 확인용 페이지(data-state="pressed") 둘 다 같은 모양 */
+.primary {
+  background: var(--color-bg-brand);
+  color: var(--color-text-on-brand);
+}
+
+.primary:active:not(:disabled),
+.primary[data-state='pressed'] {
+  background: var(--color-bg-brand-pressed);
+}
+
+.secondary {
+  background: var(--color-bg-surface);
+  border-color: var(--color-text-brand);
+  color: var(--color-text-brand);
+}
+
+.secondary:active:not(:disabled),
+.secondary[data-state='pressed'] {
+  background: var(--color-bg-brand-subtle);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-text-brand);
+}
+
+.ghost:active:not(:disabled),
+.ghost[data-state='pressed'] {
+  background: var(--color-bg-brand-subtle);
+}
+
+.destructive {
+  background: var(--color-bg-critical);
+  color: var(--color-text-on-dark);
+}
+
+.destructive:active:not(:disabled),
+.destructive[data-state='pressed'] {
+  opacity: var(--button-pressed-opacity);
+}
+
+/* ── 비활성: 글자만 있는 버튼은 바탕 없이 글자색만 흐리게 ── */
+.button:disabled {
+  background: var(--color-bg-disabled);
+  border-color: transparent;
+  color: var(--color-text-disabled);
+}
+
+.ghost:disabled {
+  background: transparent;
+}

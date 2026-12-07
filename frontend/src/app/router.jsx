@@ -1,5 +1,6 @@
 import { createBrowserRouter, Navigate } from 'react-router';
 import { ROUTES } from './routes.js';
+import AppLayout from './AppLayout.jsx';
 import WalkPage from '../pages/S03-walk/index.jsx';
 import SummaryPage from '../pages/S08-summary/index.jsx';
 import MyWalkPage from '../pages/S12-my-walk/index.jsx';
@@ -13,22 +14,30 @@ import DevicePage from '../pages/S01-device/index.jsx';
 import SettingsPage from '../pages/S07-settings/index.jsx';
 import FamilyPage from '../pages/S10-family/index.jsx';
 import OutingPage from '../pages/S06-outing/index.jsx';
+import DevComponentsPage from './dev/ComponentsPage.jsx';
 
 export const router = createBrowserRouter([
-  { path: '/', element: <Navigate to={ROUTES.WALK} replace /> },
-  { path: ROUTES.WALK, element: <WalkPage /> },
-  { path: ROUTES.SUMMARY, element: <SummaryPage /> },
-  { path: ROUTES.MY_WALK, element: <MyWalkPage /> },
-  { path: ROUTES.CALIBRATION, element: <CalibrationPage /> },
-  { path: ROUTES.CHANGE, element: <ChangePage /> },
-  { path: ROUTES.GAME, element: <GamePage /> },
-  { path: ROUTES.GAME_DRUM, element: <DrumPage /> },
-  { path: ROUTES.GAME_FISHING, element: <FishingPage /> },
-  { path: ROUTES.GAME_CYCLING, element: <CyclingPage /> },
-  { path: ROUTES.DEVICE, element: <DevicePage /> },
-  { path: ROUTES.SETTINGS, element: <SettingsPage /> },
-  { path: ROUTES.FAMILY, element: <FamilyPage /> },
-  { path: ROUTES.OUTING, element: <OutingPage /> },
-  // 없는 주소는 첫 화면으로 보냅니다.
-  { path: '*', element: <Navigate to={ROUTES.WALK} replace /> },
+  {
+    // 모든 화면을 폰 화면 틀(AppLayout) 안에 보여줍니다.
+    element: <AppLayout />,
+    children: [
+      { path: '/', element: <Navigate to={ROUTES.WALK} replace /> },
+      { path: ROUTES.WALK, element: <WalkPage /> },
+      { path: ROUTES.SUMMARY, element: <SummaryPage /> },
+      { path: ROUTES.MY_WALK, element: <MyWalkPage /> },
+      { path: ROUTES.CALIBRATION, element: <CalibrationPage /> },
+      { path: ROUTES.CHANGE, element: <ChangePage /> },
+      { path: ROUTES.GAME, element: <GamePage /> },
+      { path: ROUTES.GAME_DRUM, element: <DrumPage /> },
+      { path: ROUTES.GAME_FISHING, element: <FishingPage /> },
+      { path: ROUTES.GAME_CYCLING, element: <CyclingPage /> },
+      { path: ROUTES.DEVICE, element: <DevicePage /> },
+      { path: ROUTES.SETTINGS, element: <SettingsPage /> },
+      { path: ROUTES.FAMILY, element: <FamilyPage /> },
+      { path: ROUTES.OUTING, element: <OutingPage /> },
+      { path: ROUTES.DEV_COMPONENTS, element: <DevComponentsPage /> },
+      // 없는 주소는 첫 화면으로 보냅니다.
+      { path: '*', element: <Navigate to={ROUTES.WALK} replace /> },
+    ],
+  },
 ]);

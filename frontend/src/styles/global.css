@@ -1,0 +1,13 @@
+/* 앱 전체 기본 스타일. 색·글자는 tokens.css 변수를 씁니다. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
