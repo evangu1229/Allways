@@ -80,6 +80,11 @@ const VIEWS = {
     View: DayMessageView,
     props: { kind: 'rest-day' },
   },
+  back: {
+    gradient: 'ambient-light',
+    View: DayMessageView,
+    props: { kind: 'back' },
+  },
 };
 
 // S-03 오늘의 걸음. 지원하는 ?state= 값은 README.md를 봅니다.

@@ -1,4 +1,5 @@
 import Ieumi from '../../components/Ieumi.jsx';
+import activityAura from '../../assets/walk/activity-aura.svg';
 import quietAura from '../../assets/walk/activity-aura-quiet.svg';
 import pageStyles from './WalkPage.module.css';
 import styles from './DayMessageView.module.css';
@@ -13,9 +14,17 @@ const MESSAGES = {
     description: '편안한 하루를 보내세요.',
     status: '아직 걸음 기록이 없어요',
   },
+  // Figma "S-03d-02 · 돌아온 날"
+  back: {
+    motion: 'walking',
+    aura: activityAura,
+    title: '다시 만나 반가워요',
+    description: '나의 속도로 천천히.',
+    status: '오늘의 걸음을 모으고 있어요',
+  },
 };
 
-// 인사 화면 (state=rest-day)
+// 인사 화면 (state=rest-day, back)
 // 큰 이음이와 인사말, 빈 활동 흐름 막대와 기록 상태 한 줄만 보여줍니다.
 // kind: MESSAGES의 이름
 function DayMessageView({ kind }) {

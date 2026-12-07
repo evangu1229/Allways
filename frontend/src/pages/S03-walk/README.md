@@ -17,7 +17,7 @@
 | S-03-CS03 센서 측정 확인 필요 | `sensor-check` |
 | S-03-ST01                     | `needs-calibration` |
 | S-03d-01 쉬어 간 날           | `rest-day` |
-| S-03d-02 돌아온 날            |            |
+| S-03d-02 돌아온 날            | `back`     |
 | (Figma 없음) 불러오기 실패    | `error`    |
 
 - `experimental`: 기본 화면에서 "실험 지표 펼치기"를 누르면 이 상태가 되고, 펼친 카드의 머리줄을 누르면 기본 상태로 돌아갑니다.
