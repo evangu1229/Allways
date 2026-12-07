@@ -35,7 +35,14 @@ function AnalyzingView({ data }) {
         <WalkTimeline minutesByTwoHours={today.minutesByTwoHours} />
       </div>
 
-      <ProgressRing percent={percent} label="분석 준비 중" />
+      <ProgressRing percent={percent} label="분석 준비 중">
+        <span className={styles.ringPercent} aria-hidden="true">
+          {percent}%
+        </span>
+        <span className={styles.ringLabel} aria-hidden="true">
+          분석 준비 중
+        </span>
+      </ProgressRing>
 
       <div className={styles.feet}>
         <p>

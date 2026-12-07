@@ -13,6 +13,7 @@ import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import TodayView from './TodayView.jsx';
 import ErrorView from './ErrorView.jsx';
 import AnalyzingView from './AnalyzingView.jsx';
+import OneFootView from './OneFootView.jsx';
 import { formatTimeAgo } from './format.js';
 
 // 화면 데이터를 api/에서 한 번에 받아 옵니다.
@@ -58,6 +59,12 @@ function useWalkData() {
 const VIEWS = {
   default: { gradient: 'morning-light', View: TodayView },
   analyzing: { gradient: 'focus-light', View: AnalyzingView },
+  // connection: 상단 바 인솔 표시를 이 상태에 맞게 덮어씁니다 (오른발 꺼짐).
+  'one-foot': {
+    gradient: 'focus-light',
+    View: OneFootView,
+    connection: 'right-off',
+  },
 };
 
 // S-03 오늘의 걸음. 지원하는 ?state= 값은 README.md를 봅니다.
@@ -68,7 +75,7 @@ function WalkPage() {
 
   const failed = status === 'error' || requested === 'error';
   // 모르는 state 값이면 기본 상태로 보여줍니다.
-  const { gradient, View } = VIEWS[requested] ?? VIEWS.default;
+  const { gradient, View, connection } = VIEWS[requested] ?? VIEWS.default;
 
   // "다시 시도": 다시 불러옵니다. ?state=error로 들어온 경우에는 기본 상태로 돌아갑니다.
   const retry = () => {
@@ -84,7 +91,7 @@ function WalkPage() {
           !failed &&
           data && (
             <InsoleIndicator
-              state={data.device.connection}
+              state={connection ?? data.device.connection}
               time={formatTimeAgo(data.today.lastRecordedAt)}
             />
           )

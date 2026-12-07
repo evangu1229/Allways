@@ -13,7 +13,7 @@
 | S-03 오늘의 걸음              | `default`  |
 | S-03a 실험 지표 펼침          |            |
 | S-03-CS01                     | `analyzing` |
-| S-03-CS02 FULL CONTENT        |            |
+| S-03-CS02 FULL CONTENT        | `one-foot` |
 | S-03-CS03 센서 측정 확인 필요 |            |
 | S-03-ST01                     |            |
 | S-03d-01 쉬어 간 날           |            |
