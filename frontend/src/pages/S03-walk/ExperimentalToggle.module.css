@@ -1,0 +1,40 @@
+/* LinkCard(모서리 12, 오른쪽 ›)와 같은 모양의 버튼 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--color-text-brand);
+  font-weight: var(--font-body-strong-weight);
+}
+
+.title {
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+.chevron {
+  font-size: var(--font-title-size);
+  line-height: var(--font-title-line);
+}
+
+.description {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+}

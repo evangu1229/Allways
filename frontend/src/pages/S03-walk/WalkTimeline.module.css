@@ -1,0 +1,81 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.title,
+.caption {
+  margin: 0;
+}
+
+.title {
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.caption {
+  font-size: var(--font-overline-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 그래프 (Figma 320×76). 시간축은 양쪽 8 안쪽. */
+.chart {
+  padding: 0 var(--spacing-sm);
+}
+
+/* 막대 12칸. 막대 아래쪽을 시간축에 맞춥니다. */
+.bars {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: end;
+  justify-items: center;
+  height: 51px;
+}
+
+/* 안 걸은 칸: 낮은 회색 막대 */
+.bar {
+  width: 12px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+  opacity: 0.5;
+}
+
+/* 걸은 칸: 초록 막대 (높이는 걸은 시간에 비례) */
+.walked {
+  background: var(--color-status-good);
+  opacity: 0.75;
+}
+
+.axis {
+  height: 1px;
+  background: var(--color-border-default);
+}
+
+/* 00 06 12 18 24: 양 끝은 축 끝에 맞추고, 가운데는 눈금 위치에 가운데 정렬 */
+.hours {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--spacing-2xs);
+  font-size: var(--font-overline-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.hour {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.hour:first-child {
+  justify-content: flex-start;
+}
+
+.hour:last-child {
+  justify-content: flex-end;
+}

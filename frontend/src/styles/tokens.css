@@ -144,6 +144,18 @@
   --font-number-size: 36px;     /* 큰 숫자 */
   --font-number-weight: 700;
 
+  /* 글자 굵기 */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* S-03 오늘의 걸음에 쓰인 그 밖의 크기 */
+  --font-body-lg-size: 18px;    /* 강조 본문 ("42분 동안 4,532걸음 걸었어요.") */
+  --font-body-lg-line: 28px;
+  --font-body-md-size: 16px;    /* 작은 제목 ("오늘 걸었던 순간") */
+  --font-body-sm-size: 15px;    /* "간격 변동 6%" */
+  --font-micro-size: 11px;      /* 그림 속 글자 (걸음의 리듬 "왼발·오른발") */
+
   /* ── 화면 ── */
   --screen-width: 360px;
   --screen-max-width: 430px;
