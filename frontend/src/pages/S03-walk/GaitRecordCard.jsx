@@ -42,7 +42,7 @@ function GaitRecordCard({
   const otherPercent = 100 - heelStrikePercent;
 
   return (
-    <Card>
+    <Card className={styles.card}>
       <div className={styles.block}>
         <h3 className={styles.subtitle}>두 발을 디딘 시간</h3>
         <ContactRow label="왼발" sec={contactTime.leftSec} tone="left" />

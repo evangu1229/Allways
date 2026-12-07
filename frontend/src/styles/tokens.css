@@ -173,6 +173,7 @@
   /* ── 화면 ── */
   --screen-width: 360px;
   --screen-max-width: 430px;
+  --card-content-width: 288px; /* 카드 안 그림·막대 너비 (Figma 360 화면 기준). 넓은 화면에서는 가운데에 둡니다 */
 
   /* ── 상단 바 · 하단 탭 (Figma 컴포넌트 "App Bar", "Bottom Nav") ── */
   --app-bar-height: 64px;

@@ -12,7 +12,7 @@ const FEET = [
 // 닿은 발: 초록 바탕 원 + 서 있는 깔창, 들린 발: 회색 바탕 원 + 닿지 않은 깔창
 function FootContactCard({ footContact }) {
   return (
-    <Card>
+    <Card className={styles.card}>
       <h3 className={styles.title}>지금 발이 닿는 모습</h3>
       <div className={styles.feet}>
         {FEET.map(({ side, label }) => {
