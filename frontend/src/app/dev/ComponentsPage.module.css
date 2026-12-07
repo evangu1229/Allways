@@ -83,3 +83,15 @@
   text-align: center;
   word-break: break-all;
 }
+
+/* AppBar 예시를 구분해서 보이게 하는 바탕 */
+.surface {
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+.insoleGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-sm);
+}

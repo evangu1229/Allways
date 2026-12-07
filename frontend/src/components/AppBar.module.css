@@ -8,19 +8,34 @@
   background: transparent;
 }
 
-.back {
+/* 그림은 Figma 크기 그대로, 누르는 영역은 48×48.
+   그림이 Figma 위치(화면 끝에서 20)에 오도록 누르는 영역을 바깥쪽으로 키웁니다. */
+.iconButton {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
-  justify-content: center;
-  min-width: var(--spacing-2xl);
+  width: var(--touch-target);
+  height: var(--touch-target);
   padding: 0;
   border: none;
   background: none;
-  color: var(--color-text-primary);
-  font-family: var(--font-family);
-  font-size: var(--font-title-size);
-  line-height: var(--font-title-line);
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.iconButton span {
+  display: flex;
+}
+
+.back {
+  justify-content: flex-start;
+  margin-right: calc(var(--spacing-sm) * -1);
+  color: var(--color-text-primary);
+}
+
+.close {
+  justify-content: flex-end;
+  color: var(--color-text-secondary);
 }
 
 .title {

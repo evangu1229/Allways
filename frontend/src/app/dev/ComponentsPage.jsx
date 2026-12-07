@@ -3,13 +3,21 @@ import { ROUTES } from '../routes.js';
 import AppBar from '../../components/AppBar.jsx';
 import Badge from '../../components/Badge.jsx';
 import BottomActions from '../../components/BottomActions.jsx';
+import BottomSheet from '../../components/BottomSheet.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import HeroGradient from '../../components/HeroGradient.jsx';
 import { HERO_VARIANTS } from '../../components/heroVariants.js';
 import Ieumi from '../../components/Ieumi.jsx';
 import { IEUMI_MOTIONS } from '../../components/ieumiMotions.js';
+import InsoleC4 from '../../components/InsoleC4.jsx';
+import InsoleIndicator from '../../components/InsoleIndicator.jsx';
+import InsoleMap from '../../components/InsoleMap.jsx';
+import { INSOLE_STATES } from '../../components/insoleStates.js';
 import LinkCard from '../../components/LinkCard.jsx';
+import SettingsRow from '../../components/SettingsRow.jsx';
+import StepProgress from '../../components/StepProgress.jsx';
+import Toggle from '../../components/Toggle.jsx';
 import styles from './ComponentsPage.module.css';
 
 // 개발 확인용 페이지 (/dev/components). 실제 서비스 화면이 아닙니다.
@@ -17,6 +25,14 @@ import styles from './ComponentsPage.module.css';
 
 const VARIANTS = ['primary', 'secondary', 'ghost', 'destructive'];
 const SIZES = ['large', 'medium'];
+// S-03 "발에 실린 힘" 카드의 값
+const PRESSURE_SAMPLE = {
+  left: { forefootInner: 3, forefootOuter: 2, heel: 5 },
+  right: { forefootInner: 4, forefootOuter: 1, heel: 5 },
+};
+const INDICATOR_STATES = ['both', 'right-off', 'left-off', 'both-off'];
+const noop = () => {};
+
 const STATES = [
   { key: 'default', label: '기본', props: {} },
   { key: 'pressed', label: '눌림', props: { 'data-state': 'pressed' } },
@@ -36,6 +52,11 @@ function ComponentsPage() {
   const [hero, setHero] = useState('morning-light');
   const [actionLayout, setActionLayout] = useState('stack');
   const [actionCount, setActionCount] = useState(2);
+  const [insoleState, setInsoleState] = useState('walking');
+  const [toggleOn, setToggleOn] = useState(false);
+  const [rowOn, setRowOn] = useState(false);
+  const [progress, setProgress] = useState(12);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   return (
     <HeroGradient variant={hero}>
@@ -124,6 +145,120 @@ function ComponentsPage() {
           </div>
         </Section>
 
+        <Section title="AppBar">
+          <p className={styles.note}>뒤로 (S-12-1)</p>
+          <div className={styles.surface}>
+            <AppBar title="준비" onBack={noop} />
+          </div>
+          <p className={styles.note}>닫기 (S-12-0)</p>
+          <div className={styles.surface}>
+            <AppBar title="내 걸음 만들기" onClose={noop} />
+          </div>
+          <p className={styles.note}>오른쪽 인솔 표시 (S-03)</p>
+          <div className={styles.surface}>
+            <AppBar
+              title="오늘의 걸음"
+              right={<InsoleIndicator state="both" time="방금 전" />}
+            />
+          </div>
+        </Section>
+
+        <Section title="InsoleIndicator">
+          <p className={styles.note}>누르면 기기 화면(/device)으로 이동</p>
+          {INDICATOR_STATES.map((state) => (
+            <div key={state} className={styles.row}>
+              <InsoleIndicator state={state} time="방금 전" />
+              <span className={styles.note}>{state}</span>
+            </div>
+          ))}
+        </Section>
+
+        <Section title="InsoleC4 · InsoleMap (상태 그림)">
+          <div className={styles.chips}>
+            {INSOLE_STATES.map((state) => (
+              <Button
+                key={state}
+                size="medium"
+                variant={state === insoleState ? 'primary' : 'secondary'}
+                onClick={() => setInsoleState(state)}
+              >
+                {state}
+              </Button>
+            ))}
+          </div>
+          <InsoleMap state={insoleState} />
+          <p className={styles.note}>InsoleC4 한 짝씩 (12가지)</p>
+          <div className={styles.insoleGrid}>
+            {['left', 'right'].map((side) =>
+              INSOLE_STATES.map((state) => (
+                <figure key={`${side}-${state}`} className={styles.motion}>
+                  <InsoleC4 side={side} state={state} />
+                  <figcaption className={styles.caption}>
+                    {side} · {state}
+                  </figcaption>
+                </figure>
+              )),
+            )}
+          </div>
+        </Section>
+
+        <Section title="InsoleMap (눌림 강도)">
+          <Card>
+            <h3 className={styles.cardTitle}>발에 실린 힘</h3>
+            <p className={styles.note}>각 발의 3곳을 5단계로 표시해요.</p>
+            <InsoleMap pressure={PRESSURE_SAMPLE} />
+          </Card>
+        </Section>
+
+        <Section title="StepProgress">
+          <StepProgress
+            label="측정 중"
+            valueText={`${progress}/20걸음`}
+            value={progress}
+            max={20}
+          />
+          <div className={styles.chips}>
+            <Button
+              size="medium"
+              variant="secondary"
+              onClick={() => setProgress(Math.max(progress - 4, 0))}
+            >
+              -4
+            </Button>
+            <Button
+              size="medium"
+              variant="secondary"
+              onClick={() => setProgress(Math.min(progress + 4, 20))}
+            >
+              +4
+            </Button>
+          </div>
+        </Section>
+
+        <Section title="Toggle · SettingsRow">
+          <div className={styles.row}>
+            <Toggle checked={false} aria-label="꺼짐 예시" />
+            <Toggle checked aria-label="켜짐 예시" />
+            <Toggle
+              checked={toggleOn}
+              onChange={setToggleOn}
+              aria-label="눌러 보기"
+            />
+          </div>
+          <SettingsRow
+            title="걸음 수"
+            description="가족에게 주간 합계만 보여요"
+            checked={rowOn}
+            onChange={setRowOn}
+          />
+        </Section>
+
+        <Section title="BottomSheet">
+          <Button variant="secondary" onClick={() => setSheetOpen(true)}>
+            시트 열기
+          </Button>
+        </Section>
+
         <Section title="BottomActions">
           <p className={styles.note}>화면 아래에 고정된 버튼을 바꿔 봅니다.</p>
           <div className={styles.chips}>
@@ -156,6 +291,16 @@ function ComponentsPage() {
         <Button variant="primary">주요 동작</Button>
         {actionCount === 2 && <Button variant="secondary">보조 동작</Button>}
       </BottomActions>
+      <BottomSheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        title="어느 날과 비교할까요?"
+      >
+        <p className={styles.note}>
+          내용 자리입니다. 각 화면에서 채웁니다. 바깥을 누르거나 Esc를 누르면
+          닫힙니다.
+        </p>
+      </BottomSheet>
     </HeroGradient>
   );
 }

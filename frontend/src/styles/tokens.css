@@ -15,6 +15,8 @@
   --color-bg-critical: #c7372f;      /* 위험 동작 버튼 */
   --color-bg-disabled: #e2dfda;      /* 비활성 버튼 */
   --color-bg-warning-subtle: #fff5e0; /* "실험" 배지 */
+  --color-bg-subtle: #eeeceb;        /* 진행 막대 바탕 */
+  --color-overlay: rgba(36, 40, 33, 0.45); /* 시트 뒤 어둡게 (S-04d "어둡게") */
 
   /* ── 글자 ── */
   --color-text-primary: #242821;
@@ -87,6 +89,7 @@
   --gradient-hero-height: 458px;
 
   /* ── 간격 ── */
+  --spacing-2xs: 2px;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
   --spacing-md: 12px;
@@ -95,6 +98,8 @@
   --spacing-2xl: 24px;
 
   /* ── 모서리 ── */
+  --radius-2xs: 2px;            /* 시트 손잡이 */
+  --radius-xs: 4px;             /* 진행 막대 */
   --radius-sm: 12px;
   --radius-md: 24px;
   --radius-lg: 30px;
@@ -155,4 +160,40 @@
   --button-height-lg: 56px;
   --button-height-md: 48px;
   --button-pressed-opacity: 0.85;       /* 위험 동작 버튼 눌림 */
+
+  /* ── 누르는 영역 · 쌓임 순서 ── */
+  --touch-target: 48px;                 /* 손가락으로 누르는 영역의 최소 크기 */
+  --z-bottom-bar: 10;                   /* 하단 탭, 하단 고정 버튼 */
+  --z-overlay: 100;                     /* 아래에서 올라오는 시트 */
+
+  /* ── 진행 막대 (Figma "Progress") ── */
+  --progress-height: 8px;
+
+  /* ── 토글 (Figma "Toggle") ── */
+  --toggle-width: 52px;
+  --toggle-height: 32px;
+  --toggle-knob-size: 24px;
+
+  /* ── 아래 시트 (S-04d 비교할 날 선택 시트) ── */
+  --sheet-handle-width: 40px;
+  --sheet-handle-height: 4px;
+  --sheet-max-height: 90vh;
+
+  /* ── 인솔 그림 (Figma "Insole C-4", "Insole Map C-4", S-03 "발에 실린 힘") ── */
+  --insole-width: 88px;
+  --insole-height: 205px;
+  --insole-map-gap: 40px;               /* 양발 사이 (상태 그림) */
+  --insole-pressure-foot-width: 82px;
+  --insole-pressure-foot-height: 132px;
+  --insole-pressure-gap: 48px;          /* 양발 사이 (강도 표시) */
+  --insole-sensor-size: 20px;
+  --insole-legend-width: 35px;
+  --insole-legend-height: 12px;
+  --insole-legend-radius: 3px;
+
+  /* ── 상단 바 인솔 표시 (Figma "Insole Indicator") ── */
+  --insole-indicator-gap: 6px;
+  --insole-indicator-padding: 10px;
+  --insole-indicator-foot-width: 14px;
+  --insole-indicator-foot-height: 27px;
 }
