@@ -19,7 +19,7 @@
 - Windows PowerShell에서 `npm`이 안 되면 `npm.cmd`로 입력합니다.
 - VS Code 확장 프로그램 (`Ctrl+Shift+X`에서 검색)
   - AI 도구: **Codex** 또는 **Claude Code** 중 하나 (각자 본인 계정으로 로그인)
-  - **Prettier - Code formatter**, **ESLint** (저장소를 열면 오른쪽 아래에 "추천 확장 설치" 알림이 뜹니다)
+  - **Prettier - Code formatter**, **oxc** (저장소를 열면 오른쪽 아래에 "추천 확장 설치" 알림이 뜹니다)
 
 ## 2. Git 사용자 등록 (처음 한 번)
 

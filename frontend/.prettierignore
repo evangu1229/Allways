@@ -1,0 +1,3 @@
+# 내용을 바꾸면 안 되는 파일 (Prettier 자동 정리 제외)
+src/styles/tokens.css
+src/assets/character/README.md

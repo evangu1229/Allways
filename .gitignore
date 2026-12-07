@@ -1,5 +1,6 @@
 .env
 .env.*
+!.env.example
 node_modules/
 __pycache__/
 .venv/
@@ -12,3 +13,8 @@ dist/
 docs/00_source/*
 !docs/00_source/README.md
 
+
+# 프론트엔드 (Vite)
+*.log
+dist-ssr/
+*.local
