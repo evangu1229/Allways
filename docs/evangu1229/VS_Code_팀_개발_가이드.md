@@ -122,6 +122,7 @@ git merge main
 | --- | --- |
 | `Port 5173 is in use` | 다른 터미널에서 이미 켜져 있음. 그 터미널에서 `Ctrl+C` 후 다시 실행 |
 | `npm` 명령을 못 찾음 | `cd frontend`로 들어갔는지 확인 / Windows는 `npm.cmd` |
+| npm 실행 시 '스크립트를 실행할 수 없으므로' 보안 오류 | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`를 한 번 실행(질문에 Y). 급하면 `npm.cmd run dev` |
 | 화면이 하얗게 나옴 | F12 → Console 탭의 빨간 오류를 복사해 AI에게 전달 |
 | AI가 규칙을 안 지킴 | "`AGENTS.md` 다시 읽고 이번 작업이 규칙에 맞는지 점검해줘" |
 | 푸시가 거부됨 | main에 직접 푸시하려 했을 가능성. 왼쪽 아래 브랜치 이름 확인 |

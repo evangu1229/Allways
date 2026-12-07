@@ -1,0 +1,33 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: 100vh;
+  padding: var(--spacing-xl);
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  text-align: center;
+}
+
+.id {
+  margin: 0;
+  font-size: var(--font-number-size);
+  font-weight: var(--font-number-weight);
+  color: var(--color-text-brand);
+}
+
+.name {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+}
+
+.state {
+  margin: 0;
+  font-size: var(--font-body-size);
+  color: var(--color-text-secondary);
+}
