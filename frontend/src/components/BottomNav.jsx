@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import { ROUTES } from '../app/routes.js';
+import Badge from './Badge.jsx';
 import styles from './BottomNav.module.css';
 
 // 하단 탭 (Figma 컴포넌트 "Bottom Nav"). 아이콘 없이 글자만 씁니다.
@@ -25,7 +26,7 @@ function BottomNav({ badgeCount }) {
         >
           {tab.label}
           {tab.hasBadge && badgeCount > 0 && (
-            <span className={styles.badge}>{badgeCount}</span>
+            <Badge type="count" count={badgeCount} />
           )}
         </NavLink>
       ))}

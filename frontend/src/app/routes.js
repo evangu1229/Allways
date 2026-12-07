@@ -14,6 +14,8 @@ export const ROUTES = Object.freeze({
   SETTINGS: '/settings',
   FAMILY: '/family',
   OUTING: '/outing',
+  // 개발 확인용 (실제 화면 아님): 공통 컴포넌트 모음
+  DEV_COMPONENTS: '/dev/components',
 });
 
 // 하단 탭이 보이는 화면 (AGENTS.md F5 표의 "하단 탭" 칸). 나머지 화면에서는 숨깁니다.

@@ -15,7 +15,9 @@
   background: var(--color-bg-canvas);
 }
 
-/* 하단 탭에 내용이 가려지지 않게 아래 여백 */
+/* 하단 탭에 내용이 가려지지 않게 아래 여백.
+   화면 아래 고정 버튼(BottomActions)은 탭 바로 위에 붙도록 위치를 알려줍니다. */
 .withNav {
+  --bottom-actions-offset: var(--bottom-nav-height);
   padding-bottom: var(--bottom-nav-height);
 }

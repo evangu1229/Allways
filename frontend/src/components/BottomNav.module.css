@@ -35,13 +35,3 @@
   background: var(--color-bg-brand-subtle);
   color: var(--color-text-brand);
 }
-
-.badge {
-  padding: var(--badge-padding-y) var(--spacing-sm);
-  border-radius: var(--radius-pill);
-  background: var(--color-status-critical);
-  color: var(--color-text-on-dark);
-  font-size: var(--font-overline-size);
-  font-weight: var(--font-overline-weight);
-  line-height: var(--font-overline-line);
-}
