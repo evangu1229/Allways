@@ -97,7 +97,7 @@
 ```text
 frontend/src/
 ├─ app/            # 라우터, 앱 레이아웃          (공통 · 경로 추가만)
-├─ styles/         # tokens.css, global.css       (공통 · tokens.css는 변수 추가만)
+├─ styles/         # tokens.css, global.css       (공통 · 추가만, 기존 값·규칙 변경 금지)
 ├─ components/     # 공통 컴포넌트                (공통 · 새로 만들기·기능 추가 자유, 기존 props 변경 금지)
 ├─ hooks/          # useScreenState, useFootInput (공통 · 새로 만들기·기능 추가 자유, 기존 사용법 변경 금지)
 ├─ api/            # 데이터 함수, 데이터 형식      (공통 · 누구나 수정, 화면별 파일)
@@ -108,7 +108,7 @@ frontend/src/
 
 | 담당 | 화면 폴더 (`frontend/src/pages/`) |
 | --- | --- |
-| ① 구연성 (evangu1229, 팀장) | `S03-walk/`, `S08-summary/` + 공통 기반 전체 |
+| ① 구연성 (evangu1229, 팀장) | `S03-walk/`, `S08-summary/` + 공통 기반 첫 세팅(완료), [공통] PR 리뷰 |
 | ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/`, `S01-device/` |
 | ③ 송지원 (jiwonmarch-design) | `S06-outing/`, `S04-change/`, `S10-family/` |
 | ④ 서희재 (HJ2828) | `S09-game-common/`, `S09-drum/` |
@@ -124,6 +124,7 @@ frontend/src/
 | `api/types.js` | 필드 추가 | 기존 필드 이름 변경·삭제 (필요하면 단톡에 먼저 공유) |
 | `components/`, `hooks/` | 새로 만들기, 기능 추가 | 기존 props(사용법)를 바꾸거나 지우기 |
 | `styles/tokens.css` | 변수 추가 | 기존 변수 값 변경 |
+| `styles/global.css` | 규칙 추가 | 기존 규칙 변경·삭제 |
 | `app/` | 경로 추가 | 그 밖의 변경 |
 
 - 공통 파일을 고친 PR은 제목 앞에 `[공통]`을 붙입니다. 예: `[공통] feat: Chip 컴포넌트 추가`

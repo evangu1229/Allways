@@ -79,7 +79,7 @@ npm run dev
    - `api/`, `mocks/`: 화면별 파일로 나눔 (예: `api/change.js`, `mocks/change.js`)
    - `api/types.js`: 필드 추가는 자유. 기존 필드 이름 변경·삭제는 단톡에 먼저 공유
    - `components/`, `hooks/`: 새로 만들기·기능 추가는 자유. 기존 props는 바꾸거나 지우지 않음
-   - `tokens.css`: 변수 추가만 / `app/`: 경로 추가만
+   - `tokens.css`: 변수 추가만 / `global.css`: 규칙 추가만 (기존 규칙 변경 금지) / `app/`: 경로 추가만
    - 고친 뒤 `http://localhost:5173/dev/components`에서 기존 컴포넌트가 그대로인지 확인
 
 ## 6. 커밋하고 올리기 (상태 하나 완성할 때마다)
