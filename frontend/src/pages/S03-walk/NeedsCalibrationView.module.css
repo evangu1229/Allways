@@ -1,0 +1,84 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Figma 23 SemiBold / 36 → 화면 제목 변수(24)로 맞춤 */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.character {
+  display: flex;
+  justify-content: center;
+}
+
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-xs) + var(--spacing-2xs));
+}
+
+.steps,
+.timelineTitle,
+.timelineNote,
+.cardTitle,
+.cardBody {
+  margin: 0;
+}
+
+.steps {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.timelineTitle {
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 기록 없음: 수치 없는 회색 막대 (Figma 320×3) */
+.timelineEmpty {
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+
+.timelineNote {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 측정 상태 카드: 안쪽 여백 20, 사이 12 */
+.card {
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+}
+
+.cardTitle {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.cardBody {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}

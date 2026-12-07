@@ -15,7 +15,7 @@
 | S-03-CS01                     | `analyzing` |
 | S-03-CS02 FULL CONTENT        | `one-foot` |
 | S-03-CS03 센서 측정 확인 필요 |            |
-| S-03-ST01                     |            |
+| S-03-ST01                     | `needs-calibration` |
 | S-03d-01 쉬어 간 날           |            |
 | S-03d-02 돌아온 날            |            |
 | (Figma 없음) 불러오기 실패    | `error`    |

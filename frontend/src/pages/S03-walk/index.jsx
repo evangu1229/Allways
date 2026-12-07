@@ -14,6 +14,7 @@ import TodayView from './TodayView.jsx';
 import ErrorView from './ErrorView.jsx';
 import AnalyzingView from './AnalyzingView.jsx';
 import OneFootView from './OneFootView.jsx';
+import NeedsCalibrationView from './NeedsCalibrationView.jsx';
 import { formatTimeAgo } from './format.js';
 
 // 화면 데이터를 api/에서 한 번에 받아 옵니다.
@@ -65,6 +66,7 @@ const VIEWS = {
     View: OneFootView,
     connection: 'right-off',
   },
+  'needs-calibration': { gradient: 'focus-light', View: NeedsCalibrationView },
 };
 
 // S-03 오늘의 걸음. 지원하는 ?state= 값은 README.md를 봅니다.
