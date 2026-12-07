@@ -109,7 +109,7 @@ frontend/src/
 | 담당 | 화면 폴더 (`frontend/src/pages/`) |
 | --- | --- |
 | ① 구연성 (evangu1229, 팀장) | `S03-walk/`, `S08-summary/` + 공통 기반 전체 |
-| ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/`, `S01-device/`, `S07-settings/` |
+| ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/`, `S01-device/` |
 | ③ 송지원 (jiwonmarch-design) | `S06-outing/`, `S04-change/`, `S10-family/` |
 | ④ 서희재 (HJ2828) | `S09-game-common/`, `S09-drum/` |
 | ⑤ 양민주 (minjuyang726) | `S09-fishing/`, `S09-cycling/` |
@@ -134,12 +134,12 @@ frontend/src/
 | S-09-F 낚시 | `/game/fishing` | 없음 |
 | S-09C 자전거 | `/game/cycling` | 없음 |
 | S-01 기기 | `/device` | 기기 |
-| S-07 설정 | `/settings` | 없음 |
 | S-10 가족 | `/family` | 없음 |
 | S-06 외출 | `/outing` | 없음 |
 
 - `/`로 들어오면 `/walk`로 이동합니다. 별도의 랜딩 화면은 없습니다.
-- 하단 탭은 걸음 / 변화 / 게임 / 기기 4개입니다. 설정은 상단 톱니바퀴로 들어갑니다.
+- S-07 설정은 이번 범위에서 제외합니다.
+- 하단 탭은 걸음 / 변화 / 게임 / 기기 4개입니다.
 - 화면 ID는 Figma 화면 번호(S-01 ~ S-12)를 그대로 씁니다.
 
 ## F6. 화면 상태(변형) 처리

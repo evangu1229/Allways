@@ -7,7 +7,7 @@
   position: fixed;
   bottom: var(--bottom-actions-offset, 0px);
   left: 50%;
-  z-index: 10;
+  z-index: var(--z-bottom-bar);
   display: flex;
   width: 100%;
   max-width: var(--screen-max-width);

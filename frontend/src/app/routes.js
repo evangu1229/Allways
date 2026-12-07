@@ -11,7 +11,6 @@ export const ROUTES = Object.freeze({
   GAME_FISHING: '/game/fishing',
   GAME_CYCLING: '/game/cycling',
   DEVICE: '/device',
-  SETTINGS: '/settings',
   FAMILY: '/family',
   OUTING: '/outing',
   // 개발 확인용 (실제 화면 아님): 공통 컴포넌트 모음

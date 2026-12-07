@@ -1,0 +1,98 @@
+/* ── 상태 그림 (Figma "Insole Map C-4") ── */
+.card {
+  display: flex;
+  justify-content: center;
+  gap: var(--insole-map-gap);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.label {
+  font-family: var(--font-family);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-tertiary);
+}
+
+/* ── 강도 표시 (S-03 "발에 실린 힘") ── */
+.pressure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.pressureFeet {
+  display: flex;
+  justify-content: center;
+  gap: var(--insole-pressure-gap);
+}
+
+.pressureColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.pressureLabel {
+  font-family: var(--font-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+.pressureFoot {
+  position: relative;
+  width: var(--insole-pressure-foot-width);
+  height: var(--insole-pressure-foot-height);
+}
+
+/* 윤곽 그림은 Figma처럼 가로 9px 안쪽에서 시작합니다. */
+.outline {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  color: var(--color-border-strong);
+}
+
+.outline svg {
+  display: block;
+}
+
+.sensor {
+  position: absolute;
+  width: var(--insole-sensor-size);
+  height: var(--insole-sensor-size);
+  border-radius: var(--radius-pill);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.legendText {
+  font-family: var(--font-family);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+}
+
+.legendSwatch {
+  width: var(--insole-legend-width);
+  height: var(--insole-legend-height);
+  border-radius: var(--insole-legend-radius);
+}

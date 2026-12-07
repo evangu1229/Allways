@@ -1,0 +1,36 @@
+/* Figma: 높이 80, 안쪽 여백 16/20, 간격 12. 토글은 누르는 영역(48)만큼 커져서 좌우 여백을 그만큼 줄입니다. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  background: var(--color-bg-surface);
+}
+
+.row > button {
+  margin: calc((var(--toggle-height) - var(--touch-target)) / 2) 0;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+}
+
+.title {
+  font-family: var(--font-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font-family: var(--font-family);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-tertiary);
+}

@@ -1,0 +1,41 @@
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.text {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.label {
+  font-family: var(--font-family);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line);
+  color: var(--color-text-secondary);
+}
+
+.value {
+  margin-left: auto;
+  font-family: var(--font-family);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-tertiary);
+}
+
+.track {
+  height: var(--progress-height);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-subtle);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-brand);
+}

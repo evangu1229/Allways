@@ -1,0 +1,5 @@
+.insole {
+  display: block;
+  width: var(--insole-width);
+  height: var(--insole-height);
+}

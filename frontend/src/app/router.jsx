@@ -11,7 +11,6 @@ import DrumPage from '../pages/S09-drum/index.jsx';
 import FishingPage from '../pages/S09-fishing/index.jsx';
 import CyclingPage from '../pages/S09-cycling/index.jsx';
 import DevicePage from '../pages/S01-device/index.jsx';
-import SettingsPage from '../pages/S07-settings/index.jsx';
 import FamilyPage from '../pages/S10-family/index.jsx';
 import OutingPage from '../pages/S06-outing/index.jsx';
 import DevComponentsPage from './dev/ComponentsPage.jsx';
@@ -32,7 +31,6 @@ export const router = createBrowserRouter([
       { path: ROUTES.GAME_FISHING, element: <FishingPage /> },
       { path: ROUTES.GAME_CYCLING, element: <CyclingPage /> },
       { path: ROUTES.DEVICE, element: <DevicePage /> },
-      { path: ROUTES.SETTINGS, element: <SettingsPage /> },
       { path: ROUTES.FAMILY, element: <FamilyPage /> },
       { path: ROUTES.OUTING, element: <OutingPage /> },
       { path: ROUTES.DEV_COMPONENTS, element: <DevComponentsPage /> },
