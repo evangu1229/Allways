@@ -146,8 +146,7 @@ function WalkPage() {
             />
           </section>
 
-          {/* 다음 작업에서 연결합니다. 지금은 눌러도 아무 일 없음. */}
-          <Button variant="secondary">보행 지표 상세 화면</Button>
+          {/* Figma의 "보행 지표 상세 화면" 버튼은 갈 화면(S-03-D01)이 없어 숨깁니다. */}
 
           {/* 측정 기록 */}
           <section className={styles.section}>

@@ -1,36 +1,31 @@
 // S-03 오늘의 걸음 가짜 데이터 (Figma 하이파이 UI "S-03 · 오늘의 걸음"의 숫자·문장 그대로)
 // 화면에서 직접 import하지 않습니다. api/walk.js를 통해 읽습니다. (AGENTS.md F9)
-// 날짜만 Figma 값(12월 3일) 대신 앱을 연 날을 기준으로 계산합니다.
+// 날짜는 시연용으로 DEMO_TODAY에 고정합니다. 요일 줄·날짜·비교 기준일이 모두 이 날짜 기준입니다.
 
 /** @typedef {import('../api/types.js').WalkRecord} WalkRecord */
 /** @typedef {import('../api/types.js').WeekDay} WeekDay */
 
-// Date → 'YYYY-MM-DD' (그 지역의 날짜)
-function toDateString(date) {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
+// 시연에서 "오늘"로 보여줄 날 (목요일)
+export const DEMO_TODAY = '2026-12-17';
 
-function addDays(date, days) {
-  const next = new Date(date);
-  next.setDate(next.getDate() + days);
-  return next;
+// 'YYYY-MM-DD'에 days일을 더한 날짜 (그 지역의 날짜)
+function addDays(dateString, days) {
+  const [y, m, d] = dateString.split('-').map(Number);
+  const date = new Date(y, m - 1, d + days);
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  return `${date.getFullYear()}-${mm}-${dd}`;
 }
-
-const now = new Date();
-const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
 // Figma에서 비교 기준일은 기록한 날의 5일 전입니다 (12월 3일 ↔ 11월 28일).
 const BASELINE_DAYS_BEFORE = 5;
 
 /** @type {WalkRecord} */
 export const todayWalk = {
-  date: toDateString(today),
+  date: DEMO_TODAY,
   comparison: {
     message: '오늘은 평소 이맘때보다 많이 걸었어요',
-    baselineDate: toDateString(addDays(today, -BASELINE_DAYS_BEFORE)),
+    baselineDate: addDays(DEMO_TODAY, -BASELINE_DAYS_BEFORE),
   },
   walkMinutes: 42,
   steps: 4532,
@@ -53,21 +48,18 @@ export const todayWalk = {
     title: '오른발을 조금 더 오래 디뎠어요.',
     note: '평소와 다른지는 기록을 더 모아야 알 수 있어요.',
   },
-  // Figma 상단 바 "방금 전"이 되도록 20초 전으로 둡니다.
-  lastRecordedAt: new Date(now.getTime() - 20 * 1000).toISOString(),
+  // Figma 상단 바 "방금 전"이 되도록 앱을 연 시각의 20초 전으로 둡니다.
+  lastRecordedAt: new Date(Date.now() - 20 * 1000).toISOString(),
 };
 
-// 요일별 걸은 날 (월~일). Figma 요일 줄: 월·화·목·금 걸음, 수·토·일 아직.
-// 오늘보다 앞선 날은 이 표를 따르고, 오늘은 걸은 날, 오늘 뒤의 날은 아직 안 온 날(false)입니다.
-const WALKED_BY_WEEKDAY = [true, true, false, true, true, false, false];
+// 이번 주 (DEMO_TODAY가 목요일): 월~수 걸은 날, 목 오늘, 금~일 아직 안 온 날
+const MONDAY = addDays(DEMO_TODAY, -3);
 
 /** @type {WeekDay[]} */
-export const weekWalks = (() => {
-  const todayIndex = (today.getDay() + 6) % 7; // 월=0 … 일=6
-  const monday = addDays(today, -todayIndex);
-  return WALKED_BY_WEEKDAY.map((walked, i) => ({
-    date: toDateString(addDays(monday, i)),
-    walked: i < todayIndex ? walked : i === todayIndex,
-    isToday: i === todayIndex,
-  }));
-})();
+export const weekWalks = [true, true, true, true, false, false, false].map(
+  (walked, i) => ({
+    date: addDays(MONDAY, i),
+    walked,
+    isToday: i === 3,
+  }),
+);
