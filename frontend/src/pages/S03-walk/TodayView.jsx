@@ -1,0 +1,125 @@
+import { useRef } from 'react';
+import { ROUTES } from '../../app/routes.js';
+import Button from '../../components/Button.jsx';
+import Card from '../../components/Card.jsx';
+import Ieumi from '../../components/Ieumi.jsx';
+import InsoleMap from '../../components/InsoleMap.jsx';
+import LinkCard from '../../components/LinkCard.jsx';
+import activityAura from '../../assets/walk/activity-aura.svg';
+import WeekRow from './WeekRow.jsx';
+import IeumiBubble from './IeumiBubble.jsx';
+import WalkTimeline from './WalkTimeline.jsx';
+import GaitRecordCard from './GaitRecordCard.jsx';
+import FootContactCard from './FootContactCard.jsx';
+import ExperimentalToggle from './ExperimentalToggle.jsx';
+import { formatDateWithWeekday, formatMonthDay, formatNumber } from './format.js';
+import { scrollBehavior } from './scroll.js';
+import styles from './WalkPage.module.css';
+
+// 기본 상태 (Figma "S-03 · 오늘의 걸음")
+// data: { today: WalkRecord, week: WeekDay[], device: DeviceStatus }
+function TodayView({ data }) {
+  const { today, week, device } = data;
+  const recordRef = useRef(null);
+
+  const scrollToRecord = () => {
+    recordRef.current?.scrollIntoView({
+      behavior: scrollBehavior(),
+      block: 'start',
+    });
+  };
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: scrollBehavior() });
+  };
+
+  return (
+    <main className={styles.content}>
+      <WeekRow days={week} />
+
+      <p className={styles.date}>{formatDateWithWeekday(today.date)}</p>
+
+      <IeumiBubble
+        message={today.comparison.message}
+        caption={`${formatMonthDay(today.comparison.baselineDate)} 평소 걸음과 비교했어요`}
+      />
+
+      {/* 01 오늘 활동 */}
+      <section className={styles.section} aria-label="오늘 활동">
+        <div className={styles.hero}>
+          <img
+            className={styles.aura}
+            src={activityAura}
+            alt=""
+            aria-hidden="true"
+          />
+          <Ieumi motion="walking" className={styles.ieumi} />
+        </div>
+        <p className={styles.walkedToday}>오늘도 걸었어요</p>
+        <div className={styles.activity}>
+          <p className={styles.activitySummary}>
+            {today.walkMinutes}분 동안 {formatNumber(today.steps)}걸음 걸었어요.
+          </p>
+          <p className={styles.cadence}>분당 {today.stepsPerMinute}걸음</p>
+          <WalkTimeline minutesByTwoHours={today.minutesByTwoHours} />
+        </div>
+      </section>
+
+      {/* 02 오늘의 걸음 특징 */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionLabel}>오늘의 걸음 특징</h2>
+        <p className={styles.observation}>{today.observation.title}</p>
+        <p className={styles.lead}>{today.observation.note}</p>
+      </section>
+
+      <Button onClick={scrollToRecord}>내 걸음 기록 보기</Button>
+      <p className={styles.hint}>아래에서 자세한 기록을 볼 수 있어요.</p>
+
+      {/* 03 자세한 걸음 기록 ("내 걸음 기록 보기"를 누르면 여기로 스크롤) */}
+      <section ref={recordRef} className={styles.section}>
+        <h2 className={styles.sectionTitle}>자세한 걸음 기록</h2>
+        <p className={styles.lead}>
+          발을 얼마나 오래 디디는지, 어떻게 디디는지 살펴봐요.
+        </p>
+        <GaitRecordCard
+          contactTime={today.contactTime}
+          heelStrikePercent={today.heelStrikePercent}
+          stepIntervalVariationPercent={today.stepIntervalVariationPercent}
+        />
+      </section>
+
+      {/* Figma의 "보행 지표 상세 화면" 버튼은 갈 화면(S-03-D01)이 없어 숨깁니다. */}
+
+      {/* 측정 기록 */}
+      <section className={styles.section}>
+        <h2 className={styles.sectionTitle}>측정 기록</h2>
+        <p className={styles.measureLead}>
+          깔창이 측정한 발의 눌림과 착지 기록이에요.
+        </p>
+        <Card className={styles.pressureCard}>
+          <h3 className={styles.cardTitle}>발에 실린 힘</h3>
+          <p className={styles.cardNote}>각 발의 3곳을 5단계로 표시해요.</p>
+          <InsoleMap pressure={today.pressure} />
+        </Card>
+        <FootContactCard footContact={device.footContact} />
+        {/* 다음 작업에서 S-03a(실험 지표 펼침)로 연결합니다. 지금은 눌러도 아무 일 없음. */}
+        <ExperimentalToggle />
+        <LinkCard
+          to={ROUTES.SUMMARY}
+          title="오늘 요약"
+          description="오늘의 걸음과 평소 대비 변화"
+        />
+        <LinkCard
+          to={ROUTES.CALIBRATION}
+          title="센서 보정"
+          description="측정값이 다르게 느껴질 때"
+        />
+      </section>
+
+      <Button variant="secondary" onClick={scrollToTop}>
+        맨 위로 돌아가기
+      </Button>
+    </main>
+  );
+}
+
+export default TodayView;

@@ -1,0 +1,21 @@
+/* 상단 바 바로 아래: 안내 한 줄 + 글자 버튼 */
+.content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-md) var(--spacing-xl);
+}
+
+.message {
+  margin: 0;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+/* ghost 버튼이 글자 길이만큼만 차지하게 하고, 버튼 안쪽 여백(20)만큼 왼쪽으로 당겨 글자를 안내 문장과 맞춥니다. */
+.action {
+  margin-left: calc(var(--spacing-xl) * -1);
+}
