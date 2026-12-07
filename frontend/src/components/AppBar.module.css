@@ -1,0 +1,40 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  box-sizing: border-box;
+  height: var(--app-bar-height);
+  padding: 0 var(--spacing-xl);
+  background: transparent;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--spacing-2xl);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-text-primary);
+  font-family: var(--font-family);
+  font-size: var(--font-title-size);
+  line-height: var(--font-title-line);
+  cursor: pointer;
+}
+
+.title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}

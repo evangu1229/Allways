@@ -15,3 +15,12 @@ export const ROUTES = Object.freeze({
   FAMILY: '/family',
   OUTING: '/outing',
 });
+
+// 하단 탭이 보이는 화면 (AGENTS.md F5 표의 "하단 탭" 칸). 나머지 화면에서는 숨깁니다.
+export const ROUTES_WITH_BOTTOM_NAV = Object.freeze([
+  ROUTES.WALK,
+  ROUTES.SUMMARY,
+  ROUTES.CHANGE,
+  ROUTES.GAME,
+  ROUTES.DEVICE,
+]);

@@ -92,6 +92,8 @@
   --radius-md: 24px;
   --radius-lg: 30px;
   --radius-full: 100px;
+  --radius-tab: 14px;           /* 하단 탭 */
+  --radius-pill: 999px;         /* 배지처럼 완전히 둥근 모양 */
 
   /* ── 그림자 ── */
   --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -113,6 +115,12 @@
   --font-label-weight: 600;
   --font-label-line: 24px;
 
+  --font-button-size: 18px;     /* 큰 버튼 글자 */
+  --font-button-line: 28px;
+
+  --font-subtitle-size: 20px;   /* 섹션 제목 */
+  --font-subtitle-line: 28px;
+
   --font-caption-size: 14px;
   --font-caption-weight: 500;
   --font-caption-line: 20px;
@@ -127,4 +135,11 @@
   /* ── 화면 ── */
   --screen-width: 360px;
   --screen-max-width: 430px;
+
+  /* ── 상단 바 · 하단 탭 (Figma 컴포넌트 "App Bar", "Bottom Nav") ── */
+  --app-bar-height: 64px;
+  --bottom-nav-height: 73px;            /* 위 선 1 + 위 여백 10 + 탭 48 + 아래 여백 14 */
+  --bottom-nav-padding-top: 10px;
+  --bottom-nav-padding-bottom: 14px;
+  --badge-padding-y: 2px;
 }

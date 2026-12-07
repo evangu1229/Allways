@@ -1,0 +1,21 @@
+/* 틀 바깥: 데스크톱에서 폰 화면처럼 보이도록 조금 더 진한 회색 */
+.backdrop {
+  min-height: 100dvh;
+  background: var(--color-border-default);
+}
+
+/* 폰 화면 틀 */
+.frame {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: var(--screen-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--color-bg-canvas);
+}
+
+/* 하단 탭에 내용이 가려지지 않게 아래 여백 */
+.withNav {
+  padding-bottom: var(--bottom-nav-height);
+}

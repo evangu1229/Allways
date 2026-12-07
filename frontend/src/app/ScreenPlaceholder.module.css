@@ -4,7 +4,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--spacing-md);
-  min-height: 100vh;
+  flex: 1;
   padding: var(--spacing-xl);
   background: var(--color-bg-canvas);
   color: var(--color-text-primary);
