@@ -1,0 +1,110 @@
+.caption,
+.steps,
+.minutes,
+.statusTitle {
+  margin: 0;
+}
+
+.caption {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.activity {
+  margin-top: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+}
+
+/* 걸음 수(왼쪽)와 걸은 시간(오른쪽)을 한 줄에 */
+.totals {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  color: var(--color-status-good);
+}
+
+/* Figma 34 SemiBold → 큰 숫자 변수(36)로 맞춤 */
+.steps {
+  font-size: var(--font-number-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+/* Figma 22 Medium → 섹션 제목 변수(20)로 맞춤 */
+.minutes {
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-medium);
+}
+
+.divider {
+  width: 100%;
+  height: 2px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.statusTitle {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding-left: var(--spacing-2xs);
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+}
+
+/* 10px 점: 기록된 항목은 초록, 확인할 항목은 회색 */
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-strong);
+}
+
+.dotOk {
+  background: var(--color-status-good);
+}
+
+.label {
+  flex: 1;
+}
+
+.value,
+.valueOk {
+  font-size: var(--font-caption-size);
+}
+
+.value {
+  color: var(--color-text-secondary);
+}
+
+.valueOk {
+  color: var(--color-status-good);
+}

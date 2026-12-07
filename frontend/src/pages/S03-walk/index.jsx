@@ -15,6 +15,7 @@ import ErrorView from './ErrorView.jsx';
 import AnalyzingView from './AnalyzingView.jsx';
 import OneFootView from './OneFootView.jsx';
 import NeedsCalibrationView from './NeedsCalibrationView.jsx';
+import SensorCheckView from './SensorCheckView.jsx';
 import { formatTimeAgo } from './format.js';
 
 // 화면 데이터를 api/에서 한 번에 받아 옵니다.
@@ -67,6 +68,7 @@ const VIEWS = {
     connection: 'right-off',
   },
   'needs-calibration': { gradient: 'focus-light', View: NeedsCalibrationView },
+  'sensor-check': { gradient: 'rose-alert-light', View: SensorCheckView },
 };
 
 // S-03 오늘의 걸음. 지원하는 ?state= 값은 README.md를 봅니다.
