@@ -1,0 +1,50 @@
+/* Figma: 위 12, 양옆 20, 사이 12 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-2xl);
+}
+
+.title,
+.description,
+.statusText {
+  margin: 0;
+  text-align: center;
+}
+
+/* Figma 26 SemiBold → 화면 제목 변수(24)로 맞춤 */
+.title {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl) 0 var(--spacing-sm);
+}
+
+/* 240×2 회색 막대 */
+.emptyFlow {
+  width: 240px;
+  height: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+
+.statusText {
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
