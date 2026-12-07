@@ -52,6 +52,14 @@ export const todayWalk = {
   lastRecordedAt: new Date(Date.now() - 20 * 1000).toISOString(),
 };
 
+// 분석 준비 진행도 (Figma S-03-CS01: 왼발 12/20, 오른발 10/20 → 55%)
+/** @type {import('../api/types.js').AnalysisProgress} */
+export const analysisProgress = {
+  leftSteps: 12,
+  rightSteps: 10,
+  requiredSteps: 20,
+};
+
 // 이번 주 (DEMO_TODAY가 목요일): 월~수 걸은 날, 목 오늘, 금~일 아직 안 온 날
 const MONDAY = addDays(DEMO_TODAY, -3);
 

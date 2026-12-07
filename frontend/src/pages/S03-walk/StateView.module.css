@@ -1,0 +1,49 @@
+/* 상태 화면 공통 (Figma "Dashboard · state layout"): 양옆 20, 사이 10 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-sm) + var(--spacing-2xs));
+  padding: var(--spacing-xs) var(--spacing-xl) var(--spacing-2xl);
+}
+
+.content p {
+  margin: 0;
+}
+
+.date {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 오늘 활동 한 줄 + 그래프: 사이 6 */
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-xs) + var(--spacing-2xs));
+}
+
+.activitySummary {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* 왼발 · 오른발 두 칸 */
+.feet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--color-status-good);
+}
+
+.note {
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+  color: var(--color-text-secondary);
+}

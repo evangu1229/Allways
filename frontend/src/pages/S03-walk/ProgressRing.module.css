@@ -1,0 +1,43 @@
+/* Figma 영역 320×168: 원 160은 위에서 4 아래, 숫자는 위에서 42, 글자는 98 */
+.ring {
+  position: relative;
+  height: 168px;
+}
+
+.svg {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  display: block;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.track {
+  stroke: var(--color-border-default);
+}
+
+.value {
+  stroke: var(--color-status-good);
+}
+
+.percent,
+.label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.percent {
+  top: 42px;
+  font-size: var(--font-display-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-status-good);
+}
+
+.label {
+  top: 98px;
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}

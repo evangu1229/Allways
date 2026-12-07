@@ -58,6 +58,15 @@
  */
 
 /**
+ * 보행 지표 분석 준비 진행도 (S-03-CS01 "걸음을 읽고 있어요").
+ * 양발 각각 유효 걸음이 requiredSteps만큼 모이면 보행 지표를 보여줍니다.
+ * @typedef {Object} AnalysisProgress
+ * @property {number} leftSteps 왼발 유효 걸음. 예: 12
+ * @property {number} rightSteps 오른발 유효 걸음. 예: 10
+ * @property {number} requiredSteps 한 발에 필요한 유효 걸음. 예: 20
+ */
+
+/**
  * 이번 주 하루 (요일 줄 한 칸). 월요일부터 일요일까지 7개를 돌려줍니다.
  * @typedef {Object} WeekDay
  * @property {string} date YYYY-MM-DD

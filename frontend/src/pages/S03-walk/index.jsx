@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
+  getAnalysisProgress,
   getDeviceStatus,
   getTodayWalk,
   getWeekWalks,
@@ -11,6 +12,7 @@ import HeroGradient from '../../components/HeroGradient.jsx';
 import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import TodayView from './TodayView.jsx';
 import ErrorView from './ErrorView.jsx';
+import AnalyzingView from './AnalyzingView.jsx';
 import { formatTimeAgo } from './format.js';
 
 // 화면 데이터를 api/에서 한 번에 받아 옵니다.
@@ -21,9 +23,18 @@ function useWalkData() {
 
   useEffect(() => {
     let active = true;
-    Promise.all([getTodayWalk(), getWeekWalks(), getDeviceStatus()])
-      .then(([today, week, device]) => {
-        if (active) setResult({ status: 'ready', data: { today, week, device } });
+    Promise.all([
+      getTodayWalk(),
+      getWeekWalks(),
+      getDeviceStatus(),
+      getAnalysisProgress(),
+    ])
+      .then(([today, week, device, analysis]) => {
+        if (active)
+          setResult({
+            status: 'ready',
+            data: { today, week, device, analysis },
+          });
       })
       .catch((error) => {
         if (import.meta.env.DEV)
@@ -43,10 +54,10 @@ function useWalkData() {
   return [result, reload];
 }
 
-// state별 상단 그라데이션 (AGENTS.md F7, Figma 각 프레임 기준)
-const GRADIENT = {
-  default: 'morning-light',
-  error: 'morning-light',
+// state별 화면과 상단 그라데이션 (AGENTS.md F7, Figma 각 프레임 기준)
+const VIEWS = {
+  default: { gradient: 'morning-light', View: TodayView },
+  analyzing: { gradient: 'focus-light', View: AnalyzingView },
 };
 
 // S-03 오늘의 걸음. 지원하는 ?state= 값은 README.md를 봅니다.
@@ -56,7 +67,8 @@ function WalkPage() {
   const [{ status, data }, reload] = useWalkData();
 
   const failed = status === 'error' || requested === 'error';
-  const state = failed ? 'error' : GRADIENT[requested] ? requested : 'default';
+  // 모르는 state 값이면 기본 상태로 보여줍니다.
+  const { gradient, View } = VIEWS[requested] ?? VIEWS.default;
 
   // "다시 시도": 다시 불러옵니다. ?state=error로 들어온 경우에는 기본 상태로 돌아갑니다.
   const retry = () => {
@@ -65,7 +77,7 @@ function WalkPage() {
   };
 
   return (
-    <HeroGradient variant={GRADIENT[state]}>
+    <HeroGradient variant={failed ? 'morning-light' : gradient}>
       <AppBar
         title="오늘의 걸음"
         right={
@@ -79,7 +91,7 @@ function WalkPage() {
         }
       />
       {failed && <ErrorView onRetry={retry} />}
-      {!failed && data && <TodayView data={data} />}
+      {!failed && data && <View data={data} />}
     </HeroGradient>
   );
 }

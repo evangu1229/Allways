@@ -1,4 +1,4 @@
-import { todayWalk, weekWalks } from '../mocks/walk.js';
+import { analysisProgress, todayWalk, weekWalks } from '../mocks/walk.js';
 import { respond } from './respond.js';
 
 /**
@@ -15,4 +15,12 @@ export function getTodayWalk() {
  */
 export function getWeekWalks() {
   return respond(weekWalks);
+}
+
+/**
+ * 보행 지표 분석 준비 진행도 (양발 유효 걸음 수)
+ * @returns {Promise<import('./types.js').AnalysisProgress>}
+ */
+export function getAnalysisProgress() {
+  return respond(analysisProgress);
 }
