@@ -10,7 +10,7 @@ import { formatDateWithWeekday, formatNumber } from './format.js';
 import styles from './StateView.module.css';
 
 // 기록 중인 발 (Figma 시연: 왼발만 기록, 오른발은 기다리는 중).
-// 상단 바 인솔 표시는 index.jsx에서 'right-off'로 맞춥니다.
+// 상단 바 인솔 표시는 Figma대로 기기 상태(양발)를 그대로 보여줍니다.
 const ONE_FOOT_RECORDING_SIDE = 'left';
 
 // 한쪽 인솔만 기록 중 (state=one-foot, Figma "S-03-CS02 · 오늘의 걸음 · FULL CONTENT")

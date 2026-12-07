@@ -67,12 +67,8 @@ const VIEWS = {
     props: { experimental: true },
   },
   analyzing: { gradient: 'focus-light', View: AnalyzingView },
-  // props: 화면에 더 넘길 값 / connection: 상단 바 인솔 표시를 이 상태에 맞게 덮어씁니다 (오른발 꺼짐).
-  'one-foot': {
-    gradient: 'focus-light',
-    View: OneFootView,
-    connection: 'right-off',
-  },
+  // props: 화면에 더 넘길 값
+  'one-foot': { gradient: 'focus-light', View: OneFootView },
   'needs-calibration': { gradient: 'focus-light', View: NeedsCalibrationView },
   'sensor-check': { gradient: 'rose-alert-light', View: SensorCheckView },
   'rest-day': {
@@ -95,7 +91,7 @@ function WalkPage() {
 
   const failed = status === 'error' || requested === 'error';
   // 모르는 state 값이면 기본 상태로 보여줍니다.
-  const { gradient, View, connection, props } =
+  const { gradient, View, props } =
     VIEWS[requested] ?? VIEWS.default;
 
   // "다시 시도": 다시 불러옵니다. ?state=error로 들어온 경우에는 기본 상태로 돌아갑니다.
@@ -112,7 +108,7 @@ function WalkPage() {
           !failed &&
           data && (
             <InsoleIndicator
-              state={connection ?? data.device.connection}
+              state={data.device.connection}
               time={formatTimeAgo(data.today.lastRecordedAt)}
             />
           )
