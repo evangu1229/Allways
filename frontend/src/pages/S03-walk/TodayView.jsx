@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { useSearchParams } from 'react-router';
 import { ROUTES } from '../../app/routes.js';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
@@ -12,15 +13,27 @@ import WalkTimeline from './WalkTimeline.jsx';
 import GaitRecordCard from './GaitRecordCard.jsx';
 import FootContactCard from './FootContactCard.jsx';
 import ExperimentalToggle from './ExperimentalToggle.jsx';
+import ExperimentalCard from './ExperimentalCard.jsx';
 import { formatDateWithWeekday, formatMonthDay, formatNumber } from './format.js';
 import { scrollBehavior } from './scroll.js';
 import styles from './WalkPage.module.css';
 
-// 기본 상태 (Figma "S-03 · 오늘의 걸음")
+// 기본 상태 (Figma "S-03 · 오늘의 걸음")와 실험 지표 펼침 (Figma "S-03a · 실험 지표 펼침")
+// "실험 지표 펼치기"를 누르면 ?state=experimental 로 바뀌고, 펼친 카드의 머리줄을 누르면 다시 접힙니다.
 // data: { today: WalkRecord, week: WeekDay[], device: DeviceStatus }
-function TodayView({ data }) {
+// experimental: 실험 지표를 펼쳐 보여줄지
+function TodayView({ data, experimental = false }) {
   const { today, week, device } = data;
   const recordRef = useRef(null);
+  const [, setSearchParams] = useSearchParams();
+
+  // 펼치고 접어도 스크롤 위치는 그대로 둡니다.
+  const setExperimental = (open) => {
+    setSearchParams(open ? { state: 'experimental' } : {}, {
+      replace: true,
+      preventScrollReset: true,
+    });
+  };
 
   const scrollToRecord = () => {
     recordRef.current?.scrollIntoView({
@@ -101,8 +114,14 @@ function TodayView({ data }) {
           <InsoleMap pressure={today.pressure} />
         </Card>
         <FootContactCard footContact={device.footContact} />
-        {/* 다음 작업에서 S-03a(실험 지표 펼침)로 연결합니다. 지금은 눌러도 아무 일 없음. */}
-        <ExperimentalToggle />
+        {experimental ? (
+          <ExperimentalCard
+            landingAngle={today.landingAngle}
+            onCollapse={() => setExperimental(false)}
+          />
+        ) : (
+          <ExperimentalToggle onClick={() => setExperimental(true)} />
+        )}
         <LinkCard
           to={ROUTES.SUMMARY}
           title="오늘 요약"

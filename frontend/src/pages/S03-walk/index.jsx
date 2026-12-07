@@ -60,8 +60,13 @@ function useWalkData() {
 // state별 화면과 상단 그라데이션 (AGENTS.md F7, Figma 각 프레임 기준)
 const VIEWS = {
   default: { gradient: 'morning-light', View: TodayView },
+  experimental: {
+    gradient: 'morning-light',
+    View: TodayView,
+    props: { experimental: true },
+  },
   analyzing: { gradient: 'focus-light', View: AnalyzingView },
-  // connection: 상단 바 인솔 표시를 이 상태에 맞게 덮어씁니다 (오른발 꺼짐).
+  // props: 화면에 더 넘길 값 / connection: 상단 바 인솔 표시를 이 상태에 맞게 덮어씁니다 (오른발 꺼짐).
   'one-foot': {
     gradient: 'focus-light',
     View: OneFootView,
@@ -79,7 +84,8 @@ function WalkPage() {
 
   const failed = status === 'error' || requested === 'error';
   // 모르는 state 값이면 기본 상태로 보여줍니다.
-  const { gradient, View, connection } = VIEWS[requested] ?? VIEWS.default;
+  const { gradient, View, connection, props } =
+    VIEWS[requested] ?? VIEWS.default;
 
   // "다시 시도": 다시 불러옵니다. ?state=error로 들어온 경우에는 기본 상태로 돌아갑니다.
   const retry = () => {
@@ -102,7 +108,7 @@ function WalkPage() {
         }
       />
       {failed && <ErrorView onRetry={retry} />}
-      {!failed && data && <View data={data} />}
+      {!failed && data && <View data={data} {...props} />}
     </HeroGradient>
   );
 }

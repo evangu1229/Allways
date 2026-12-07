@@ -48,6 +48,8 @@ export const todayWalk = {
     title: '오른발을 조금 더 오래 디뎠어요.',
     note: '평소와 다른지는 기록을 더 모아야 알 수 있어요.',
   },
+  // 실험 지표 (Figma S-03a "두 발의 착지 각도": 12.0° / 14.4°, 차이 2.4°)
+  landingAngle: { leftDeg: 12.0, rightDeg: 14.4 },
   // Figma 상단 바 "방금 전"이 되도록 앱을 연 시각의 20초 전으로 둡니다.
   lastRecordedAt: new Date(Date.now() - 20 * 1000).toISOString(),
 };

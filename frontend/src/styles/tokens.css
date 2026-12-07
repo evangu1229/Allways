@@ -156,6 +156,9 @@
   --font-body-sm-size: 15px;    /* "간격 변동 6%" */
   --font-micro-size: 11px;      /* 그림 속 글자 (걸음의 리듬 "왼발·오른발") */
   --font-display-size: 40px;    /* 원형 진행도 숫자 ("55%") */
+  --font-metric-size: 30px;     /* 실험 지표 숫자 ("12.0°") */
+  --font-metric-sm-size: 26px;  /* 실험 지표 작은 숫자 ("2.4°") */
+  --font-footnote-size: 13px;   /* 실험 지표 안내 ("시연 예시") */
 
   /* ── 화면 ── */
   --screen-width: 360px;

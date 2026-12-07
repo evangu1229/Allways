@@ -1,0 +1,157 @@
+/* Figma: 안쪽 여백 16, 사이 14, 모서리 16, 얇은 테두리 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-md) + var(--spacing-2xs));
+  width: 100%;
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+}
+
+.card p,
+.card h3,
+.card figure {
+  margin: 0;
+}
+
+/* 머리줄: 누르면 접힘 */
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+}
+
+.title {
+  flex: 1;
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.tag {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+/* 펼친 상태: › 를 위로 돌림 */
+.chevron {
+  display: inline-block;
+  transform: rotate(-90deg);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  color: var(--color-text-tertiary);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+.metricTitle {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.metricNote {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 왼발·오른발 두 칸 */
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-lg);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.footLabel {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.copPath {
+  display: block;
+  width: 84px;
+  height: 210px;
+}
+
+.legend {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-status-good);
+  text-align: center;
+  white-space: pre;
+}
+
+.footnote {
+  font-size: var(--font-footnote-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+.angle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.angleImage {
+  display: block;
+  width: 100%;
+  max-width: 136px;
+  height: 75px;
+}
+
+.angleValue {
+  font-size: var(--font-metric-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-status-good);
+}
+
+/* 좌우 각도 차이 상자 */
+.difference {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-status-good-subtle);
+  color: var(--color-status-good);
+}
+
+.differenceLabel {
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-weight-medium);
+}
+
+.differenceValue {
+  font-size: var(--font-metric-sm-size);
+  font-weight: var(--font-weight-semibold);
+}

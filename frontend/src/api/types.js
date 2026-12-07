@@ -41,6 +41,13 @@
  */
 
 /**
+ * 두 발의 착지 각도 (실험 지표, S-03a "두 발의 착지 각도"). 좌우 차이는 화면에서 계산합니다.
+ * @typedef {Object} LandingAngle
+ * @property {number} leftDeg 왼발 착지 각도 (도). 예: 12.0
+ * @property {number} rightDeg 오른발 착지 각도 (도). 예: 14.4
+ */
+
+/**
  * 하루 걸음 기록. S-03, S-04, S-08, S-10이 함께 씁니다.
  * @typedef {Object} WalkRecord
  * @property {string} date 기록한 날 (YYYY-MM-DD)
@@ -54,6 +61,7 @@
  * @property {number} stepIntervalVariationPercent 걸음 간격 변동 (%). 예: 6
  * @property {FootPressure} pressure 발 부위별 눌림 강도
  * @property {WalkObservation} observation 오늘의 걸음 특징
+ * @property {LandingAngle} landingAngle 두 발의 착지 각도 (실험 지표, S-03a)
  * @property {string} lastRecordedAt 마지막으로 기록된 시각 (ISO 8601)
  */
 
