@@ -1,12 +1,12 @@
-/* Figma: 안쪽 여백 16, 사이 14, 모서리 16, 얇은 테두리 */
+/* Figma: 안쪽 여백 16, 사이 14, 모서리 16, 얇은 테두리 #e2e7e1 */
 .card {
   display: flex;
   flex-direction: column;
   gap: calc(var(--spacing-md) + var(--spacing-2xs));
   width: 100%;
   padding: var(--spacing-lg);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-ms);
   background: var(--color-bg-surface);
 }
 
@@ -58,7 +58,7 @@
   height: 1px;
   margin: 0;
   border: 0;
-  background: var(--color-border-default);
+  background: var(--color-border-soft);
 }
 
 .metricTitle {
@@ -142,7 +142,7 @@
   gap: var(--spacing-xs);
   padding: var(--spacing-md);
   border-radius: var(--radius-sm);
-  background: var(--color-status-good-subtle);
+  background: var(--color-status-good-soft);
   color: var(--color-status-good);
 }
 

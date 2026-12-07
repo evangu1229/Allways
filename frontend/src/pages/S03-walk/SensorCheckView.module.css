@@ -27,16 +27,15 @@
   color: var(--color-status-good);
 }
 
-/* Figma 34 SemiBold → 큰 숫자 변수(36)로 맞춤 */
+/* Figma 34 SemiBold */
 .steps {
-  font-size: var(--font-number-size);
+  font-size: var(--font-number-md-size);
   font-weight: var(--font-weight-semibold);
-  line-height: 1.4;
 }
 
-/* Figma 22 Medium → 섹션 제목 변수(20)로 맞춤 */
+/* Figma 22 Medium */
 .minutes {
-  font-size: var(--font-subtitle-size);
+  font-size: var(--font-number-sm-size);
   font-weight: var(--font-weight-medium);
 }
 
@@ -45,7 +44,7 @@
   height: 2px;
   margin: 0;
   border: 0;
-  background: var(--color-border-default);
+  background: var(--color-divider-soft);
 }
 
 .status {
@@ -85,7 +84,7 @@
   width: 10px;
   height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--color-border-strong);
+  background: var(--color-status-pending);
 }
 
 .dotOk {

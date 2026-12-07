@@ -12,7 +12,8 @@ function AnalyzingView({ data }) {
   const { today, analysis } = data;
   const { leftSteps, rightSteps, requiredSteps } = analysis;
   const percent = Math.round(
-    ((Math.min(leftSteps, requiredSteps) + Math.min(rightSteps, requiredSteps)) /
+    ((Math.min(leftSteps, requiredSteps) +
+      Math.min(rightSteps, requiredSteps)) /
       (requiredSteps * 2)) *
       100,
   );

@@ -14,7 +14,11 @@ import GaitRecordCard from './GaitRecordCard.jsx';
 import FootContactCard from './FootContactCard.jsx';
 import ExperimentalToggle from './ExperimentalToggle.jsx';
 import ExperimentalCard from './ExperimentalCard.jsx';
-import { formatDateWithWeekday, formatMonthDay, formatNumber } from './format.js';
+import {
+  formatDateWithWeekday,
+  formatMonthDay,
+  formatNumber,
+} from './format.js';
 import { scrollBehavior } from './scroll.js';
 import styles from './WalkPage.module.css';
 

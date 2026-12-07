@@ -13,11 +13,10 @@
   text-align: center;
 }
 
-/* Figma 26 SemiBold → 화면 제목 변수(24)로 맞춤 */
+/* Figma 26 SemiBold */
 .title {
-  font-size: var(--font-title-size);
-  font-weight: var(--font-title-weight);
-  line-height: var(--font-title-line);
+  font-size: var(--font-greeting-size);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text-primary);
 }
 

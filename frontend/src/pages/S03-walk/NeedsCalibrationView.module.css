@@ -4,12 +4,12 @@
   gap: var(--spacing-sm);
 }
 
-/* Figma 23 SemiBold / 36 → 화면 제목 변수(24)로 맞춤 */
+/* Figma 23 SemiBold / 36 */
 .title {
   margin: 0;
-  font-size: var(--font-title-size);
-  font-weight: var(--font-title-weight);
-  line-height: var(--font-title-line);
+  font-size: var(--font-state-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-state-title-line);
   color: var(--color-text-primary);
 }
 

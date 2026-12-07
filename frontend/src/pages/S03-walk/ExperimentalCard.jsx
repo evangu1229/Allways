@@ -69,7 +69,8 @@ function ExperimentalCard({ landingAngle, onCollapse }) {
         </span>
       </div>
       <p className={styles.footnote}>
-        센서로 추정한 실험 지표예요. 건강 상태를 판단하는 용도로 사용하지 않아요.
+        센서로 추정한 실험 지표예요. 건강 상태를 판단하는 용도로 사용하지
+        않아요.
       </p>
     </section>
   );
