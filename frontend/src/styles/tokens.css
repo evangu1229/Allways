@@ -1,0 +1,130 @@
+/* ALLWays 디자인 토큰
+   출처: Figma "3차 프로젝트" › 하이파이 UI(S-03 오늘의 걸음)에 적용된 변수
+   위치: src/styles/tokens.css
+   이 파일은 리드만 수정합니다. 화면 코드에서는 색·간격 값을 직접 쓰지 말고 아래 변수를 사용하세요. */
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
+
+:root {
+  /* ── 배경 ── */
+  --color-bg-canvas: #f6f5f0;        /* 화면 배경(회색) */
+  --color-bg-surface: #ffffff;       /* 카드 */
+  --color-bg-brand: #84253f;         /* LG 버건디 */
+  --color-bg-brand-subtle: #f5e5e8;
+
+  /* ── 글자 ── */
+  --color-text-primary: #242821;
+  --color-text-secondary: #57554f;
+  --color-text-tertiary: #85827c;
+  --color-text-brand: #84253f;
+  --color-text-on-dark: #ffffff;
+
+  /* ── 선 ── */
+  --color-border-default: #e2dfda;
+  --color-border-strong: #cbc7c1;
+
+  /* ── 상태 ── */
+  --color-status-good: #34594b;
+  --color-status-good-subtle: #e6efe9;
+  --color-status-critical: #c7372f;
+  --color-sage: #8cb09b;
+
+  /* ── 인솔 눌림 강도 (1 약함 → 5 강함) ── */
+  --color-pressure-1: #f5e5e8;
+  --color-pressure-2: #ebc8d3;
+  --color-pressure-3: #c98a9b;
+  --color-pressure-4: #a4506a;
+  --color-pressure-5: #84253f;
+
+  /* ── 상단 그라데이션 (Figma 하이파이 UI › 에셋 › Gradient Palette 01 · Existing 6종) ──
+     사용법: 화면 맨 위 360×458 영역에 배경으로 깔고, 그 위에 --gradient-fade-to-canvas를 겹쳐
+     아래쪽이 화면 배경(회색)으로 자연스럽게 이어지게 합니다. */
+
+  /* 대시보드 · 걷기 · 시작 */
+  --gradient-morning-light:
+    radial-gradient(58.8% 58.8% at 50% 100%, rgba(255,253,248,0.95) 0%, rgba(255,253,248,0.52) 45%, rgba(255,253,248,0) 100%),
+    radial-gradient(54.3% 54.3% at 7% 17%, rgba(191,221,240,0.95) 0%, rgba(191,221,240,0.52) 45%, rgba(191,221,240,0) 100%),
+    radial-gradient(58.1% 58.1% at 76% 19%, rgba(255,240,193,0.95) 0%, rgba(255,240,193,0.52) 45%, rgba(255,240,193,0) 100%),
+    linear-gradient(180deg, #e5f1f8 0%, #fcfaf1 100%);
+
+  /* 오늘 요약 · TV · 복귀 */
+  --gradient-ambient-light:
+    radial-gradient(71.4% 71.4% at 15% 86%, rgba(248,215,217,0.95) 0%, rgba(248,215,217,0.52) 45%, rgba(248,215,217,0) 100%),
+    radial-gradient(56.8% 56.8% at 72% 83%, rgba(255,228,184,0.95) 0%, rgba(255,228,184,0.52) 45%, rgba(255,228,184,0) 100%),
+    radial-gradient(55.6% 55.6% at 86% 23%, rgba(210,235,221,0.95) 0%, rgba(210,235,221,0.52) 45%, rgba(210,235,221,0) 100%),
+    radial-gradient(55.6% 55.6% at 13% 20%, rgba(216,219,246,0.95) 0%, rgba(216,219,246,0.52) 45%, rgba(216,219,246,0) 100%),
+    linear-gradient(180deg, #f1f3f8 0%, #fdf8f1 100%);
+
+  /* 쉬어 간 날 · 기록 없음 */
+  --gradient-quiet-light:
+    radial-gradient(64.1% 64.1% at 56% 91%, rgba(255,243,220,0.95) 0%, rgba(255,243,220,0.52) 45%, rgba(255,243,220,0) 100%),
+    radial-gradient(62.5% 62.5% at 85% 33%, rgba(228,224,242,0.95) 0%, rgba(228,224,242,0.52) 45%, rgba(228,224,242,0) 100%),
+    radial-gradient(55.6% 55.6% at 18% 20%, rgba(209,227,236,0.95) 0%, rgba(209,227,236,0.52) 45%, rgba(209,227,236,0) 100%),
+    linear-gradient(180deg, #e7eff4 0%, #faf8f4 100%);
+
+  /* 센서 보정 · 연결 · 게임 */
+  --gradient-focus-light:
+    radial-gradient(66.7% 66.7% at 65% 96%, rgba(255,247,218,0.95) 0%, rgba(255,247,218,0.52) 45%, rgba(255,247,218,0) 100%),
+    radial-gradient(60.2% 60.2% at 86% 12%, rgba(217,233,246,0.95) 0%, rgba(217,233,246,0.52) 45%, rgba(217,233,246,0) 100%),
+    radial-gradient(61% 61% at 15% 28%, rgba(206,230,223,0.95) 0%, rgba(206,230,223,0.52) 45%, rgba(206,230,223,0) 100%),
+    linear-gradient(180deg, #e7f1ee 0%, #fbfaf5 100%);
+
+  /* 센서 측정 확인 필요 */
+  --gradient-rose-alert-light: linear-gradient(180deg, #f0c6c9 0%, #f8e1df 50%, #ffffff 100%);
+
+  /* 오늘 요약 · 하루의 마무리 */
+  --gradient-sunset-glow: linear-gradient(180deg, #f2cfbf 0%, #f9e4bc 33.333%, #e4dcef 66.667%, #ffffff 100%);
+
+  /* 그라데이션 아래쪽을 화면 배경으로 녹이는 덮개 (Figma "White fade · editable gradient") */
+  --gradient-fade-to-canvas: linear-gradient(180deg, rgba(246,245,240,0) 0%, rgba(246,245,240,0) 28%, rgba(246,245,240,0.2) 55%, rgba(246,245,240,0.65) 78%, #f6f5f0 100%);
+  --gradient-hero-height: 458px;
+
+  /* ── 간격 ── */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+
+  /* ── 모서리 ── */
+  --radius-sm: 12px;
+  --radius-md: 24px;
+  --radius-lg: 30px;
+  --radius-full: 100px;
+
+  /* ── 그림자 ── */
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  /* ── 글자 ── */
+  --font-family: "IBM Plex Sans KR", system-ui, sans-serif;
+
+  --font-title-size: 24px;      /* 화면 제목 */
+  --font-title-weight: 600;
+  --font-title-line: 32px;
+
+  --font-body-size: 17px;       /* 본문 */
+  --font-body-weight: 400;
+  --font-body-line: 26px;
+
+  --font-body-strong-weight: 600;
+
+  --font-label-size: 17px;      /* 버튼 글자 */
+  --font-label-weight: 600;
+  --font-label-line: 24px;
+
+  --font-caption-size: 14px;
+  --font-caption-weight: 500;
+  --font-caption-line: 20px;
+
+  --font-overline-size: 12px;
+  --font-overline-weight: 600;
+  --font-overline-line: 16px;
+
+  --font-number-size: 36px;     /* 큰 숫자 */
+  --font-number-weight: 700;
+
+  /* ── 화면 ── */
+  --screen-width: 360px;
+  --screen-max-width: 430px;
+}
