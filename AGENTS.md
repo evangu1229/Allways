@@ -109,10 +109,10 @@ frontend/src/
 | 담당 | 화면 폴더 (`frontend/src/pages/`) |
 | --- | --- |
 | ① 구연성 (evangu1229, 팀장) | `S03-walk/`, `S08-summary/` + 공통 기반 전체 |
-| ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/` |
-| ③ 양민주 (minjuyang726) | `S04-change/`, `S01-device/`, `S07-settings/`, `S10-family/` |
-| ④ 서희재 (HJ2828) | `S06-outing/`, `S09-game-common/`, `S09-drum/` |
-| ⑤ 송지원 (jiwonmarch-design) | `S09-fishing/`, `S09-cycling/` |
+| ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/`, `S01-device/`, `S07-settings/` |
+| ③ 송지원 (jiwonmarch-design) | `S06-outing/`, `S04-change/`, `S10-family/` |
+| ④ 서희재 (HJ2828) | `S09-game-common/`, `S09-drum/` |
+| ⑤ 양민주 (minjuyang726) | `S09-fishing/`, `S09-cycling/` |
 
 - 일정과 리뷰 짝꿍은 `docs/evangu1229/03_프론트_일정_역할.md`를 따릅니다. 담당이 바뀌면 이 표도 같이 고칩니다.
 - **내 담당 폴더와 `frontend/src/mocks/<내 화면>.js` 밖의 파일은 수정하지 않습니다.**
