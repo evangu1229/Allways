@@ -167,6 +167,7 @@ frontend/src/
   - Figma 화면에 적용된 그라데이션이 위 표와 다르면 Figma를 따릅니다.
 - 주요 버튼은 화면 아래 고정 위치. 보조 버튼은 글자만 있는 버튼
 - 인솔 그림은 공통 컴포넌트 `<InsoleMap>`(확정 디자인 C-4)만 사용합니다. 눌림 강도는 `--color-pressure-1`~`5` 다섯 단계입니다.
+- 이음이는 공통 컴포넌트 `<Ieumi motion="...">`로만 넣습니다. 영상 파일을 화면에서 직접 불러오지 않습니다. 모션 이름과 쓰는 화면은 `frontend/src/assets/character/README.md`를 봅니다.
 - 공통 컴포넌트(`frontend/src/components/`)에 이미 있는 버튼·카드·탭·시트는 새로 만들지 말고 재사용합니다.
 
 ## F8. 문구 규칙
