@@ -108,13 +108,13 @@ frontend/src/
 
 | 담당 | 화면 폴더 (`frontend/src/pages/`) |
 | --- | --- |
-| ① 팀장 | `S03-walk/`, `S08-summary/` + 공통 기반 전체 |
-| ② | `S12-my-walk/`, `S02-calibration/` |
-| ③ | `S04-change/`, `S01-device/`, `S07-settings/`, `S10-family/` |
-| ④ | `S06-outing/`, `S09-game-common/`, `S09-drum/` |
-| ⑤ | `S09-fishing/`, `S09-cycling/` |
+| ① 구연성 (evangu1229, 팀장) | `S03-walk/`, `S08-summary/` + 공통 기반 전체 |
+| ② 정승환 (gom991002) | `S12-my-walk/`, `S02-calibration/`, `S01-device/`, `S07-settings/` |
+| ③ 송지원 (jiwonmarch-design) | `S06-outing/`, `S04-change/`, `S10-family/` |
+| ④ 서희재 (HJ2828) | `S09-game-common/`, `S09-drum/` |
+| ⑤ 양민주 (minjuyang726) | `S09-fishing/`, `S09-cycling/` |
 
-- 담당자 이름은 확정되면 위 표에 적습니다.
+- 일정과 리뷰 짝꿍은 `docs/evangu1229/03_프론트_일정_역할.md`를 따릅니다. 담당이 바뀌면 이 표도 같이 고칩니다.
 - **내 담당 폴더와 `frontend/src/mocks/<내 화면>.js` 밖의 파일은 수정하지 않습니다.**
 - 팀장 전용 폴더에 변경이 필요하면 코드를 고치지 말고, 무엇이 왜 필요한지 정리해서 사용자에게 알려주세요.
 - 다른 담당자의 화면으로 이동할 때는 `frontend/src/app/routes.js`의 경로 상수를 사용합니다. 주소 문자열을 직접 쓰지 않습니다.
@@ -167,6 +167,7 @@ frontend/src/
   - Figma 화면에 적용된 그라데이션이 위 표와 다르면 Figma를 따릅니다.
 - 주요 버튼은 화면 아래 고정 위치. 보조 버튼은 글자만 있는 버튼
 - 인솔 그림은 공통 컴포넌트 `<InsoleMap>`(확정 디자인 C-4)만 사용합니다. 눌림 강도는 `--color-pressure-1`~`5` 다섯 단계입니다.
+- 이음이는 공통 컴포넌트 `<Ieumi motion="...">`로만 넣습니다. 영상 파일을 화면에서 직접 불러오지 않습니다. 모션 이름과 쓰는 화면은 `frontend/src/assets/character/README.md`를 봅니다.
 - 공통 컴포넌트(`frontend/src/components/`)에 이미 있는 버튼·카드·탭·시트는 새로 만들지 말고 재사용합니다.
 
 ## F8. 문구 규칙
