@@ -4,7 +4,10 @@ node_modules/
 __pycache__/
 .venv/
 .DS_Store
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+dist/
 .idea/
 docs/00_source/*
 !docs/00_source/README.md
