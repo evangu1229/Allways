@@ -327,3 +327,12 @@ Figma "Modal Dialog"와 하이파이 "내 기록 모두 지우기 · 확인 창"
   onCancel={() => setOpen(false)}
 />
 ```
+
+---
+
+## BottomNav · 하던 게임으로 돌아가기
+
+- 게임 화면이 진행 중일 때 `hooks/gameResume.js`의 `setGameResumePath(주소)`로 자기 주소를 적어 두면, 하단 탭 "게임"이 게임 고르기(`/game`) 대신 그 주소로 갑니다.
+- 게임을 끝내거나 처음으로 돌아가면 `clearGameResumePath()`로 지웁니다. 적어 둔 주소가 없으면 원래대로 `/game`으로 갑니다.
+- "게임" 탭은 `/game` 아래 모든 화면(드럼·낚시·자전거)에서 선택된 상태로 보입니다.
+- 지금 쓰는 화면: S-09-F 낚시

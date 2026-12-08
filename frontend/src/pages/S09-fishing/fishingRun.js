@@ -62,15 +62,7 @@ export function sampleRun(game, count) {
   return run;
 }
 
-// 주소로 바로 획득 화면에 들어왔을 때: 그 등급의 물고기를 처음 잡을 때까지 진행한 기록
+// 주소로 바로 획득 화면에 들어왔을 때 보여 줄 기록 (Figma 프레임 값 그대로, mocks의 sampleCatches)
 export function sampleCatch(game, rarity) {
-  let run = createRun(game);
-  for (let i = 0; i < game.catchOrder.length; i += 1) {
-    const result = catchFish(game, run);
-    run = result.run;
-    if (findFish(game, result.record.fishId).rarity === rarity) {
-      return result.record;
-    }
-  }
-  return null;
+  return game.sampleCatches[rarity];
 }

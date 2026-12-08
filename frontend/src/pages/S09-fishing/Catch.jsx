@@ -9,8 +9,7 @@ import rating1 from '../../assets/fishing/rating-1.svg';
 import rating2 from '../../assets/fishing/rating-2.svg';
 import rating3 from '../../assets/fishing/rating-3.svg';
 import rating4 from '../../assets/fishing/rating-4.svg';
-import tunaLarge from '../../assets/fishing/fish-tuna.svg';
-import { FISH_ART } from './fishArt.js';
+import { largeFishArt } from './fishArt.js';
 import { RARITY_LABEL } from './fishingRun.js';
 import styles from './Catch.module.css';
 
@@ -31,7 +30,7 @@ const MOTION_BY_RARITY = {
 // onStop: "그만 낚기" / onAgain: "한 번 더 던지기"
 function Catch({ fish, record, totalFish, onStop, onAgain }) {
   const legendary = fish.rarity === 'legendary';
-  const fishImage = legendary ? tunaLarge : FISH_ART[fish.key]?.color;
+  const fishImage = largeFishArt(fish.key);
   const dexText = record.isNew
     ? `도감에 등록했어요 · ${record.dexCount} / ${totalFish}`
     : `도감 ${record.dexCount} / ${totalFish}`;
@@ -70,7 +69,7 @@ function Catch({ fish, record, totalFish, onStop, onAgain }) {
         <p className={styles.dex}>{dexText}</p>
         <Ieumi
           motion={MOTION_BY_RARITY[fish.rarity]}
-          size={88}
+          size={112}
           className={styles.ieumi}
         />
       </section>
