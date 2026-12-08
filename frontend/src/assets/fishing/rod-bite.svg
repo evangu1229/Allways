@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="186.75" height="385.332" viewBox="0 0 186.75 385.332" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rod">
+<path id="Rod_2" d="M2 72L72 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#5B3A29"/>
+<path id="Line" d="M72 2C118.667 22 145.333 68.6667 152 142" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="UnderLine" d="M152 154V376" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.7"/>
+<g id="Bobber">
+<path id="Vector" d="M152 151C156.971 151 161 146.971 161 142C161 137.029 156.971 133 152 133C147.029 133 143 137.029 143 142C143 146.971 147.029 151 152 151Z" fill="#E04848"/>
+<path id="Vector_2" d="M143 142C143 144.387 143.948 146.676 145.636 148.364C147.324 150.052 149.613 151 152 151C154.387 151 156.676 150.052 158.364 148.364C160.052 146.676 161 144.387 161 142H143Z" fill="white"/>
+</g>
+<path id="Hook" d="M152 376C152 382.667 149.667 385.333 145 384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#DDE3E6"/>
+<g id="BiteRipples">
+<path id="Vector_3" d="M174 146C174 158.15 164.15 168 152 168C139.85 168 130 158.15 130 146C130 133.85 139.85 124 152 124C164.15 124 174 133.85 174 146Z" stroke-width="2" stroke="white"/>
+<path id="Vector_4" d="M186 146C186 164.778 170.778 180 152 180C133.222 180 118 164.778 118 146C118 127.222 133.222 112 152 112C170.778 112 186 127.222 186 146Z" stroke-width="1.5" stroke="white"/>
+</g>
+</g>
+</svg>
