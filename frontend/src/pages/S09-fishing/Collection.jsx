@@ -8,14 +8,18 @@ import styles from './Collection.module.css';
 // FS-09 바다 도감 · Figma "S-09F-09 낚시 · 바다 도감"
 // FS-10 모두 공개 · Figma "S-09F-09b 낚시 바다 도감 모두 공개" (allFound)
 // fish: 물고기 8종 / foundFishIds: 찾은 물고기
-// 나가는 길은 하단 탭 (Figma처럼 뒤로 가기 없음)
-function Collection({ fish, foundFishIds, allFound = false }) {
+// onBack(): 왼쪽 위 뒤로 가기 — 도감을 연 바로 전 화면(오늘의 바다 또는 결과)으로 (Figma에는 없음, 사용자 요청)
+function Collection({ fish, foundFishIds, allFound = false, onBack }) {
   const found = new Set(allFound ? fish.map((item) => item.id) : foundFishIds);
   const count = fish.filter((item) => found.has(item.id)).length;
 
   return (
     <HeroGradient variant="morning-light">
-      <AppBar title="게임" right={<InsoleIndicator time="방금 전" />} />
+      <AppBar
+        title="게임"
+        onBack={onBack}
+        right={<InsoleIndicator time="방금 전" />}
+      />
       <main className={styles.content}>
         <div className={styles.header}>
           <h2 className={styles.title}>바다 도감</h2>

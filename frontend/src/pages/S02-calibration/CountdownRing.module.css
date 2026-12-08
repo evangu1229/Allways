@@ -1,0 +1,78 @@
+/* Figma "Calibration / Character Ring" 기준 배치를 팀장 결정으로 키웠습니다.
+   이음이 120→160, 원·확산광 1.2배, 숫자 34→40. 원이 이음이 발 아래에 7px 겹치는 배치는 Figma 그대로입니다.
+   모든 요소는 가로 가운데 정렬입니다. */
+.stage {
+  position: relative;
+  width: 220px;
+  height: 280px;
+  flex-shrink: 0;
+}
+
+.glow,
+.ring,
+.time,
+.ieumi {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 부드러운 확산광 (Figma 124×116 → 149×139). 원보다 10 위에서 시작 */
+.glow {
+  top: 141px;
+}
+
+/* 트랙과 남은 시간 원 (Figma 100 → 120). 이음이 아래 끝(158)보다 7 위에서 시작 */
+.ring {
+  top: 151px;
+}
+
+/* 남은 시간 원: 그림은 그대로 두고, 보이는 부분만 시계 방향으로 줄입니다.
+   mask의 black/transparent는 색이 아니라 "보임/숨김" 표시입니다. */
+@property --ring-remain {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+.remaining {
+  mask-image: conic-gradient(
+    black calc(var(--ring-remain) * 1turn),
+    transparent 0
+  );
+  animation: ring-drain var(--ring-duration, 3s) linear forwards;
+}
+
+@keyframes ring-drain {
+  to {
+    --ring-remain: 0;
+  }
+}
+
+/* "3초": 원과 같은 자리·크기, 가운데 */
+.time {
+  top: 151px;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  line-height: normal;
+  color: var(--color-status-good);
+}
+
+/* Figma 34 → 40 SemiBold */
+.number {
+  font-size: var(--font-display-size);
+}
+
+/* Figma 18 → 20 SemiBold */
+.unit {
+  font-size: var(--font-subtitle-size);
+}
+
+/* 이음이 160 (위 -2) */
+.ieumi {
+  top: -2px;
+}

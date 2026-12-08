@@ -8,4 +8,9 @@ export {
   getWeekWalks,
 } from './walk.js';
 export { getDeviceOverview, getDeviceStatus } from './device.js';
+export {
+  getCalibrationOverview,
+  getCalibrationResult,
+  getCalibrationSteps,
+} from './calibration.js';
 export { getNavBadges } from './nav.js';
