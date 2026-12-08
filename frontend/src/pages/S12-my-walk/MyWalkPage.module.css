@@ -1,0 +1,71 @@
+.content {
+  flex: 1;
+  padding: var(--spacing-sm) var(--spacing-xl) var(--spacing-xl);
+  text-align: center;
+}
+
+.ieumi {
+  margin: 0 auto var(--spacing-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-title-line);
+}
+
+.copy {
+  margin: var(--spacing-sm) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+.stepCard {
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-lg);
+  text-align: left;
+}
+
+.stepRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.stepNumber {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-text-primary);
+  background: var(--color-bg-subtle);
+  font-weight: var(--font-weight-bold);
+}
+
+.stepRow > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+}
+
+.stepRow strong {
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line);
+}
+
+.stepRow small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+.progress {
+  margin: var(--spacing-xl) 0 var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+}

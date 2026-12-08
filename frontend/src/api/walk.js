@@ -1,12 +1,22 @@
 import { analysisProgress, todayWalk, weekWalks } from '../mocks/walk.js';
 import { respond } from './respond.js';
 
+const CLEARED_KEY = 'allways.demo.walk-records-cleared';
+
+export function clearWalkRecords() {
+  window.localStorage.setItem(CLEARED_KEY, 'true');
+}
+
+export function areWalkRecordsCleared() {
+  return window.localStorage.getItem(CLEARED_KEY) === 'true';
+}
+
 /**
  * 오늘의 걸음 기록
  * @returns {Promise<import('./types.js').WalkRecord>}
  */
 export function getTodayWalk() {
-  return respond(todayWalk);
+  return respond(areWalkRecordsCleared() ? null : todayWalk);
 }
 
 /**
@@ -14,7 +24,7 @@ export function getTodayWalk() {
  * @returns {Promise<import('./types.js').WeekDay[]>}
  */
 export function getWeekWalks() {
-  return respond(weekWalks);
+  return respond(areWalkRecordsCleared() ? [] : weekWalks);
 }
 
 /**
@@ -22,5 +32,7 @@ export function getWeekWalks() {
  * @returns {Promise<import('./types.js').AnalysisProgress>}
  */
 export function getAnalysisProgress() {
-  return respond(analysisProgress);
+  return respond(areWalkRecordsCleared()
+    ? { leftSteps: 0, rightSteps: 0, requiredSteps: analysisProgress.requiredSteps }
+    : analysisProgress);
 }
