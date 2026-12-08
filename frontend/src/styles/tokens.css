@@ -233,4 +233,8 @@
   --color-game-alert: #e04848;      /* 입질 "!", "입질이 왔어요!", "힘이 세요!" */
   --color-game-gold: #e2b54a;       /* 전설 "새로운 친구!", 전설 도감 칸 테두리 */
   --color-game-found-subtle: #e8f4fa; /* 도감에서 찾은 물고기 그림 칸 */
+
+  /* ── 센서 보정 단계 막대 (Figma "Calibration / Segment · 1 of 6", S-02) ── */
+  --color-step-pending: #dfe7e2;    /* 아직 안 한 단계 */
+  --gradient-step-current: linear-gradient(173deg, #c3ded1 0%, #93bdaa 39%, #729b88 71%); /* 지금 단계 */
 }

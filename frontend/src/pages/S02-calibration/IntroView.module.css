@@ -35,23 +35,3 @@
   line-height: var(--font-body-line);
   color: var(--color-text-secondary);
 }
-
-/* 불러오기 실패: 안내 한 줄 + 글자 버튼 (S-03과 같은 모양) */
-.error {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-sm);
-}
-
-.errorMessage {
-  font-size: var(--font-body-size);
-  font-weight: var(--font-body-strong-weight);
-  line-height: var(--font-body-line);
-  color: var(--color-text-primary);
-}
-
-/* ghost 버튼 안쪽 여백(20)만큼 왼쪽으로 당겨 글자를 안내 문장과 맞춥니다. */
-.errorAction {
-  margin-left: calc(var(--spacing-xl) * -1);
-}

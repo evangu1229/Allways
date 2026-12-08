@@ -2,5 +2,5 @@
 // 예: import { getTodayWalk } from '../../api/index.js';
 export { getAnalysisProgress, getTodayWalk, getWeekWalks } from './walk.js';
 export { getDeviceStatus } from './device.js';
-export { getCalibrationOverview } from './calibration.js';
+export { getCalibrationOverview, getCalibrationSteps } from './calibration.js';
 export { getNavBadges } from './nav.js';

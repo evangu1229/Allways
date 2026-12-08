@@ -8,3 +8,15 @@ export const calibrationOverview = [
   { title: '2. 두 발로 서기', detail: '3초' },
   { title: '3. 센서 반응 확인', detail: '까치발 · 뒤꿈치 · 바깥쪽' },
 ];
+
+/** @type {import('../api/types.js').CalibrationStep[]} */
+export const calibrationSteps = [
+  // Figma "S-02-STEP01 · 왼발 들기"
+  {
+    id: 'lift-left',
+    title: '왼발 들기',
+    instruction: '왼발을 살짝 들어 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 오른발 들기',
+  },
+];

@@ -107,4 +107,14 @@
  * @property {string} detail 걸리는 시간이나 동작. 예: "각 3초"
  */
 
+/**
+ * 센서 보정 동작 한 단계 (S-02-STEP01~06)
+ * @typedef {Object} CalibrationStep
+ * @property {'lift-left' | 'lift-right' | 'stand' | 'tiptoe' | 'heel' | 'outer-edge'} id 단계 이름 (화면 주소의 ?state= 값과 같음)
+ * @property {string} title 단계 제목. 예: "왼발 들기"
+ * @property {string} instruction 동작 안내. 예: "왼발을 살짝 들어 주세요."
+ * @property {number} holdSec 자세를 유지하는 시간 (초). 예: 3
+ * @property {string} nextLabel 다음 단계 버튼 글자. 예: "다음: 오른발 들기"
+ */
+
 export {};

@@ -4,6 +4,8 @@ import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
+import LoadError from './LoadError.jsx';
+import { STEP_ORDER } from './steps.js';
 import pageStyles from './CalibrationPage.module.css';
 import styles from './IntroView.module.css';
 
@@ -38,20 +40,10 @@ function IntroView({ status, data, onRetry }) {
         </Card>
       )}
 
-      {/* Figma 프레임 없음: S-03 불러오기 실패와 같은 문구 */}
-      {status === 'error' && (
-        <div className={styles.error} role="alert">
-          <p className={styles.errorMessage}>기록을 불러오지 못했어요</p>
-          <div className={styles.errorAction}>
-            <Button variant="ghost" size="medium" onClick={onRetry}>
-              다시 시도
-            </Button>
-          </div>
-        </div>
-      )}
+      {status === 'error' && <LoadError onRetry={onRetry} />}
 
       <BottomActions>
-        <Button onClick={() => setSearchParams({ state: 'lift-left' })}>
+        <Button onClick={() => setSearchParams({ state: STEP_ORDER[0] })}>
           보정 시작
         </Button>
         <Button
