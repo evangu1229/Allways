@@ -30,9 +30,11 @@
 
 /* 접힌 상태: › 를 아래로 돌림 (펼친 카드는 위로, ExperimentalCard)
    › 글자가 상자 아래쪽에 치우쳐 있어 반대로 돌리면 자리가 어긋나므로,
-   펼친 카드 화살표와 같은 자리에 오도록 오른쪽 3px·위 1px 옮깁니다. */
+   펼친 카드 화살표와 같은 자리에 오도록 오른쪽 3px·위 1px 옮깁니다.
+   오른쪽 여백 4는 펼친 카드와 같게 Figma 화살표 자리(카드 오른쪽에서 23.5)에 맞추려는 것 */
 .chevron {
   display: inline-block;
+  margin-right: var(--spacing-xs);
   transform: translate(calc(var(--spacing-2xs) + 1px), -1px) rotate(90deg);
   font-size: var(--font-title-size);
   line-height: var(--font-title-line);
