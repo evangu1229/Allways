@@ -1,0 +1,22 @@
+/* Figma "Content · S-02-ST01": 위 24 (다른 state보다 12 더) */
+.content {
+  padding-top: var(--spacing-2xl);
+}
+
+.content h3 {
+  margin: 0;
+}
+
+/* 이음이 자리 320×222. 제목과 사이 32 (기본 간격 16 + 16) */
+.character {
+  height: 222px;
+  margin-top: var(--spacing-lg);
+}
+
+/* "보정값 저장": Figma 24 SemiBold / 32, 초록 */
+.saved {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-status-good);
+}
