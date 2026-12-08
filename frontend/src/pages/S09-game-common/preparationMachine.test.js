@@ -1,0 +1,129 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createMeasurement, measure, getBeat } from './preparationMachine.js';
+
+const press = (s, side, at) => measure(s, { type: 'press', side }, at);
+const release = (s, side, at) => measure(s, { type: 'release', side }, at);
+const tick = (s, at) => measure(s, { type: 'tick' }, at);
+
+test('양발을 연속 3초 유지해야 통과한다', () => {
+  let s = press(createMeasurement(1), 'left', 100);
+  s = tick(s, 3100);
+  assert.equal(s.status, 'active');
+  s = press(s, 'right', 3200);
+  assert.equal(tick(s, 6199).status, 'active');
+  assert.equal(tick(s, 6200).status, 'success');
+});
+test('키를 일찍 떼면 유지 시간이 초기화된다', () => {
+  let s = press(press(createMeasurement(1), 'left', 0), 'right', 0);
+  s = release(s, 'left', 2000);
+  assert.equal(s.holdElapsed, 0);
+  s = press(s, 'left', 2500);
+  assert.equal(tick(s, 5499).status, 'active');
+  assert.equal(tick(s, 5500).status, 'success');
+});
+test('모든 단계는 장시간 입력이 없어도 기다린다', () => {
+  for (const step of [1, 2, 3]) {
+    const s = tick(createMeasurement(step), 3600000);
+    assert.equal(s.status, 'active');
+    assert.equal(s.count, 0);
+    assert.equal(s.holdElapsed, 0);
+  }
+});
+test('누른 채 반복하거나 누르지 않은 키를 떼어도 횟수가 늘지 않는다', () => {
+  let s = press(createMeasurement(2), 'left', 100);
+  s = press(s, 'left', 200);
+  assert.equal(s.count, 0);
+  s = release(s, 'right', 300);
+  assert.equal(s.count, 0);
+  assert.equal(release(s, 'left', 400).count, 1);
+});
+test('각 동작 사이를 오래 기다려도 세 번에 통과한다', () => {
+  let s = createMeasurement(2);
+  for (const at of [60000, 120000, 3600000])
+    s = release(press(s, 'right', at - 50), 'right', at);
+  assert.equal(s.status, 'success');
+  assert.equal(s.count, 3);
+});
+test('동작을 오래 유지해도 떼면 한 회로 인식한다', () => {
+  const s = press(createMeasurement(2), 'left', 100);
+  assert.equal(release(s, 'left', 60000).count, 1);
+});
+test('동시에 두 발을 내리는 동작은 한 회로 센다', () => {
+  let s = press(press(createMeasurement(2), 'left', 10), 'right', 20);
+  s = release(release(s, 'left', 100), 'right', 100);
+  assert.equal(s.count, 1);
+});
+test('박자 밖 입력, 한 박자에 여러 입력은 성공 횟수를 늘리지 않는다', () => {
+  let s = release(press(createMeasurement(3), 'left', 100), 'left', 200);
+  assert.equal(s.count, 0);
+  s = release(press(s, 'right', 810), 'right', 820);
+  s = release(press(s, 'right', 830), 'right', 840);
+  assert.equal(s.count, 1);
+});
+test('다섯 번 이상 박자를 놓쳐도 완료 횟수를 유지하며 기다린다', () => {
+  let s = release(press(createMeasurement(3), 'left', 810), 'left', 820);
+  s = tick(s, 300000);
+  assert.equal(s.status, 'active');
+  assert.equal(s.count, 1);
+});
+test('박자 사이에 긴 공백이 있어도 세 번 맞추면 통과한다', () => {
+  let s = tick(createMeasurement(3), 20000);
+  for (const at of [20900, 45900, 70900])
+    s = release(press(s, 'right', at - 50), 'right', at);
+  assert.equal(s.status, 'success');
+});
+
+test('첫 원은 화면 진입 즉시 0부터 1초 동안 커진다', () => {
+  assert.equal(getBeat(0).scale, 0);
+  assert.equal(getBeat(0).growing, true);
+  assert.equal(getBeat(500).scale, 0.5);
+  assert.equal(getBeat(1000).growing, false);
+  assert.equal(getBeat(5000).scale, 0);
+  assert.equal(getBeat(5500).scale, 0.5);
+});
+
+test('성공 구간은 원 최대 크기의 70% 이상인 700~999ms뿐이다', () => {
+  for (const [at, expected] of [
+    [0, false],
+    [699, false],
+    [700, true],
+    [999, true],
+    [1000, false],
+    [4800, false],
+    [5700, true],
+  ]) {
+    assert.equal(getBeat(at).canHit, expected);
+    assert.equal(
+      press(createMeasurement(3), 'left', at).count,
+      expected ? 1 : 0,
+    );
+  }
+});
+
+test('일찍 누른 키를 성공 구간에 떼거나 계속 누르고 있어도 성공하지 않는다', () => {
+  const early = press(createMeasurement(3), 'left', 100);
+  assert.equal(release(early, 'left', 900).count, 0);
+  assert.equal(tick(early, 900).count, 0);
+  assert.equal(press(early, 'left', 900).count, 0);
+});
+
+test('성공 구간에는 키를 누르는 즉시 성공하고 양발 동시 입력도 한 번만 센다', () => {
+  const s = press(createMeasurement(3), 'left', 900);
+  assert.equal(s.count, 1);
+  assert.equal(press(s, 'right', 910).count, 1);
+});
+test('포커스가 사라지면 유지/미완료 입력을 초기화한다', () => {
+  let s = press(press(createMeasurement(1), 'left', 0), 'right', 0);
+  s = measure(s, { type: 'reset' }, 1000);
+  assert.deepEqual(s.held, []);
+  assert.equal(s.holdSince, null);
+  assert.equal(s.armed, null);
+});
+test('성공한 상태는 추가 입력으로 바뀌지 않는다', () => {
+  let s = createMeasurement(2);
+  for (const at of [100, 200, 300])
+    s = release(press(s, 'left', at - 10), 'left', at);
+  assert.equal(s.status, 'success');
+  assert.equal(press(s, 'right', 400), s);
+});

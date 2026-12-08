@@ -1,3 +1,12 @@
+/**
+ * 게임 선택 화면의 기록. Figma S-09G-00 기준.
+ * @typedef {Object} GameChoice
+ * @property {'drum'|'fishing'|'cycling'} id
+ * @property {string} title
+ * @property {string} description
+ * @property {string} record
+ */
+
 // 데이터 형식 (JSDoc). 화면과 api/ 함수는 여기 정의된 필드만 씁니다. (AGENTS.md F9)
 // 필드는 누구나 추가할 수 있고, 기존 필드 이름 변경·삭제는 단톡에 먼저 공유합니다. (AGENTS.md F4)
 // 날짜는 'YYYY-MM-DD'(그 지역의 날짜), 시각은 ISO 8601 문자열입니다.

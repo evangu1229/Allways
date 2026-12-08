@@ -7,6 +7,39 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
 
 :root {
+  /* S-09G-01 / S-09G-02 준비 (기존 토큰 값은 유지) */
+  --prep-lift-duration: 1.2s;
+  --prep-heading-gap: 32px;
+  --prep-heading-line: 36px;
+  --prep-greet-height: 298px;
+  --prep-mascot-height: 288px;
+  --prep-spot-top: 58px;
+  --prep-feedback-height: 155px;
+  --prep-timer-size: 80px;
+  --prep-timer-stroke: 6px;
+  --prep-timer-number: 30px;
+  --prep-dot-size: 18px;
+  --prep-dots-top: 51px;
+  --prep-rhythm-mascot-height: 264px;
+  --prep-rhythm-feedback-height: 179px;
+  --prep-beat-size: 108px;
+  --prep-beat-inner: 86px;
+  --prep-beat-border: 1.5px;
+  --prep-guide-height: 96px;
+  /* S-09G-00 게임 고르기 */
+  --game-list-inset: 17px;
+  --game-card-gap: 10px;
+  --game-card-height: 138px;
+  --game-card-padding: 10px;
+  --game-card-border: 1px;
+  --game-copy-gap: 14px;
+  --game-thumbnail-width: 120px;
+  --game-thumbnail-height: 116px;
+  --game-drum-left: 31px;
+  --game-boat-top: 64px;
+  --game-boat-rim-height: 3px;
+  --game-title-line: 30px;
+  --game-record-line: 21px;
   /* ── 배경 ── */
   --color-bg-canvas: #f6f5f0;        /* 화면 배경(회색) */
   --color-bg-surface: #ffffff;       /* 카드 */

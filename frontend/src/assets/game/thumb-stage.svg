@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="116" viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Thumb_Stage">
+<path id="Vector" d="M104 0H16C7.16344 0 0 7.16344 0 16V100C0 108.837 7.16344 116 16 116H104C112.837 116 120 108.837 120 100V16C120 7.16344 112.837 0 104 0Z" fill="url(#paint0_linear_0_21)"/>
+<path id="Vector_2" d="M46 106C58.1503 106 68 96.1503 68 84C68 71.8497 58.1503 62 46 62C33.8497 62 24 71.8497 24 84C24 96.1503 33.8497 106 46 106Z" fill="#84253F"/>
+<path id="Vector_3" d="M46 101C55.3888 101 63 93.3888 63 84C63 74.6112 55.3888 67 46 67C36.6112 67 29 74.6112 29 84C29 93.3888 36.6112 101 46 101Z" fill="#F6EFE6"/>
+<path id="Vector_4" d="M92 64C103.046 64 112 62.2091 112 60C112 57.7909 103.046 56 92 56C80.9543 56 72 57.7909 72 60C72 62.2091 80.9543 64 92 64Z" fill="#E2B54A"/>
+<path id="Vector_5" d="M92 62V104" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#BFB8AE"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_21" x1="0" y1="0" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+<stop stop-color="#24131E"/>
+<stop offset="1" stop-color="#4A1F33"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,114 @@
+.content {
+  padding: var(--spacing-2xl) var(--game-list-inset) var(--spacing-2xl);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--game-card-gap);
+}
+
+.card {
+  padding: 0;
+  overflow: visible;
+}
+
+.choice {
+  justify-content: flex-start;
+  gap: var(--game-copy-gap);
+  height: auto;
+  min-height: var(--game-card-height);
+  padding: var(--game-card-padding);
+  border: var(--game-card-border) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  text-align: left;
+  white-space: normal;
+}
+
+.choice[aria-pressed='true'] {
+  border-color: var(--color-text-brand);
+  outline: var(--game-card-border) solid var(--color-text-brand);
+}
+
+.choice:active:not(:disabled) {
+  background: var(--color-bg-surface);
+}
+
+.choice:focus-visible {
+  outline: var(--spacing-2xs) solid var(--color-text-brand);
+  outline-offset: var(--spacing-xs);
+}
+
+.thumbnail {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: var(--game-thumbnail-width);
+  height: var(--game-thumbnail-height);
+}
+
+.thumbnail > img {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.thumbnail > .boat {
+  left: var(--spacing-md);
+  top: var(--game-boat-top);
+}
+
+.thumbnail > .boatTop {
+  left: var(--spacing-md);
+  top: calc(var(--game-boat-top) - var(--game-boat-rim-height));
+}
+
+.character {
+  position: absolute;
+  display: block;
+}
+
+.drum {
+  left: var(--game-drum-left);
+  top: calc(var(--spacing-sm) - var(--game-card-border));
+}
+
+.fishing {
+  left: calc(var(--spacing-sm) - var(--spacing-2xs));
+  top: calc(var(--spacing-sm) + var(--game-card-border));
+}
+
+.cycling {
+  left: var(--game-drum-left);
+  top: calc(var(--spacing-xl) * 2 - var(--game-card-border));
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-xs) - var(--game-card-border));
+  min-width: 0;
+  padding-top: var(--spacing-md);
+}
+
+.title {
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--game-title-line);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}
+
+.record {
+  margin-top: var(--spacing-xs);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--game-record-line);
+  color: var(--color-text-brand);
+}

@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="120" height="116" viewBox="0 0 120 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Thumb_Road">
+<path id="Vector" d="M104 0H16C7.16344 0 0 7.16344 0 16V100C0 108.837 7.16344 116 16 116H104C112.837 116 120 108.837 120 100V16C120 7.16344 112.837 0 104 0Z" fill="url(#paint0_linear_0_27)"/>
+<path id="Vector_2" d="M0 60L40 34L80 54L120 40V80H0V60Z" fill="#A9C7B4"/>
+<path id="Vector_3" d="M120 80H0V100H120V80Z" fill="#9A938A"/>
+<path id="Vector_4" d="M0 100H120C120 110.667 114.667 116 104 116H16C5.33333 116 0 110.667 0 100Z" fill="#BBD39C"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_27" x1="0" y1="0" x2="0" y2="116" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CFE8F5"/>
+<stop offset="1" stop-color="#F4FAFD"/>
+</linearGradient>
+</defs>
+</svg>
