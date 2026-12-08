@@ -20,3 +20,4 @@ export {
   getCompareDays,
   getOlderCompareDays,
 } from './change.js';
+export { getFamilyShare, saveFamilyShareSettings } from './family.js';

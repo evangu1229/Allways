@@ -234,6 +234,11 @@ function DeviceDashboard({ data, state, setScreenState }) {
               <span>내 걸음 다시 만들기</span>
               <Chevron />
             </Link>
+            {/* Figma "S-01a 기기 상태 · 가족과 나누기 추가안" — S-10a로 이동 */}
+            <Link className={styles.detailRow} to={ROUTES.FAMILY}>
+              <span>가족과 나누기</span>
+              <Chevron />
+            </Link>
             <DetailRow onClick={() => setDeleteOpen(true)}>
               {recordsCleared ? '내 기록 삭제 완료' : '내 기록 지우기'}
             </DetailRow>
