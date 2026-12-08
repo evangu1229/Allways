@@ -1,0 +1,103 @@
+/* 상태 화면 공통 (Figma "Dashboard · state layout"): 양옆 20, 사이 10 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-sm) + var(--spacing-2xs));
+  padding: var(--spacing-xs) var(--spacing-xl) var(--spacing-2xl);
+}
+
+.content p {
+  margin: 0;
+}
+
+.date {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
+
+/* 오늘 활동 한 줄 + 그래프: 사이 6 */
+.activity {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing-xs) + var(--spacing-2xs));
+}
+
+.activitySummary {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* 원형 진행도 안 글자 (Figma: 숫자는 위에서 42, 글자는 98, 124) */
+.ringPercent,
+.ringLabel,
+.ringCaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  text-align: center;
+}
+
+.ringPercent {
+  top: 42px;
+  font-size: var(--font-display-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-status-good);
+}
+
+.ringLabel {
+  top: 98px;
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+}
+
+.ringCaption {
+  top: 124px;
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+/* 원 안 깔창 두 짝 (Figma 38×89, 위에서 31, 사이 10) */
+.ringFeet {
+  position: absolute;
+  top: 31px;
+  left: 50%;
+  display: flex;
+  gap: calc(var(--spacing-sm) + var(--spacing-2xs));
+  transform: translateX(-50%);
+}
+
+.ringInsole {
+  width: 38px;
+  height: 89px;
+}
+
+.ringInsoleOff {
+  opacity: 0.32;
+}
+
+/* 왼발 · 오른발 두 칸 */
+.feet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-sm);
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  color: var(--color-status-good);
+}
+
+.feetOff {
+  color: var(--color-text-secondary);
+}
+
+.note {
+  font-size: var(--font-body-md-size);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+  color: var(--color-text-secondary);
+}

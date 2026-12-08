@@ -1,0 +1,21 @@
+/* Figma 영역 320×168: 원 160은 위에서 4 아래 */
+.ring {
+  position: relative;
+  height: 168px;
+}
+
+.svg {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  display: block;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.track {
+  stroke: var(--color-border-default);
+}
+
+.value {
+  stroke: var(--color-status-good);
+}

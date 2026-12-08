@@ -1,0 +1,79 @@
+import copLeft from '../../assets/walk/cop-path-left.svg';
+import copRight from '../../assets/walk/cop-path-right.svg';
+import angleLeft from '../../assets/walk/landing-angle-left.svg';
+import angleRight from '../../assets/walk/landing-angle-right.svg';
+import styles from './ExperimentalCard.module.css';
+
+const formatDegree = (deg) => `${deg.toFixed(1)}°`;
+
+// 실험 지표 펼친 모습 (state=experimental, Figma "S-03a · 실험 지표 펼침" > "S-03-E experimental · expanded")
+// 머리줄을 누르면 접힙니다 (onCollapse).
+// 힘의 이동 그림은 시연 예시라 Figma 그림을 그대로 씁니다.
+// landingAngle: LandingAngle
+function ExperimentalCard({ landingAngle, onCollapse }) {
+  const { leftDeg, rightDeg } = landingAngle;
+  const difference = Math.abs(rightDeg - leftDeg);
+
+  return (
+    <section className={styles.card} aria-label="실험 지표">
+      <button
+        type="button"
+        className={styles.head}
+        aria-expanded="true"
+        onClick={onCollapse}
+      >
+        <span className={styles.title}>실험 지표</span>
+        <span className={styles.tag}>실험</span>
+        <span className={styles.chevron} aria-hidden="true">
+          ›
+        </span>
+      </button>
+
+      <hr className={styles.divider} />
+
+      <h3 className={styles.metricTitle}>발에 실린 힘의 이동</h3>
+      <p className={styles.metricNote}>발을 디딜 때 힘이 이동하는 경로예요.</p>
+      <div className={styles.pair}>
+        <figure className={styles.foot}>
+          <figcaption className={styles.footLabel}>왼발</figcaption>
+          <img className={styles.copPath} src={copLeft} alt="" />
+        </figure>
+        <figure className={styles.foot}>
+          <figcaption className={styles.footLabel}>오른발</figcaption>
+          <img className={styles.copPath} src={copRight} alt="" />
+        </figure>
+      </div>
+      <p className={styles.legend}>착지 ○ ───────── ● 발 떼기</p>
+      <p className={styles.footnote}>센서 3점 기반 근사값 · 시연 예시</p>
+
+      <hr className={styles.divider} />
+
+      <h3 className={styles.metricTitle}>두 발의 착지 각도</h3>
+      <p className={styles.metricNote}>발이 바닥에 닿는 순간의 각도예요.</p>
+      <div className={styles.pair}>
+        <div className={styles.angle}>
+          <img className={styles.angleImage} src={angleLeft} alt="" />
+          <p className={styles.footLabel}>왼발</p>
+          <p className={styles.angleValue}>{formatDegree(leftDeg)}</p>
+        </div>
+        <div className={styles.angle}>
+          <img className={styles.angleImage} src={angleRight} alt="" />
+          <p className={styles.footLabel}>오른발</p>
+          <p className={styles.angleValue}>{formatDegree(rightDeg)}</p>
+        </div>
+      </div>
+      <div className={styles.difference}>
+        <span className={styles.differenceLabel}>좌우 각도 차이</span>
+        <span className={styles.differenceValue}>
+          {formatDegree(difference)}
+        </span>
+      </div>
+      <p className={styles.footnote}>
+        센서로 추정한 실험 지표예요. 건강 상태를 판단하는 용도로 사용하지
+        않아요.
+      </p>
+    </section>
+  );
+}
+
+export default ExperimentalCard;

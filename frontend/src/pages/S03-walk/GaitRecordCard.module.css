@@ -1,0 +1,186 @@
+.card {
+  /* 안쪽 내용을 Figma 너비(288)로 두고 넓은 화면에서는 가운데 정렬 */
+  padding-inline: max(
+    var(--spacing-lg),
+    calc((100% - var(--card-content-width)) / 2)
+  );
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.subtitle,
+.meta,
+.note,
+.heelTitle,
+.rhythmTitle,
+.variation,
+.small {
+  margin: 0;
+}
+
+.subtitle {
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-subtitle-line);
+  color: var(--color-text-primary);
+}
+
+/* 두 발을 디딘 시간 한 줄: 발 이름 48 · 막대 170 · 값 */
+.contactRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.contactLabel {
+  flex-shrink: 0;
+  width: 48px;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+.track {
+  position: relative;
+  flex-shrink: 0;
+  width: 170px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+
+.fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+}
+
+.left {
+  background: var(--color-status-good);
+}
+
+.right {
+  background: var(--color-bg-brand);
+}
+
+.contactValue,
+.meta {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.note {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: none;
+  background: var(--color-border-default);
+}
+
+/* 뒤꿈치부터 닿는 걸음: 그림 38×77 + 글 */
+.heel {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.heel > img {
+  display: block;
+  flex-shrink: 0;
+}
+
+.heelText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  width: 216px;
+}
+
+.heelTitle {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+/* 뒤꿈치 74 : 그 외 26 막대 */
+.share {
+  display: flex;
+  height: 10px;
+}
+
+.shareHeel,
+.shareOther {
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+
+.shareHeel {
+  background: var(--color-bg-brand);
+}
+
+.shareOther {
+  background: var(--color-sage);
+}
+
+/* 걸음의 리듬 */
+.rhythm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.rhythmTitle {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 파동 그림 288×48 + 아래 발 이름 (Figma 288×65) */
+.wave {
+  position: relative;
+  height: 65px;
+}
+
+.wave > img {
+  display: block;
+}
+
+.waveLabel {
+  position: absolute;
+  top: 48px;
+  width: 44px;
+  transform: translateX(-50%);
+  font-size: var(--font-micro-size);
+  font-weight: var(--font-weight-regular);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.variation {
+  font-size: var(--font-body-sm-size);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-status-good);
+}
+
+.small {
+  font-size: var(--font-overline-size);
+  font-weight: var(--font-weight-regular);
+  color: var(--color-text-secondary);
+}
