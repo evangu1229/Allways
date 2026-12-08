@@ -7,11 +7,11 @@ import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import HeroGradient from '../../components/HeroGradient.jsx';
-import Ieumi from '../../components/Ieumi.jsx';
 import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
 import ModalDialog from '../../components/ModalDialog.jsx';
 import { useScreenState } from '../../hooks/useScreenState.js';
+import ConnectView from './ConnectView.jsx';
 import styles from './DevicePage.module.css';
 
 const DEVICE_STATES = ['default', 'S-01b', 'S-01c-1', 'S-01c-2'];
@@ -295,56 +295,6 @@ function DeviceDashboard({ data, state, setScreenState }) {
   );
 }
 
-function ConnectionRow({ side, status, connected = false }) {
-  const label = side === 'left' ? '왼발 깔창' : '오른발 깔창';
-  return (
-    <div className={styles.connectionRow}>
-      <span
-        className={`${styles.connectionIcon} ${connected ? styles.connectedIcon : ''}`}
-        aria-hidden="true"
-      >
-        {connected ? '✓' : 'ϟ'}
-      </span>
-      <span className={styles.connectionText}>
-        <strong>{label}</strong>
-        <small>{side === 'left' ? 'INSOLE-L' : 'INSOLE-R'}</small>
-      </span>
-      <span className={`${styles.connectionPill} ${connected ? styles.pillGood : styles.pillWaiting}`}>
-        {status}
-      </span>
-    </div>
-  );
-}
-
-function ConnectionSetup({ data, setScreenState }) {
-  return (
-    <div className={styles.plainPage}>
-      <main className={styles.onboarding}>
-        <Ieumi motion="dance-rhythm" size={180} className={styles.ieumi} />
-        <h1 className={styles.setupTitle}>깔창을 연결해 주세요</h1>
-        <p className={styles.setupCopy}>
-          깔창 전원을 켜고, 휴대폰 블루투스를
-          <br />
-          켠 다음 아래 버튼을 눌러 주세요.
-        </p>
-        <Card className={styles.connectionCard}>
-          <ConnectionRow side="left" status={data.leftConnection} connected />
-          <ConnectionRow side="right" status={data.rightConnection} />
-        </Card>
-        <p className={styles.browserNote}>
-          iPhone Safari 등에서는 데모로 보여 드려요
-        </p>
-      </main>
-      <BottomActions>
-        <Button onClick={() => setScreenState('S-01c-2')}>양발 연결하기</Button>
-        <Button variant="ghost" onClick={() => setScreenState('default')}>
-          데모로 보기 · 시연용
-        </Button>
-      </BottomActions>
-    </div>
-  );
-}
-
 function DevicePage() {
   const requested = useScreenState();
   const state = DEVICE_STATES.includes(requested) ? requested : 'default';
@@ -372,11 +322,11 @@ function DevicePage() {
       replace: true,
     });
 
+  // S-01c-1 연결 전: 깔창 연결 화면 (ConnectView, 양민주). 연결되면 S-12 내 걸음 만들기로 이어집니다.
+  if (state === 'S-01c-1') return <ConnectView />;
+
   if (result.status !== 'ready' || result.state !== state) return null;
 
-  if (state === 'S-01c-1') {
-    return <ConnectionSetup data={result.data} setScreenState={setScreenState} />;
-  }
 
   return (
     <DeviceDashboard

@@ -1,0 +1,81 @@
+/* Figma 하이파이 UI "S-12-5 완료" (360×780): 이음이·제목·요약이 가운데, 항목 사이 12 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: 100dvh;
+  padding: var(--spacing-xl) var(--spacing-xl) 0;
+}
+
+/* 이음이 방방 뛰기 278×278 (가운데 묶음 위쪽 여백은 위아래 Spacer가 나눠 가짐) */
+.character {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  animation: appear 0.4s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 제목 32 SemiBold, 줄 간격 40 */
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 40px;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* 요약 3줄 (Figma: 안쪽 16, 줄 사이 8, 테두리) — 아래 빈자리는 버튼 위까지 */
+.card {
+  align-self: stretch;
+  margin-bottom: auto;
+  border: 1px solid var(--color-border-default);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-body-size);
+  line-height: 26px;
+}
+
+.row dt {
+  color: var(--color-text-secondary);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 맨 마지막에 [확인]이 떠오름 */
+.confirm {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character {
+    animation: none;
+  }
+}

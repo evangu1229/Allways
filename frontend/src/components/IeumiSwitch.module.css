@@ -1,0 +1,15 @@
+/* 이음이 모션 바꾸기: 다음 모션을 같은 자리에 숨겨 두고, 넘길 때 바로 보임 */
+.stack {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.on {
+  visibility: visible;
+}
