@@ -197,4 +197,9 @@
   --insole-indicator-padding: 10px;
   --insole-indicator-foot-width: 14px;
   --insole-indicator-foot-height: 27px;
+
+  /* ── 게임 (Figma 하이파이 UI › S-09-F 낚시) ── */
+  --color-game-alert: #e04848;      /* 입질 "!", "입질이 왔어요!", "힘이 세요!" */
+  --color-game-gold: #e2b54a;       /* 전설 "새로운 친구!", 전설 도감 칸 테두리 */
+  --color-game-found-subtle: #e8f4fa; /* 도감에서 찾은 물고기 그림 칸 */
 }
