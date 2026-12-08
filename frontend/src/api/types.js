@@ -153,6 +153,31 @@
  * @property {string} nextLabel 다음 단계 버튼 글자. 예: "다음: 오른발 들기"
  */
 
+/**
+ * S-10a 가족에게 나눌 내용 (켜면 가족 화면에 보임)
+ * @typedef {Object} FamilyShareSettings
+ * @property {boolean} shareSteps 이번 주 걸음 수 합계
+ * @property {boolean} shareWalkDays 한 주에 걸은 날 수
+ * @property {boolean} shareDifferentDays 평소와 달랐던 날 수 (문장은 보내지 않음)
+ */
+
+/**
+ * 가족에게 보이는 한 주 요약
+ * @typedef {Object} FamilyWeek
+ * @property {number} weeklySteps 이번 주 걸음 수 합계
+ * @property {number} walkDays 걸은 날 수
+ * @property {number} differentDays 평소와 달랐던 날 수
+ * @property {string} weekLabel 한 주의 기간. 예: "11월 30일 ~ 12월 6일"
+ * @property {boolean[]} walkedByDay 월~일 순서로 그날 걸었는지 (길이 7)
+ */
+
+/**
+ * S-10 가족 화면 데이터
+ * @typedef {Object} FamilyShare
+ * @property {FamilyShareSettings} settings 나눌 내용 설정
+ * @property {FamilyWeek} week 가족에게 보이는 한 주 요약
+ */
+
 export {};
 
 /**
