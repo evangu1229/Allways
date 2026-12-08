@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router';
 import { ROUTES } from '../../app/routes.js';
 import Button from '../../components/Button.jsx';
+import { clearGameResumePath } from '../../hooks/gameResume.js';
 import skyWarm from '../../assets/fishing/sea-sky-warm.svg';
 import skyDay from '../../assets/fishing/sea-sky-day.svg';
 import sun from '../../assets/fishing/sea-sun.svg';
@@ -14,6 +15,7 @@ import bubbles from '../../assets/fishing/sea-bubbles.svg';
 import boat from '../../assets/fishing/boat.svg';
 import mackerel from '../../assets/fishing/fish-mackerel.svg';
 import IeumiFade from './IeumiFade.jsx';
+import { clearFishingProgress } from './fishingProgress.js';
 import styles from './SeaScene.module.css';
 
 // 낚시 바다 배경 (S-09-F-01 ~ S-09F-05 공통)
@@ -25,7 +27,7 @@ import styles from './SeaScene.module.css';
 // 배와 이음이는 오른쪽에 있고, 이음이는 원래 방향(왼쪽, 바다 쪽)을 보며 낚싯대를 듭니다.
 // Figma는 배가 왼쪽이고 이음이를 좌우 반전했지만, 그러면 이음이 몸의 LG 로고가 뒤집혀서
 // 이음이 대신 배·낚싯대·물고기 장면을 좌우로 뒤집었습니다. (글자·버튼은 뒤집지 않음)
-// 왼쪽 위 "그만하기"를 누르면 게임 고르기(/game)로 돌아갑니다.
+// 왼쪽 위 "그만하기"를 누르면 하던 판을 지우고 게임 고르기(/game)로 돌아갑니다.
 // 움직임: 구름이 흐르고, 파도가 일렁이고, 배와 이음이가 파도에 맞춰 흔들리고, 거품이 올라옵니다.
 function SeaScene({
   sky = 'warm',
@@ -84,7 +86,11 @@ function SeaScene({
           variant="ghost"
           size="medium"
           className={styles.stopButton}
-          onClick={() => navigate(ROUTES.GAME)}
+          onClick={() => {
+            clearFishingProgress();
+            clearGameResumePath();
+            navigate(ROUTES.GAME);
+          }}
         >
           그만하기
         </Button>

@@ -3,7 +3,7 @@
 .screen {
   position: relative;
   flex: 1;
-  min-height: max(100dvh, 780px);
+  min-height: calc(max(100dvh, 780px) - var(--bottom-nav-height));
   overflow: hidden;
   background: var(--color-bg-canvas);
   animation: screen-in 300ms ease-out both;
@@ -83,13 +83,13 @@
 /* 잡은 물고기: 튀어 올라온 뒤 둥실둥실 */
 .fish {
   position: absolute;
-  top: 190px;
+  top: 250px; /* Figma 물고기 가운데 높이 */
   left: 50%;
   display: block;
   width: 210px;
-  max-height: 170px;
+  max-height: 150px;
   object-fit: contain;
-  translate: -50% 0;
+  translate: -50% -50%;
   animation:
     jump 700ms cubic-bezier(0.3, 1.5, 0.5, 1) both,
     float 2.6s ease-in-out 700ms infinite;
@@ -182,15 +182,15 @@
 /* 카드 오른쪽 아래, 카드 안에 들어간 이음이 */
 .ieumi {
   position: absolute;
-  right: var(--spacing-md);
-  bottom: var(--spacing-md);
+  right: var(--spacing-sm);
+  bottom: 0; /* Figma: 카드 오른쪽 아래에 발이 닿게, 높이 약 80 */
 }
 
 /* ── 버튼 두 개 (바다 위에 떠 있음) ── */
 .actions {
   position: absolute;
   right: var(--spacing-lg);
-  bottom: var(--spacing-2xl);
+  bottom: var(--spacing-lg); /* 하단 탭 위 16 (Figma) */
   left: var(--spacing-lg);
   display: flex;
   gap: var(--spacing-sm);

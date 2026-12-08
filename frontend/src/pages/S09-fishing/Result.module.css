@@ -58,7 +58,7 @@
   flex-wrap: wrap;
   justify-content: space-around;
   gap: var(--spacing-md);
-  margin: var(--spacing-lg) 0 0;
+  margin: var(--spacing-xl) 0 var(--spacing-xs);
   padding: 0;
   list-style: none;
 }
@@ -67,7 +67,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
   min-width: 72px;
   animation: pop-in 400ms ease-out both;
 }
@@ -84,8 +84,8 @@
 
 .fish {
   display: block;
-  width: 64px;
-  height: 40px;
+  width: 76px; /* Figma: 세 마리 모두 같은 너비 */
+  height: 48px;
   object-fit: contain;
 }
 
@@ -95,8 +95,8 @@
   line-height: var(--font-caption-line);
 }
 
-/* 처음 잡은 물고기 */
-.new {
+/* 드묾 등급 */
+.uncommon {
   color: var(--color-status-good);
   font-weight: var(--font-label-weight);
 }
