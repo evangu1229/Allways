@@ -1,0 +1,312 @@
+/* 낚시 바다 배경. 그림의 위치·크기는 Figma 360×780 프레임 값(px) 그대로입니다.
+   하늘·바다·해저는 화면 너비에 맞게 늘어나고, 나머지 그림은 Figma 위치에 놓입니다. */
+
+.scene {
+  position: relative;
+  flex: 1;
+  /* Figma 프레임 높이 780에서 하단 탭을 뺀 만큼 (바다는 탭 위에서 끝남) */
+  min-height: calc(max(100dvh, 780px) - var(--bottom-nav-height));
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+  animation: scene-in 300ms ease-out both;
+}
+
+/* 다른 화면(획득 등)에서 바다로 돌아올 때 부드럽게 나타남 */
+@keyframes scene-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.background {
+  position: absolute;
+  inset: 0;
+}
+
+.background img {
+  position: absolute;
+  display: block;
+}
+
+.sky {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 250px;
+}
+
+/* 파란 하늘은 노을빛 하늘 위에 겹쳐 두고 서서히 나타나고 사라짐 */
+.background .skyShown,
+.background .skyHidden {
+  transition: opacity 1s ease;
+}
+
+.background .skyHidden {
+  opacity: 0;
+}
+
+.sun {
+  top: 60px;
+  right: 34px;
+  width: 52px;
+  height: 52px;
+}
+
+.clouds {
+  top: 62px;
+  left: 40px;
+  width: 230px;
+  height: 76px;
+}
+
+.island {
+  top: 222px;
+  left: 0;
+  width: 170px;
+  height: 28px;
+}
+
+/* 바다는 하단 탭 바로 위까지 이어집니다 */
+.water {
+  top: 246px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+}
+
+/* 파도: 그림 두 장(각 화면 너비)을 이어 붙이고 옆으로 흘려 보냄 + 살짝 오르내림 */
+.waves {
+  position: absolute;
+  top: 246px;
+  left: 0;
+  display: flex;
+  width: 200%;
+  height: 16px;
+  animation:
+    wave-flow 9s linear infinite,
+    wave-bob 3s ease-in-out infinite;
+}
+
+.background .waves img {
+  position: static;
+  width: 50%;
+  height: 100%;
+}
+
+.lightRays {
+  top: 262px;
+  left: 50%;
+  width: 320px;
+  height: 464px;
+  transform: translateX(-50%);
+  animation: ray-shimmer 5s ease-in-out infinite;
+}
+
+.seabed {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 149px;
+}
+
+/* 거품: 두 겹이 엇갈려 아래에서 위로 보글보글 올라감 */
+.bubbles {
+  top: 355px;
+  left: calc(50% - 94px);
+  width: 180px;
+  height: 210px;
+  opacity: 0;
+  animation: bubble-rise 4s ease-in infinite;
+}
+
+.bubblesLate {
+  left: calc(50% - 60px);
+  animation-delay: 2s;
+}
+
+.clouds {
+  animation: cloud-drift 12s ease-in-out infinite alternate;
+}
+
+/* 배·낚싯대·물고기 장면은 좌우로 뒤집어 그림 (배가 오른쪽).
+   이음이 영상을 뒤집으면 몸의 LG 로고가 뒤집히므로, 장면을 뒤집고 이음이는 원래 방향 그대로 둡니다.
+   SeaGame.module.css의 .water도 같은 방식으로 뒤집혀 있어 낚싯대·물고기 위치가 배와 맞습니다. */
+.mirror {
+  position: absolute;
+  inset: 0;
+  scale: -1 1;
+  pointer-events: none;
+}
+
+/* 배 + 이음이: 파도에 맞춰 함께 흔들림 (배 가운데 아래를 축으로) */
+.boatGroup {
+  position: absolute;
+  top: 106px;
+  left: 5px;
+  width: 150px;
+  height: 158px;
+  transform-origin: 50% 85%;
+  animation: boat-rock 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.boat {
+  position: absolute;
+  top: 124px;
+  left: 5px;
+  display: block;
+  width: 140px;
+  height: 34px;
+}
+
+/* 배 위 이음이: 장면은 뒤집혀 있으므로 한 번 더 뒤집어 원래 방향으로 보이게 함
+   (원래 방향 = 왼쪽, 바다 쪽을 보며 낚싯대를 든 모습. LG 로고가 바르게 보임) */
+.ieumi {
+  position: absolute;
+  top: -7px;
+  left: -3px;
+  scale: -1 1;
+}
+
+/* 양동이: 던지기부터 서서히 나타남 */
+.bucketHidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+@keyframes wave-flow {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -50% 0;
+  }
+}
+
+@keyframes wave-bob {
+  0%,
+  100% {
+    margin-top: 0;
+  }
+  50% {
+    margin-top: 3px;
+  }
+}
+
+@keyframes boat-rock {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(3px) rotate(2deg);
+  }
+}
+
+@keyframes bubble-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-50px) scale(1.05);
+  }
+}
+
+@keyframes ray-shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 24px 0;
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사용자에게는 멈춘 그림으로 보여 줌 */
+@media (prefers-reduced-motion: reduce) {
+  .waves,
+  .lightRays,
+  .clouds,
+  .boatGroup {
+    animation: none;
+  }
+
+  .bubbles {
+    animation: none;
+    opacity: 1;
+  }
+
+  .bubblesLate {
+    display: none;
+  }
+}
+
+/* 왼쪽 위 "그만하기" 흰 알약 */
+.stop {
+  position: absolute;
+  top: 18px;
+  left: var(--spacing-lg);
+  z-index: 1;
+}
+
+.stop .stopButton {
+  width: auto;
+  padding: 0 var(--spacing-lg);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 95%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line);
+}
+
+.stop .stopButton:active {
+  background: var(--color-bg-subtle);
+}
+
+/* 오른쪽 위 양동이 (오늘 잡은 물고기 수) */
+.bucket {
+  position: absolute;
+  top: 20px;
+  right: var(--spacing-lg);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  height: 44px;
+  padding: 0 var(--spacing-md);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 95%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line);
+  transition:
+    opacity 400ms ease,
+    visibility 400ms;
+}
+
+.bucket img {
+  display: block;
+  height: auto;
+}

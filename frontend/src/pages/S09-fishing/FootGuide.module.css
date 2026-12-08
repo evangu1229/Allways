@@ -1,0 +1,66 @@
+/* 발 안내 카드 328×96 (Figma). 화면 아래에 붙습니다 (하단 탭 없음). */
+.guide {
+  position: absolute;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-lg); /* 하단 탭 위 16 (Figma) */
+  left: var(--spacing-lg);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xl);
+  min-height: 96px;
+  margin: 0;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  font-family: var(--font-family);
+  text-align: left;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+/* 누르고 있는 동안 */
+.holding {
+  border-color: var(--color-text-brand);
+  background: var(--color-bg-brand-subtle);
+}
+
+.feet {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-xs);
+}
+
+/* 깔창 그림을 Figma 크기(약 19×44)로 줄임 */
+.feet .insole {
+  width: 19px;
+  height: 44px;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+}
+
+.title {
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+}
+
+.brand {
+  color: var(--color-text-brand);
+}
+
+.description {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-caption-line);
+}

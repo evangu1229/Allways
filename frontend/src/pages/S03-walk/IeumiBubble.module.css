@@ -1,0 +1,41 @@
+.wrap {
+  position: relative;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.message,
+.caption {
+  margin: 0;
+}
+
+.message {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+.caption {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+}
+
+/* 꼬리 (Figma 40×26, 말풍선 왼쪽에서 224, 아래쪽 테두리 2px 위에 겹침).
+   말풍선 아래 선을 덮어 꼬리와 말풍선이 이어져 보이게 합니다. */
+.tail {
+  position: absolute;
+  top: calc(100% - var(--spacing-2xs));
+  left: 224px;
+  display: block;
+}
