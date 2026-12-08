@@ -35,4 +35,12 @@ export const calibrationSteps = [
     holdSec: 3,
     nextLabel: '다음: 까치발로 서기',
   },
+  // Figma "S-02-STEP04 · 까치발 확인"
+  {
+    id: 'tiptoe',
+    title: '까치발',
+    instruction: '까치발로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 뒤꿈치로 서기',
+  },
 ];

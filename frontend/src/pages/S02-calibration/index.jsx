@@ -9,8 +9,8 @@ import { useScreenState } from '../../hooks/useScreenState.js';
 import AppBar from '../../components/AppBar.jsx';
 import HeroGradient from '../../components/HeroGradient.jsx';
 import InsoleIndicator from '../../components/InsoleIndicator.jsx';
-import HoldStepView from './HoldStepView.jsx';
 import IntroView from './IntroView.jsx';
+import StepView from './StepView.jsx';
 import { formatTimeAgo } from './format.js';
 
 // 화면 데이터를 api/에서 한 번에 받아 옵니다.
@@ -58,25 +58,20 @@ function useCalibrationData() {
 }
 
 // state별 화면과 상단 그라데이션 (Figma 하이파이 UI 각 프레임 기준)
-// 나머지 state(tiptoe ~ outer-edge, done, retry)는 하나씩 추가합니다.
+// 나머지 state(heel, outer-edge, done, retry)는 하나씩 추가합니다.
 // props: 화면에 더 넘길 값
+const stepView = (stepId) => ({
+  gradient: 'focus-light',
+  View: StepView,
+  props: { stepId },
+});
+
 const VIEWS = {
   default: { gradient: 'focus-light', View: IntroView },
-  'lift-left': {
-    gradient: 'focus-light',
-    View: HoldStepView,
-    props: { stepId: 'lift-left' },
-  },
-  'lift-right': {
-    gradient: 'focus-light',
-    View: HoldStepView,
-    props: { stepId: 'lift-right' },
-  },
-  stand: {
-    gradient: 'focus-light',
-    View: HoldStepView,
-    props: { stepId: 'stand' },
-  },
+  'lift-left': stepView('lift-left'),
+  'lift-right': stepView('lift-right'),
+  stand: stepView('stand'),
+  tiptoe: stepView('tiptoe'),
 };
 
 // S-02 센서 보정. 지원하는 ?state= 값은 README.md를 봅니다.
