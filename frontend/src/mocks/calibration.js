@@ -27,4 +27,12 @@ export const calibrationSteps = [
     holdSec: 3,
     nextLabel: '다음: 두 발 서기',
   },
+  // Figma "S-02-STEP03 · 두 발 서기"
+  {
+    id: 'stand',
+    title: '두 발 서기',
+    instruction: '두 발로 편하게 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 까치발로 서기',
+  },
 ];

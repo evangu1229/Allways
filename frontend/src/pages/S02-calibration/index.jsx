@@ -58,7 +58,7 @@ function useCalibrationData() {
 }
 
 // state별 화면과 상단 그라데이션 (Figma 하이파이 UI 각 프레임 기준)
-// 나머지 state(stand ~ outer-edge, done, retry)는 하나씩 추가합니다.
+// 나머지 state(tiptoe ~ outer-edge, done, retry)는 하나씩 추가합니다.
 // props: 화면에 더 넘길 값
 const VIEWS = {
   default: { gradient: 'focus-light', View: IntroView },
@@ -71,6 +71,11 @@ const VIEWS = {
     gradient: 'focus-light',
     View: HoldStepView,
     props: { stepId: 'lift-right' },
+  },
+  stand: {
+    gradient: 'focus-light',
+    View: HoldStepView,
+    props: { stepId: 'stand' },
   },
 };
 
