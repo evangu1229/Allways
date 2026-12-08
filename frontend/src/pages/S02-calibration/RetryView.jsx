@@ -24,7 +24,7 @@ function RetryView() {
       </div>
 
       <div className={`${pageStyles.character} ${styles.character}`}>
-        <Ieumi motion="look-around" size={128} />
+        <Ieumi motion="look-around" size={160} />
       </div>
 
       <Card className={styles.card}>

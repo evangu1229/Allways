@@ -1,6 +1,7 @@
-/* 이음이 자리 (Figma "Mascot placement · 04 · 주위 살펴보기" 320×128) */
+/* 이음이 자리 (Figma "Mascot placement · 04 · 주위 살펴보기" 320×128).
+   다른 화면과 맞춰 이음이 128 → 160 (팀장 결정) */
 .character {
-  height: 128px;
+  height: 160px;
 }
 
 /* "확인 상태" 흰 카드: 안쪽 여백 20, 사이 12 */
