@@ -1,0 +1,68 @@
+/* 자세 유지 단계 (S12-my-walk/LiftView.module.css 복사)
+   S-02는 상단 바를 페이지가 그리고 배경은 그라데이션이라, 높이에서 상단 바를 빼고 배경색은 두지 않습니다. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: calc(100dvh - var(--app-bar-height));
+  padding: 0 var(--spacing-xl);
+}
+
+.screen > :first-child {
+  align-self: stretch;
+}
+
+/* 제목 24 SemiBold, 가운데, 두 줄 (Figma 320×64) */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+  word-break: keep-all;
+}
+
+.character {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* 자리는 250으로 두고 그림만 Figma 하이파이(269)만큼 키움 */
+.character > * {
+  transform: scale(1.076);
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "초 남았어요" 17 Regular */
+.caption {
+  margin: 0;
+  font-size: var(--font-body-size);
+  line-height: 26px;
+  color: var(--color-text-secondary);
+}
+
+/* 다음 단계 — 시간이 지나면 회색 → 버건디로 부드럽게 */
+.next {
+  flex: none;
+  margin-top: auto;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next {
+    transition: none;
+  }
+}

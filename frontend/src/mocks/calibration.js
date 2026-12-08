@@ -18,26 +18,26 @@ export const calibrationResult = {
 
 /** @type {import('../api/types.js').CalibrationStep[]} */
 export const calibrationSteps = [
-  // Figma "S-02-STEP01 · 왼발 들기"
+  // Figma "S-02-STEP01 · 왼발 들기". 제목은 S-12 "발 들기 · 왼발" 문구 (팀장 결정)
   {
     id: 'lift-left',
-    title: '왼발 들기',
+    title: '의자나 벽을 잡고 왼발을 살짝 들어 주세요',
     instruction: '왼발을 살짝 들어 주세요.',
     holdSec: 3,
     nextLabel: '다음: 오른발 들기',
   },
-  // Figma "S-02-STEP02 · 오른발 들기"
+  // Figma "S-02-STEP02 · 오른발 들기". 제목은 S-12 "발 들기 · 오른발" 문구
   {
     id: 'lift-right',
-    title: '오른발 들기',
+    title: '의자나 벽을 잡고 오른발을 살짝 들어 주세요',
     instruction: '오른발을 살짝 들어 주세요.',
     holdSec: 3,
     nextLabel: '다음: 두 발 서기',
   },
-  // Figma "S-02-STEP03 · 두 발 서기"
+  // Figma "S-02-STEP03 · 두 발 서기". S-12에는 없는 단계라 제목을 발 들기와 같은 말투로 맞춤
   {
     id: 'stand',
-    title: '두 발 서기',
+    title: '의자나 벽을 잡고 두 발로 편하게 서 주세요',
     instruction: '두 발로 편하게 서 주세요.',
     holdSec: 3,
     nextLabel: '다음: 까치발로 서기',
