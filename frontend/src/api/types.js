@@ -109,4 +109,23 @@
  * @property {number} change 변화 탭 숫자 배지 (0이면 숨김)
  */
 
+/**
+ * 깔창 연결 중 한쪽 발의 상태 (S-01c-1 연결 전)
+ * @typedef {'connected' | 'searching'} InsolePairStatus
+ */
+
+/**
+ * 깔창 한 짝 (S-01c-1 연결 전 "왼발 깔창 · INSOLE-L")
+ * @typedef {Object} InsolePairItem
+ * @property {'left' | 'right'} side 어느 발
+ * @property {string} deviceName 기기 이름 (예: 'INSOLE-L')
+ * @property {InsolePairStatus} status 연결 상태
+ */
+
+/**
+ * 깔창 연결 화면 데이터 (S-01c-1)
+ * @typedef {Object} InsolePairing
+ * @property {InsolePairItem[]} insoles 왼발, 오른발 순서
+ */
+
 export {};

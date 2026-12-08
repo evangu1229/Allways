@@ -1,0 +1,196 @@
+/* Figma "S-01c-1 연결 전" (360×780) */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 62px var(--spacing-xl) 0;
+  background: var(--color-bg-canvas);
+}
+
+/* 이음이 230×230 가운데 (Figma top 62) */
+.character {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+/* 다음 화면 이음이 미리 불러오기 (보이지 않음) */
+.preload {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* 제목 top 301 → 이음이 아래 9 */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: 9px;
+  text-align: center;
+}
+
+.title,
+.body,
+.side,
+.device {
+  margin: 0;
+}
+
+.title {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.body {
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}
+
+/* 연결 카드 320×152, 테두리 (Figma top 427) */
+.card {
+  margin-top: 33px;
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  border: 1px solid var(--color-border-default);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+/* 깔창 줄이 차례로 나타남 */
+.rowShown {
+  opacity: 1;
+  transform: none;
+}
+
+.icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+}
+
+.side {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 23px;
+  color: var(--color-text-primary);
+}
+
+.device {
+  font-size: var(--font-caption-size);
+  line-height: 18px;
+  color: var(--color-text-tertiary);
+}
+
+/* 상태 태그 (높이 26, 완전히 둥근 모양) */
+.tag {
+  flex: none;
+  padding: var(--spacing-xs) 9px;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 18px;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.tagConnected {
+  background: var(--color-status-good-subtle);
+  color: var(--color-status-good);
+}
+
+.tagSearching {
+  background: var(--color-bg-warning-subtle);
+  color: var(--color-text-warning);
+}
+
+/* 시작 문구: 이음이 아래 제목 자리 */
+.intro {
+  margin-top: 9px;
+  text-align: center;
+  animation: fade-in 0.4s ease both;
+}
+
+/* 찾기 단계로 바뀔 때 글자·카드가 부드럽게 나타남 */
+.fadeIn {
+  animation: fade-in 0.4s ease both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* "찾는 중" 뒤의 점: 자리는 미리 잡아 두고 하나씩 보이게 (글자 폭이 흔들리지 않게) */
+.dots {
+  display: inline-flex;
+}
+
+.dotOn {
+  opacity: 1;
+}
+
+.dotOff {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .intro,
+  .fadeIn {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* 양발이 연결되면 회색 → 버건디로 부드럽게 */
+.connectButton {
+  transition:
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+/* 떠날 때: 이음이만 남기고 글자·카드·버튼을 흐리게 */
+.screen > *:not(.character) {
+  transition: opacity 0.35s ease;
+}
+
+.leaving > *:not(.character) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connectButton {
+    transition: none;
+  }
+}

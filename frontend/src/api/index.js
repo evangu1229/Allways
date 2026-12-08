@@ -5,5 +5,5 @@ export {
   getTodayWalk,
   getWeekWalks,
 } from './walk.js';
-export { getDeviceStatus } from './device.js';
+export { getDeviceStatus, getInsolePairing } from './device.js';
 export { getNavBadges } from './nav.js';

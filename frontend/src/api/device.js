@@ -1,4 +1,5 @@
 import { deviceStatus } from '../mocks/common.js';
+import { insolePairing } from '../mocks/device.js';
 import { respond } from './respond.js';
 
 /**
@@ -7,4 +8,12 @@ import { respond } from './respond.js';
  */
 export function getDeviceStatus() {
   return respond(deviceStatus);
+}
+
+/**
+ * 깔창 연결 화면 (S-01c-1 연결 전): 발마다 연결 상태
+ * @returns {Promise<import('./types.js').InsolePairing>}
+ */
+export function getInsolePairing() {
+  return respond(insolePairing);
 }
