@@ -58,7 +58,7 @@ function useCalibrationData() {
 }
 
 // state별 화면과 상단 그라데이션 (Figma 하이파이 UI 각 프레임 기준)
-// 나머지 state(outer-edge, done, retry)는 하나씩 추가합니다.
+// 나머지 state(done, retry)는 하나씩 추가합니다.
 // props: 화면에 더 넘길 값
 const stepView = (stepId) => ({
   gradient: 'focus-light',
@@ -73,6 +73,7 @@ const VIEWS = {
   stand: stepView('stand'),
   tiptoe: stepView('tiptoe'),
   heel: stepView('heel'),
+  'outer-edge': stepView('outer-edge'),
 };
 
 // S-02 센서 보정. 지원하는 ?state= 값은 README.md를 봅니다.

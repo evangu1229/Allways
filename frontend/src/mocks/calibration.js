@@ -51,4 +51,13 @@ export const calibrationSteps = [
     holdSec: 3,
     nextLabel: '다음: 발 바깥쪽으로 서기',
   },
+  // Figma "S-02-STEP06 · 바깥쪽 확인". 마지막 단계라 버튼은 "보정 마치기" (팀장 결정,
+  // Figma 버튼 글자는 STEP05와 같은 "다음:발 바깥쪽으로 서기"로 잘못 들어가 있음)
+  {
+    id: 'outer-edge',
+    title: '바깥쪽',
+    instruction: '발 바깥쪽으로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '보정 마치기',
+  },
 ];

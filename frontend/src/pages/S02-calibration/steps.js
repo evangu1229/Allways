@@ -17,6 +17,7 @@ export const STEP_MOTION = Object.freeze({
   stand: 'nod',
   tiptoe: 'tiptoe',
   heel: 'heel-stand',
+  'outer-edge': 'outer-edge-stand',
 });
 
 // 센서 반응 확인 단계 (STEP04~06). 나머지는 자세 유지 단계입니다.
@@ -26,4 +27,11 @@ export const CHECK_STEPS = Object.freeze(['tiptoe', 'heel', 'outer-edge']);
 export const STEP_INSOLE = Object.freeze({
   tiptoe: 'forefoot',
   heel: 'heel',
+  'outer-edge': 'outer',
 });
+
+// 다음 단계 state. 마지막 단계(STEP06) 다음은 보정 완료입니다 (Figma 프로토타입: STEP06 → ST01).
+export function nextStateOf(stepId) {
+  const index = STEP_ORDER.indexOf(stepId);
+  return STEP_ORDER[index + 1] ?? 'done';
+}

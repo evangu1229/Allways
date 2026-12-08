@@ -2,7 +2,7 @@ import Ieumi from '../../components/Ieumi.jsx';
 import InsoleC4 from '../../components/InsoleC4.jsx';
 import StepActions from './StepActions.jsx';
 import StepHeader from './StepHeader.jsx';
-import { STEP_INSOLE, STEP_MOTION, STEP_ORDER } from './steps.js';
+import { STEP_INSOLE, STEP_MOTION, STEP_ORDER, nextStateOf } from './steps.js';
 import { useCountdown } from './useCountdown.js';
 import pageStyles from './CalibrationPage.module.css';
 import styles from './StepView.module.css';
@@ -45,7 +45,7 @@ function CheckStep({ step }) {
 
       <StepActions
         nextLabel={step.nextLabel}
-        nextState={STEP_ORDER[index + 1]}
+        nextState={nextStateOf(step.id)}
         ready={remaining === 0}
       />
     </main>
