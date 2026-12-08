@@ -1,3 +1,4 @@
+import { useInView } from './useInView.js';
 import styles from './WalkTimeline.module.css';
 
 // 막대가 가장 높을 때의 높이 (Figma: 가장 긴 12분 막대가 45)
@@ -19,11 +20,15 @@ function describe(minutesByTwoHours) {
 function WalkTimeline({ minutesByTwoHours }) {
   const max = Math.max(...minutesByTwoHours, 1);
 
+  // 그래프가 화면에 들어오면 막대가 왼쪽부터 차례로 아래에서 솟아오릅니다.
+  const [chartRef, risen] = useInView(0.6);
+
   return (
     <div className={styles.timeline}>
       <p className={styles.title}>오늘 걸었던 순간</p>
       <div
-        className={styles.chart}
+        ref={chartRef}
+        className={`${styles.chart} ${risen ? styles.risen : ''}`}
         role="img"
         aria-label={describe(minutesByTwoHours)}
       >
@@ -34,11 +39,11 @@ function WalkTimeline({ minutesByTwoHours }) {
               className={
                 minutes > 0 ? `${styles.bar} ${styles.walked}` : styles.bar
               }
-              style={
-                minutes > 0
-                  ? { height: (minutes / max) * MAX_BAR_HEIGHT }
-                  : undefined
-              }
+              style={{
+                height:
+                  minutes > 0 ? (minutes / max) * MAX_BAR_HEIGHT : undefined,
+                animationDelay: `${i * 50}ms`,
+              }}
             />
           ))}
         </div>
