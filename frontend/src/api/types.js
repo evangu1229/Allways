@@ -110,3 +110,28 @@
  */
 
 export {};
+
+/**
+ * 드럼 곡. 음원/정해진 박자가 없으면 1분 랜덤 박자로 대체합니다.
+ * @typedef {Object} DrumSong
+ * @property {string} id
+ * @property {string} title
+ * @property {string} description
+ * @property {number} bpm
+ * @property {number} previousHits
+ * @property {boolean} locked
+ * @property {string|null} audioUrl
+ * @property {{atMs: number, side: 'left'|'right'}[]|null} chart
+ */
+
+/**
+ * 드럼 프론트엔드 시뮬레이션 설정. 서버 저장 형식이 아닙니다.
+ * @typedef {Object} DrumGame
+ * @property {number} durationMs
+ * @property {number} countdownMs
+ * @property {number} approachMs
+ * @property {number} hitWindowMs
+ * @property {number} tempoChangeMs
+ * @property {number} tempoStep
+ * @property {DrumSong[]} songs
+ */

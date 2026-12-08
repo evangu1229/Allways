@@ -1,0 +1,490 @@
+.stage {
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  min-height: max(
+    var(--drum-scene-height),
+    calc(100dvh - var(--bottom-nav-height))
+  );
+  overflow: hidden;
+  background: var(--drum-bg);
+  color: var(--color-text-on-dark);
+}
+.scenery,
+.scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.scenery {
+  z-index: -1;
+  pointer-events: none;
+}
+.scene {
+  left: 50%;
+  width: var(--screen-width);
+  margin-left: calc(var(--screen-width) / -2);
+  height: var(--drum-scene-height);
+}
+.scenery img {
+  position: absolute;
+}
+.wall,
+.curtain {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.lights {
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.floor {
+  top: var(--drum-floor-top);
+  left: 0;
+  width: 100%;
+}
+.floorEdge {
+  top: calc(var(--drum-floor-top) - var(--game-card-border));
+  left: 0;
+  width: 100%;
+}
+.stop {
+  position: absolute;
+  top: var(--spacing-xl);
+  left: var(--spacing-lg);
+  width: var(--drum-stop-width);
+}
+.stop button {
+  height: var(--drum-control-height);
+  padding: 0 var(--spacing-md);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-canvas);
+  font-size: var(--font-body-size);
+  color: var(--color-text-primary);
+}
+.songHeading {
+  position: absolute;
+  top: var(--drum-song-heading-top);
+  width: 100%;
+  text-align: center;
+}
+.songHeading h1 {
+  margin: 0;
+  font-size: var(--font-number-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--drum-large-line);
+}
+.songHeading p {
+  margin: 0;
+  color: var(--drum-text-muted);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+.songMascot,
+.countdownMascot,
+.playMascot,
+.resultMascot {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.songMascot {
+  top: var(--drum-song-mascot-top);
+}
+.songs {
+  position: absolute;
+  top: var(--drum-songs-top);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--game-card-gap);
+}
+.songs .song {
+  justify-content: space-between;
+  height: var(--drum-song-height);
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--spacing-xl);
+  color: var(--color-text-on-dark);
+  background: var(--drum-glass);
+  text-align: left;
+}
+.song > span {
+  display: flex;
+  flex-direction: column;
+}
+.song strong {
+  font-size: var(--font-subtitle-size);
+  line-height: var(--game-title-line);
+}
+.song small {
+  font-size: var(--font-caption-size);
+  line-height: var(--game-record-line);
+  font-weight: var(--font-body-weight);
+  color: var(--drum-text-muted);
+}
+.song b {
+  color: var(--drum-gold);
+  font-size: var(--font-body-size);
+  white-space: nowrap;
+}
+.songs .song[data-first='true'] {
+  background: var(--color-bg-surface);
+  outline: var(--drum-song-border) solid var(--drum-gold);
+  color: var(--color-text-primary);
+}
+.song[data-first='true'] small {
+  color: var(--color-text-tertiary);
+}
+.song[data-first='true'] b {
+  color: var(--color-text-brand);
+}
+.songs .song:disabled {
+  background: var(--drum-glass);
+  color: var(--color-text-on-dark);
+  opacity: var(--drum-locked-opacity);
+}
+.song:focus-visible,
+.footTargets button:focus-visible {
+  outline: var(--drum-song-border) solid var(--drum-gold);
+  outline-offset: var(--spacing-xs);
+}
+.countdownMascot {
+  top: var(--drum-countdown-mascot-top);
+}
+.countdown {
+  position: absolute;
+  top: var(--drum-countdown-top);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: var(--drum-countdown-size);
+  height: var(--drum-countdown-size);
+  border-radius: var(--radius-pill);
+  background: var(--drum-gold);
+  color: var(--drum-dark-text);
+  font-size: var(--drum-countdown-font);
+  font-weight: var(--font-number-weight);
+}
+.countdownHint {
+  position: absolute;
+  top: var(--drum-countdown-hint-top);
+  width: 100%;
+  text-align: center;
+  margin: 0;
+  font-size: var(--font-subtitle-size);
+  line-height: var(--game-title-line);
+  font-weight: var(--font-number-weight);
+}
+.kit {
+  position: absolute;
+  top: var(--drum-kit-top);
+  left: 0;
+  width: 100%;
+  height: var(--drum-kit-height);
+}
+.hihat {
+  position: absolute;
+  top: var(--drum-hihat-offset);
+  left: var(--drum-hihat-left);
+}
+.kick {
+  position: absolute;
+  top: 0;
+  left: var(--drum-kick-left);
+}
+.kick[data-hit='true'] {
+  transform: translate(
+    calc(var(--drum-kick-hit-offset) * -1),
+    calc(var(--drum-kick-hit-offset) * -1)
+  );
+}
+.countdownKit {
+  top: var(--drum-countdown-kit-top);
+}
+.leftLabel,
+.rightLabel {
+  position: absolute;
+  top: var(--drum-kit-label-top);
+  margin: 0;
+  font-size: var(--font-caption-size);
+  line-height: var(--game-record-line);
+  font-weight: var(--font-number-weight);
+  color: var(--drum-text-muted);
+}
+.leftLabel {
+  left: var(--drum-left-label-left);
+}
+.rightLabel {
+  left: var(--drum-right-label-left);
+}
+.hits {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  min-width: var(--drum-count-pill-width);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-pill);
+  text-align: center;
+  background: var(--color-bg-canvas);
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  line-height: var(--prep-heading-line);
+}
+.hud {
+  position: absolute;
+  top: var(--drum-hud-top);
+  width: 100%;
+  text-align: center;
+}
+.hud p {
+  margin: 0;
+  color: var(--drum-text-muted);
+  font-size: var(--font-caption-size);
+  line-height: var(--game-record-line);
+  font-weight: var(--font-number-weight);
+}
+.timeTrack {
+  width: var(--drum-time-width);
+  height: var(--drum-time-height);
+  margin: var(--spacing-xs) auto 0;
+  background: var(--drum-glass);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+.timeTrack span {
+  display: block;
+  height: 100%;
+  background: var(--drum-gold);
+  border-radius: inherit;
+}
+.combo {
+  position: absolute;
+  top: var(--drum-combo-top);
+  right: var(--drum-combo-right);
+  color: var(--drum-gold);
+  font-size: var(--font-subtitle-size);
+  line-height: var(--game-title-line);
+}
+.playMascot {
+  top: var(--drum-play-mascot-top);
+}
+.lanes {
+  position: absolute;
+  top: var(--drum-lane-top);
+  left: var(--drum-lanes-left);
+  width: var(--drum-lanes-width);
+  height: var(--drum-lane-height);
+}
+.lanes > img {
+  position: absolute;
+}
+.laneLeft {
+  left: 0;
+  top: 0;
+}
+.laneRight {
+  left: var(--drum-lane-gap);
+  top: 0;
+}
+.lineLeft {
+  left: var(--drum-lane-center);
+  top: var(--spacing-md);
+}
+.lineRight {
+  left: calc(var(--drum-lane-center) + var(--drum-lane-gap));
+  top: var(--spacing-md);
+}
+.hitZone {
+  left: var(--drum-zone-left);
+  top: var(--drum-zone-top);
+}
+.note {
+  position: absolute;
+  left: var(--drum-note-left);
+}
+.note[data-side='right'] {
+  left: calc(var(--drum-note-left) + var(--drum-lane-gap));
+}
+.glow {
+  position: absolute;
+  top: var(--drum-glow-top);
+  left: var(--drum-glow-left);
+}
+.glow[data-side='right'] {
+  left: calc(var(--drum-glow-left) + var(--drum-lane-gap));
+}
+.glow strong {
+  position: absolute;
+  bottom: calc(100% - var(--drum-feedback-bottom-gap));
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--drum-gold);
+  font-size: var(--font-title-size);
+  line-height: var(--prep-heading-line);
+  white-space: nowrap;
+}
+.footTargets {
+  position: absolute;
+  top: var(--drum-zone-page-top);
+  left: var(--drum-lanes-left);
+  width: var(--drum-lanes-width);
+  display: flex;
+  gap: var(--spacing-md);
+}
+.footTargets button {
+  height: var(--drum-foot-target-height);
+  background: transparent;
+  border-radius: var(--radius-md);
+}
+.guide {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + var(--spacing-lg));
+  left: 50%;
+  width: calc(var(--screen-width) - var(--spacing-lg) * 2);
+  transform: translateX(-50%);
+  height: var(--prep-guide-height);
+  min-height: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  border: var(--game-card-border) solid var(--color-border-default);
+  color: var(--color-text-primary);
+}
+.guide h2 {
+  margin: 0;
+  font-size: var(--font-title-size);
+  line-height: var(--prep-heading-line);
+  font-weight: var(--font-number-weight);
+}
+.guide h2[data-success='true'] {
+  color: var(--color-text-brand);
+}
+.guide p {
+  margin: var(--spacing-xs) 0 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+.tempoBanner {
+  position: absolute;
+  top: var(--drum-tempo-top);
+  left: var(--drum-tempo-left);
+  width: var(--drum-tempo-width);
+  min-height: var(--drum-tempo-height);
+  display: grid;
+  place-items: center;
+  padding: var(--spacing-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-brand);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-subtitle-size);
+  line-height: var(--game-title-line);
+  font-weight: var(--font-number-weight);
+}
+.confetti {
+  position: absolute;
+  top: var(--spacing-2xl);
+  left: var(--drum-confetti-left);
+}
+.resultMascot {
+  top: var(--drum-result-mascot-top);
+}
+.encore {
+  position: absolute;
+  top: var(--drum-encore-top);
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: var(--font-number-size);
+  line-height: var(--drum-large-line);
+  color: var(--drum-gold);
+}
+.resultCard {
+  position: absolute;
+  top: var(--drum-result-top);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  height: var(--drum-result-height);
+  padding: var(--spacing-xl) var(--spacing-2xl) var(--spacing-md);
+}
+.resultCard dl {
+  margin: 0;
+}
+.resultCard dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--drum-result-row);
+  border-bottom: var(--game-card-border) solid var(--color-border-default);
+}
+.resultCard dl > div:first-child {
+  height: var(--drum-result-first-row);
+}
+.resultCard dl > div:last-child {
+  border: none;
+}
+.resultCard dt {
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}
+.resultCard dd {
+  margin: 0;
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-number-weight);
+  color: var(--color-text-primary);
+}
+.resultCard dl > div:first-child dd {
+  font-size: var(--font-title-size);
+  color: var(--color-text-brand);
+}
+.resultCard p {
+  margin: var(--spacing-sm) 0 0;
+  text-align: center;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--font-caption-line);
+  color: var(--color-status-good);
+}
+.unlocked {
+  position: absolute;
+  top: var(--drum-guide-top);
+  left: var(--spacing-lg);
+  right: var(--spacing-lg);
+  margin: 0;
+  min-height: var(--drum-control-height);
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--drum-gold);
+  color: var(--drum-dark-text);
+  font-weight: var(--font-number-weight);
+  font-size: var(--font-body-size);
+}
+.resultActions {
+  position: fixed;
+  bottom: calc(var(--bottom-nav-height) + var(--spacing-lg));
+  left: 50%;
+  width: calc(var(--screen-width) - var(--spacing-lg) * 2);
+  transform: translateX(-50%);
+  display: flex;
+  gap: var(--spacing-sm);
+  z-index: var(--z-bottom-bar);
+}
+.resultActions button {
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--drum-control-height);
+  font-size: var(--font-body-size);
+}
+.resultActions button:first-child {
+  color: var(--color-text-on-dark);
+  background: var(--drum-glass);
+}
