@@ -284,6 +284,29 @@
   background: var(--color-bg-subtle);
 }
 
+/* 오른쪽 위 "도감 보기" 흰 알약 (오늘의 바다에서만, "그만하기"와 같은 모양) */
+.collection {
+  position: absolute;
+  top: 18px;
+  right: var(--spacing-lg);
+  z-index: 1;
+  animation: scene-in 300ms ease-out both;
+}
+
+.collection .collectionButton {
+  width: auto;
+  padding: 0 var(--spacing-lg);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 95%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line);
+}
+
+.collection .collectionButton:active {
+  background: var(--color-bg-subtle);
+}
+
 /* 오른쪽 위 양동이 (오늘 잡은 물고기 수) */
 .bucket {
   position: absolute;

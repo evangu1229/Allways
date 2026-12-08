@@ -7,6 +7,39 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
 
 :root {
+  /* S-09G-01 / S-09G-02 준비 (기존 토큰 값은 유지) */
+  --prep-lift-duration: 1.2s;
+  --prep-heading-gap: 32px;
+  --prep-heading-line: 36px;
+  --prep-greet-height: 298px;
+  --prep-mascot-height: 288px;
+  --prep-spot-top: 58px;
+  --prep-feedback-height: 155px;
+  --prep-timer-size: 80px;
+  --prep-timer-stroke: 6px;
+  --prep-timer-number: 30px;
+  --prep-dot-size: 18px;
+  --prep-dots-top: 51px;
+  --prep-rhythm-mascot-height: 264px;
+  --prep-rhythm-feedback-height: 179px;
+  --prep-beat-size: 108px;
+  --prep-beat-inner: 86px;
+  --prep-beat-border: 1.5px;
+  --prep-guide-height: 96px;
+  /* S-09G-00 게임 고르기 */
+  --game-list-inset: 17px;
+  --game-card-gap: 10px;
+  --game-card-height: 138px;
+  --game-card-padding: 10px;
+  --game-card-border: 1px;
+  --game-copy-gap: 14px;
+  --game-thumbnail-width: 120px;
+  --game-thumbnail-height: 116px;
+  --game-drum-left: 31px;
+  --game-boat-top: 64px;
+  --game-boat-rim-height: 3px;
+  --game-title-line: 30px;
+  --game-record-line: 21px;
   /* ── 배경 ── */
   --color-bg-canvas: #f6f5f0;        /* 화면 배경(회색) */
   --color-bg-surface: #ffffff;       /* 카드 */
@@ -233,6 +266,12 @@
   --color-game-alert: #e04848;      /* 입질 "!", "입질이 왔어요!", "힘이 세요!" */
   --color-game-gold: #e2b54a;       /* 전설 "새로운 친구!", 전설 도감 칸 테두리 */
   --color-game-found-subtle: #e8f4fa; /* 도감에서 찾은 물고기 그림 칸 */
+
+  /* ── 게임 (Figma 하이파이 UI › S-09-C 자전거) ── */
+  --color-game-stamp-river: #2f84b4;   /* 강변 도장 */
+  --color-game-stamp-blossom: #e04848; /* 꽃길 도장 */
+  --color-game-stamp-sea: #1f7a8c;     /* 바다 도장 (Figma에 없음, 임의 결정 [확인 필요]) */
+  --color-game-scene-dim: rgba(0, 0, 0, 0.35); /* 쉼터 도착 도장 카드 뒤 어둡게 */
 
   /* ── 센서 보정 단계 막대 (Figma "Calibration / Segment · 1 of 6", S-02) ── */
   --color-step-pending: #dfe7e2;    /* 아직 안 한 단계 */
