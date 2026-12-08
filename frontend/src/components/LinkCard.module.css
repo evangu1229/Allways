@@ -13,18 +13,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--color-text-brand);
   font-weight: var(--font-body-strong-weight);
 }
 
+/* Figma S-03 카드 제목: 20px SemiBold, 줄 높이 26, 검정 */
 .title {
-  font-size: var(--font-body-size);
+  font-size: var(--font-subtitle-size);
   line-height: var(--font-body-line);
+  color: var(--color-text-primary);
 }
 
 .chevron {
   font-size: var(--font-title-size);
   line-height: var(--font-title-line);
+  color: var(--color-text-tertiary);
 }
 
 .description {
