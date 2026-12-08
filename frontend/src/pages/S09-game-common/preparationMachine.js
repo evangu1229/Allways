@@ -1,8 +1,8 @@
 export const RULES = Object.freeze({
   hold: 3000,
   repetitions: 3,
-  beatPeriod: 5000,
-  beatWindow: 1000,
+  beatPeriod: 3000,
+  beatWindow: 2000,
   beatHitRatio: 0.7,
 });
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { getFishingGame } from '../../api/fishing.js';
+import { getFishingGame, saveFishingCollection } from '../../api/fishing.js';
 import { ROUTES } from '../../app/routes.js';
 import BottomSheet from '../../components/BottomSheet.jsx';
 import Button from '../../components/Button.jsx';
@@ -149,6 +149,7 @@ function FishingPage() {
 
     const handleCaught = () => {
       const result = catchFish(game, run);
+      saveFishingCollection(result.run.foundFishIds);
       setRun(result.run);
       setLastRecord(result.record);
       const fish = findFish(game, result.record.fishId);

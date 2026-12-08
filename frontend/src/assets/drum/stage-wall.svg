@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="360" height="726" viewBox="0 0 360 726" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="StageWall" d="M360 0H0V726H360V0Z" fill="url(#paint0_linear_0_73)"/>
+<defs>
+<linearGradient id="paint0_linear_0_73" x1="0" y1="0" x2="0" y2="726" gradientUnits="userSpaceOnUse">
+<stop stop-color="#24131E"/>
+<stop offset="1" stop-color="#4A1F33"/>
+</linearGradient>
+</defs>
+</svg>

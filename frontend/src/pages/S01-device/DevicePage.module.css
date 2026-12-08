@@ -22,15 +22,15 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-sm);
-  height: 194px;
+  height: var(--device-card-height);
 }
 
 .deviceCard {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 194px;
-  padding: var(--spacing-md) var(--spacing-md);
+  height: var(--device-card-height);
+  padding: var(--spacing-md) var(--spacing-lg);
   border: 1px solid var(--color-border-default);
   border-radius: 22px;
   gap: 0;
@@ -44,13 +44,14 @@
 }
 
 .batteryValue {
-  margin: var(--spacing-xs) 0 0;
+  margin: var(--device-battery-top-gap) 0 0;
   font-size: var(--font-number-size);
   font-weight: var(--font-weight-bold);
-  line-height: 43px;
+  line-height: var(--device-battery-line);
 }
 
 .batteryTrack {
+  flex-shrink: 0;
   overflow: hidden;
   height: var(--progress-height);
   margin-top: var(--spacing-xs);
@@ -83,7 +84,8 @@
   align-self: flex-start;
   gap: var(--spacing-xs);
   min-height: 36px;
-  margin-top: 16px;
+  margin-top: auto;
+  flex-shrink: 0;
   padding: var(--spacing-xs) var(--spacing-md);
   border-radius: var(--radius-full);
   font-size: var(--font-label-size);
@@ -113,8 +115,13 @@
   background: currentColor;
 }
 
+.recording .statusDot {
+  background: var(--color-sage);
+}
+
 .receiveRate {
-  margin: 0;
+  margin: var(--spacing-xs) 0 0;
+  flex-shrink: 0;
   color: var(--color-text-secondary);
   font-size: var(--font-caption-size);
   font-weight: var(--font-weight-regular);
@@ -134,7 +141,7 @@
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-family: var(--font-family);
-  font-size: var(--font-body-size);
+  font-size: var(--device-detail-font);
   font-weight: var(--font-weight-medium);
   line-height: var(--font-body-line);
   text-align: left;
@@ -154,18 +161,33 @@
 }
 
 .chevron {
-  display: block;
-  width: 16px;
-  height: 16px;
-  flex: 0 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--device-chevron-width);
+  height: var(--device-chevron-height);
+  flex: 0 0 var(--device-chevron-width);
   color: var(--color-text-tertiary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-title-line);
 }
 
-.chevron path {
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8px;
+.chevron[data-direction='up'] {
+  transform: rotate(-90deg);
+}
+
+.chevron[data-direction='down'] {
+  transform: rotate(90deg);
+}
+
+.disconnectedContent > .detailRow {
+  min-height: var(--device-disconnected-row-height);
+  margin-top: var(--device-disconnected-section-gap);
+}
+
+.disconnectedContent .sensorSection {
+  margin-top: var(--device-disconnected-section-gap);
 }
 
 .sensorSection {
@@ -195,7 +217,6 @@
 .sensorDetails,
 .noSensors {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
   align-items: center;
   gap: var(--spacing-xs);
   min-height: 116px;
@@ -204,11 +225,15 @@
   border-radius: var(--radius-sm);
 }
 
+.sensorDetails {
+  grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1fr);
+}
+
 .sensorColumn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-xs);
+  gap: var(--device-sensor-row-gap);
 }
 
 .sensorColumn:last-child {
@@ -220,11 +245,11 @@
   align-items: center;
   gap: var(--spacing-xs);
   max-width: 100%;
-  padding: var(--spacing-xs) var(--spacing-sm);
+  padding: var(--spacing-xs) var(--game-card-padding);
   border-radius: var(--radius-full);
-  font-size: var(--font-overline-size);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--font-overline-line);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-line);
   white-space: nowrap;
 }
 
@@ -237,7 +262,7 @@
 .sensor-broken,
 .sensorMarker.sensor-broken {
   color: var(--color-status-critical);
-  background: var(--color-bg-brand-subtle);
+  background: var(--device-sensor-critical-bg);
 }
 
 .sensor-saturated,
@@ -248,25 +273,12 @@
 
 .sensorMap {
   position: relative;
-  width: 88px;
-  height: 98px;
+  width: var(--device-sensor-map-width);
+  height: var(--device-sensor-map-height);
 }
 
 .insoleMap {
-  display: flex;
-  gap: 4px;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
-.insoleMap > div {
-  gap: 0;
-}
-
-.insoleMap img {
-  width: 42px;
-  height: 98px;
+  width: 100%;
 }
 
 .sensorMarker {
@@ -296,7 +308,10 @@
 }
 
 .thinqHint {
-  margin: var(--spacing-lg) 0 var(--spacing-xs);
+  margin: var(--spacing-lg) auto var(--spacing-xs);
+  width: fit-content;
+  height: auto;
+  padding: 0;
   color: var(--color-text-tertiary);
   font-size: var(--font-overline-size);
   font-weight: var(--font-weight-semibold);
@@ -315,7 +330,7 @@
 .settingsRows {
   display: grid;
   gap: var(--spacing-sm);
-  margin-top: var(--spacing-md);
+  margin-top: var(--device-settings-gap);
 }
 
 .settingsRows .detailRow {
@@ -333,6 +348,8 @@
 .neutralButton {
   border-color: var(--color-border-strong);
   color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-weight-bold);
 }
 
 .neutralButton:active:not(:disabled) {
@@ -436,25 +453,31 @@
   font-size: var(--font-caption-size);
   line-height: var(--font-caption-line);
 }
+.page {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: calc(100dvh - var(--bottom-nav-height));
+}
 
-@media (max-width: 360px) {
-  .content {
-    padding-right: var(--spacing-lg);
-    padding-left: var(--spacing-lg);
-  }
+.page > div {
+  display: flex;
+  flex-direction: column;
+}
 
-  .deviceCard {
-    padding-right: var(--spacing-sm);
-    padding-left: var(--spacing-sm);
-  }
+.page header {
+  flex-shrink: 0;
+}
 
-  .sensorDetails,
-  .noSensors {
-    grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr);
-  }
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--spacing-sm);
+  margin-top: auto;
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-lg);
+}
 
-  .sensorMap {
-    transform: scale(0.86);
-    transform-origin: center;
-  }
+.actions > button {
+  flex: 1 1 0;
+  min-width: 0;
 }

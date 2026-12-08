@@ -5,6 +5,11 @@
  * @property {string} title
  * @property {string} description
  * @property {string} record
+ * @property {number} [lastHits] 드럼 지난 성공 횟수
+ * @property {number} [collectionCount] 발견한 물고기 종류 수
+ * @property {number} [collectionTotal] 전체 물고기 종류 수
+ * @property {number} [stampCount] 저장한 도장 수
+ * @property {number} [stampTotal] 전체 도장 수
  */
 
 // 데이터 형식 (JSDoc). 화면과 api/ 함수는 여기 정의된 필드만 씁니다. (AGENTS.md F9)
@@ -283,7 +288,9 @@
  * @property {number} walkDays 걸은 날 수
  * @property {number} differentDays 평소와 달랐던 날 수
  * @property {string} weekLabel 한 주의 기간. 예: "11월 30일 ~ 12월 6일"
- * @property {boolean[]} walkedByDay 월~일 순서로 그날 걸었는지 (길이 7)
+ * @property {boolean[]} walkedByDay 7일 전부터 오늘까지 날짜순으로 걸었는지 (길이 8)
+ * @property {string[]} dayLabels 날짜순 요일명 (오늘이 마지막)
+ * @property {string[]} dayDates 날짜순 YYYY-MM-DD (길이 8)
  */
 
 /**
@@ -294,3 +301,29 @@
  */
 
 export {};
+
+/**
+ * 드럼 곡. 음원/정해진 박자가 없으면 1분 랜덤 박자로 대체합니다.
+ * @typedef {Object} DrumSong
+ * @property {string} id
+ * @property {string} title
+ * @property {string} description
+ * @property {number} bpm
+ * @property {number} previousHits
+ * @property {boolean} [hasRecord] 해당 곡의 저장 기록 유무
+ * @property {boolean} locked
+ * @property {string|null} audioUrl
+ * @property {{atMs: number, side: 'left'|'right'}[]|null} chart
+ */
+
+/**
+ * 드럼 프론트엔드 시뮬레이션 설정. 서버 저장 형식이 아닙니다.
+ * @typedef {Object} DrumGame
+ * @property {number} durationMs
+ * @property {number} countdownMs
+ * @property {number} approachMs
+ * @property {number} hitWindowMs
+ * @property {number} tempoChangeMs
+ * @property {number} tempoStep
+ * @property {DrumSong[]} songs
+ */

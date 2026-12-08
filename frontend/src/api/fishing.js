@@ -12,5 +12,22 @@ import { fishingMock } from '../mocks/fishing.js';
 //   biteDelayMs: 3000, holdMs: 2000,                    입질까지 시간, 눌러야 하는 시간
 // }
 export async function getFishingGame() {
-  return structuredClone(fishingMock);
+  const game = structuredClone(fishingMock);
+  game.foundFishIds = [];
+  try {
+    const saved = JSON.parse(localStorage.getItem('allways:fishing-collection'));
+    if (Array.isArray(saved)) {
+      const validIds = new Set(game.fish.map((fish) => fish.id));
+      game.foundFishIds = [...new Set(saved.filter((id) => validIds.has(id)))];
+    }
+  } catch { /* 저장소 사용 불가 시 기본 도감으로 시작합니다. */ }
+  return game;
+}
+
+export function saveFishingCollection(foundFishIds) {
+  if (!Array.isArray(foundFishIds)) return;
+  const validIds = new Set(fishingMock.fish.map((fish) => fish.id));
+  try {
+    localStorage.setItem('allways:fishing-collection', JSON.stringify([...new Set(foundFishIds.filter((id) => validIds.has(id)))]));
+  } catch { /* 저장 실패 시에도 현재 게임은 진행합니다. */ }
 }

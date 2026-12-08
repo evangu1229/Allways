@@ -26,7 +26,11 @@ function readSavedCheckpoint() {
 export async function getCyclingGame() {
   const game = structuredClone(cyclingMock);
   const saved = readSavedCheckpoint();
-  if (saved) game.checkpoint = saved;
+  const validIds = new Set(game.stops.filter((stop) => stop.stampName).map((stop) => stop.id));
+  game.checkpoint = {
+    stampedStopIds: [...new Set((saved?.stampedStopIds ?? []).filter((id) => validIds.has(id)))],
+    stampDates: saved?.stampDates && typeof saved.stampDates === 'object' ? saved.stampDates : {},
+  };
   return game;
 }
 

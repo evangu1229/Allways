@@ -47,3 +47,17 @@
   outline: 2px solid var(--color-bg-brand);
   outline-offset: 2px;
 }
+.track {
+  transition: background-color var(--toggle-transition-duration, 0s) ease;
+}
+
+.knob {
+  transition: left var(--toggle-transition-duration, 0s) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track,
+  .knob {
+    transition: none;
+  }
+}

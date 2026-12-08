@@ -182,7 +182,16 @@ function CyclingPage() {
           startToast={state === 'ride-blossom'}
           onRunChange={setRun}
           onArrive={() => {
-            setRun((current) => arrive(game, current));
+            const nextRun = arrive(game, run);
+            const checkpoint = {
+              stampedStopIds: nextRun.stamped,
+              stampDates: nextRun.stampDates,
+            };
+            setRun(nextRun);
+            setGame((current) => ({ ...current, checkpoint }));
+            saveCyclingCheckpoint(checkpoint).catch((error) => {
+              console.error('[S-09C] 도장을 저장하지 못했습니다.', error);
+            });
             goTo('stamp');
           }}
           onRest={rest}

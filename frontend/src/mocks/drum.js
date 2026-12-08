@@ -1,0 +1,41 @@
+/** @type {import('../api/types.js').DrumGame} */
+export const drumMock = {
+  durationMs: 60000,
+  countdownMs: 3000,
+  approachMs: 2000,
+  hitWindowMs: 280,
+  tempoChangeMs: 20000,
+  tempoStep: 5,
+  songs: [
+    {
+      id: 'march',
+      title: '느린 행진',
+      description: '',
+      bpm: 60,
+      previousHits: 0,
+      locked: false,
+      audioUrl: null,
+      chart: null,
+    },
+    {
+      id: 'jangdan',
+      title: '흥겨운 장단',
+      description: '잠김 · 행진 성공 시 열림',
+      bpm: 70,
+      previousHits: 0,
+      locked: true,
+      audioUrl: null,
+      chart: null,
+    },
+    {
+      id: 'disco',
+      title: '신나는 디스코',
+      description: '잠김 · 장단 성공 시 열림',
+      bpm: 80,
+      previousHits: 0,
+      locked: true,
+      audioUrl: null,
+      chart: null,
+    },
+  ],
+};

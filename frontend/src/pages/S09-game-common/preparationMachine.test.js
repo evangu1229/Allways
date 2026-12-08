@@ -57,41 +57,57 @@ test('동시에 두 발을 내리는 동작은 한 회로 센다', () => {
 test('박자 밖 입력, 한 박자에 여러 입력은 성공 횟수를 늘리지 않는다', () => {
   let s = release(press(createMeasurement(3), 'left', 100), 'left', 200);
   assert.equal(s.count, 0);
-  s = release(press(s, 'right', 810), 'right', 820);
-  s = release(press(s, 'right', 830), 'right', 840);
+  s = release(press(s, 'right', 1610), 'right', 1620);
+  s = release(press(s, 'right', 1630), 'right', 1640);
   assert.equal(s.count, 1);
 });
 test('다섯 번 이상 박자를 놓쳐도 완료 횟수를 유지하며 기다린다', () => {
-  let s = release(press(createMeasurement(3), 'left', 810), 'left', 820);
+  let s = release(press(createMeasurement(3), 'left', 1610), 'left', 1620);
   s = tick(s, 300000);
   assert.equal(s.status, 'active');
   assert.equal(s.count, 1);
 });
 test('박자 사이에 긴 공백이 있어도 세 번 맞추면 통과한다', () => {
   let s = tick(createMeasurement(3), 20000);
-  for (const at of [20900, 45900, 70900])
+  for (const at of [22900, 46900, 70900])
     s = release(press(s, 'right', at - 50), 'right', at);
   assert.equal(s.status, 'success');
 });
 
-test('첫 원은 화면 진입 즉시 0부터 1초 동안 커진다', () => {
+test('첫 원은 화면 진입 즉시 0부터 2초 동안 커진다', () => {
   assert.equal(getBeat(0).scale, 0);
   assert.equal(getBeat(0).growing, true);
-  assert.equal(getBeat(500).scale, 0.5);
-  assert.equal(getBeat(1000).growing, false);
-  assert.equal(getBeat(5000).scale, 0);
-  assert.equal(getBeat(5500).scale, 0.5);
+  assert.equal(getBeat(1000).scale, 0.5);
+  assert.equal(getBeat(2000).growing, false);
+  assert.equal(getBeat(2000).scale, 0);
+  assert.equal(getBeat(2999).growing, false);
+  assert.equal(getBeat(3000).scale, 0);
+  assert.equal(getBeat(4000).scale, 0.5);
 });
 
-test('성공 구간은 원 최대 크기의 70% 이상인 700~999ms뿐이다', () => {
+test('두 번째와 세 번째 원도 1초 쉬고 같은 속도로 커지며 한 번씩만 성공한다', () => {
+  let s = createMeasurement(3);
+  for (let cycle = 0; cycle < 3; cycle += 1) {
+    const start = cycle * 3000;
+    assert.equal(getBeat(start).scale, 0);
+    assert.equal(getBeat(start + 1000).scale, 0.5);
+    s = press(s, 'left', start + 1500);
+    assert.equal(s.count, cycle + 1);
+    s = release(s, 'left', start + 1600);
+  }
+  assert.equal(s.status, 'success');
+});
+
+test('성공 구간은 원 최대 크기의 70% 이상인 1400~1999ms뿐이다', () => {
   for (const [at, expected] of [
     [0, false],
-    [699, false],
-    [700, true],
-    [999, true],
+    [1399, false],
+    [1400, true],
+    [1999, true],
     [1000, false],
-    [4800, false],
-    [5700, true],
+    [2000, false],
+    [4800, true],
+    [5700, false],
   ]) {
     assert.equal(getBeat(at).canHit, expected);
     assert.equal(
@@ -103,15 +119,15 @@ test('성공 구간은 원 최대 크기의 70% 이상인 700~999ms뿐이다', (
 
 test('일찍 누른 키를 성공 구간에 떼거나 계속 누르고 있어도 성공하지 않는다', () => {
   const early = press(createMeasurement(3), 'left', 100);
-  assert.equal(release(early, 'left', 900).count, 0);
-  assert.equal(tick(early, 900).count, 0);
-  assert.equal(press(early, 'left', 900).count, 0);
+  assert.equal(release(early, 'left', 1800).count, 0);
+  assert.equal(tick(early, 1800).count, 0);
+  assert.equal(press(early, 'left', 1800).count, 0);
 });
 
 test('성공 구간에는 키를 누르는 즉시 성공하고 양발 동시 입력도 한 번만 센다', () => {
-  const s = press(createMeasurement(3), 'left', 900);
+  const s = press(createMeasurement(3), 'left', 1800);
   assert.equal(s.count, 1);
-  assert.equal(press(s, 'right', 910).count, 1);
+  assert.equal(press(s, 'right', 1810).count, 1);
 });
 test('포커스가 사라지면 유지/미완료 입력을 초기화한다', () => {
   let s = press(press(createMeasurement(1), 'left', 0), 'right', 0);
