@@ -42,28 +42,30 @@ export const calibrationSteps = [
     holdSec: 3,
     nextLabel: '다음: 까치발로 서기',
   },
-  // Figma "S-02-STEP04 · 까치발 확인"
+  // Figma "S-02-STEP04 · 까치발 확인". 제목·안내는 S-12 "두 발 서기 · 확인 동작 1/3" 문구 (팀장 결정)
   {
     id: 'tiptoe',
-    title: '까치발',
-    instruction: '까치발로 서 주세요.',
+    title: '까치발로 서 주세요',
+    instruction: '의자나 벽을 잡고 뒤꿈치를 살짝 들어요',
     holdSec: 3,
     nextLabel: '다음: 뒤꿈치로 서기',
   },
   // Figma "S-02-STEP05 · 뒤꿈치 확인" (버튼 띄어쓰기는 다른 단계와 맞춤: "다음:발" → "다음: 발")
+  // 제목·안내는 S-12 "확인 동작 2/3" 문구
   {
     id: 'heel',
-    title: '뒤꿈치',
-    instruction: '뒤꿈치로 서 주세요.',
+    title: '뒤꿈치로 서 주세요',
+    instruction: '의자나 벽을 잡고 발 앞쪽을 살짝 들어요',
     holdSec: 3,
     nextLabel: '다음: 발 바깥쪽으로 서기',
   },
   // Figma "S-02-STEP06 · 바깥쪽 확인". 마지막 단계라 버튼은 "보정 마치기" (팀장 결정,
   // Figma 버튼 글자는 STEP05와 같은 "다음:발 바깥쪽으로 서기"로 잘못 들어가 있음)
+  // 제목·안내는 S-12 "확인 동작 3/3" 문구
   {
     id: 'outer-edge',
-    title: '바깥쪽',
-    instruction: '발 바깥쪽으로 서 주세요.',
+    title: '발 바깥쪽으로 서 주세요',
+    instruction: '의자나 벽을 잡고 발 안쪽을 살짝 들어요',
     holdSec: 3,
     nextLabel: '보정 마치기',
   },

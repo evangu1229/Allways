@@ -23,7 +23,7 @@ export const STEP_MOTION = Object.freeze({
 // 센서 반응 확인 단계 (STEP04~06). 나머지는 자세 유지 단계입니다.
 export const CHECK_STEPS = Object.freeze(['tiptoe', 'heel', 'outer-edge']);
 
-// 확인 단계의 깔창 그림 상태 (Figma "Insole C-4 · 앞발" 등, InsoleC4의 state 값)
+// 확인 단계의 깔창 그림 상태 (InsoleMap의 state 값. Figma "Insole C-4 · 앞발" 등)
 export const STEP_INSOLE = Object.freeze({
   tiptoe: 'forefoot',
   heel: 'heel',
