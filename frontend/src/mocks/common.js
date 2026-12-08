@@ -1,4 +1,4 @@
-// 여러 화면이 함께 쓰는 가짜 데이터 (팀장 관리)
+// 여러 화면이 함께 쓰는 가짜 데이터 (공통 · 누구나 수정, AGENTS.md F4)
 // 화면에서 직접 import하지 않습니다. api/device.js, api/nav.js를 통해 읽습니다. (AGENTS.md F9)
 
 /** @type {import('../api/types.js').DeviceStatus} */
