@@ -1,0 +1,178 @@
+/* CS-01 자전거 여행 지도. 위치는 Figma 360×780 프레임 값(px)입니다. */
+
+.content {
+  padding: 28px var(--spacing-lg) 0;
+}
+
+.title {
+  margin: 0 0 0 1px;
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: 36px;
+}
+
+.description {
+  margin: -3px 0 0 1px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+/* 지도 카드 326×420. 안의 그림은 모두 카드 기준 px */
+.map {
+  position: relative;
+  width: 326px;
+  height: 420px;
+  margin: 9px auto 0;
+}
+
+.mapCard {
+  position: absolute;
+  inset: 0;
+  width: 327px;
+  height: 421px;
+}
+
+.mapDeco {
+  position: absolute;
+  top: 30px;
+  left: 67px;
+  width: 246px;
+  height: 196px;
+}
+
+.routes {
+  position: absolute;
+  inset: 0;
+  width: 326px;
+  height: 420px;
+  overflow: visible;
+}
+
+.routeAll,
+.routeDone {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.routeAll {
+  stroke: var(--color-border-strong);
+}
+
+/* 지나온 길: 이음이가 걸어가는 동안 붉은 선이 그려짐 */
+.routeDone {
+  stroke: var(--color-bg-brand);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 800ms ease-in-out;
+}
+
+.drawn {
+  stroke-dashoffset: 0;
+}
+
+.stops {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.marker {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* 비어 있는 곳: 흰 동그라미 + 버건디 테두리 */
+.markerCircle {
+  fill: var(--color-bg-surface);
+  stroke: var(--color-bg-brand);
+  stroke-width: 3;
+  transform-origin: 16px 16px;
+  transition: fill 300ms ease;
+}
+
+.check {
+  fill: none;
+  stroke: var(--color-text-on-brand);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 300ms ease-out 150ms;
+}
+
+/* 지나온 곳: 붉게 채워지며 톡 커졌다가, 체크가 그려짐 */
+.checked .markerCircle {
+  fill: var(--color-bg-brand);
+  animation: marker-pop 400ms ease-out;
+}
+
+.checked .check {
+  stroke-dashoffset: 0;
+}
+
+@keyframes marker-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.25);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.stopName {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-title-weight);
+  line-height: 21px;
+  white-space: nowrap;
+  transition: color 300ms ease;
+}
+
+.checked .stopName {
+  color: var(--color-text-primary);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 이음이: 한 곳에서 다음 곳으로 걸어감 */
+.ieumi {
+  position: absolute;
+  transition:
+    left 800ms ease-in-out,
+    top 800ms ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .routeDone,
+  .check,
+  .ieumi {
+    transition: none;
+  }
+
+  .checked .markerCircle {
+    animation: none;
+  }
+}

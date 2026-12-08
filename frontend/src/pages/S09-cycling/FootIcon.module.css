@@ -1,0 +1,16 @@
+.foot {
+  display: block;
+  fill: var(--color-bg-surface);
+  stroke: var(--color-border-strong);
+  transition:
+    fill 200ms ease,
+    stroke 200ms ease,
+    transform 200ms ease;
+}
+
+/* 다음에 디딜 발 */
+.active {
+  fill: var(--color-bg-brand);
+  stroke: var(--color-bg-brand);
+  transform: scale(1.08);
+}
