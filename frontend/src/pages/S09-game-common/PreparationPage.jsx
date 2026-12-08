@@ -56,58 +56,62 @@ export default function PreparationPage({ screenState }) {
   const greeting = screenState === 'greeting';
   const step = Number(screenState.match(/posture-([123])/)?.[1] ?? 1);
   return (
-    <HeroGradient variant="morning-light">
-      <AppBar title="게임" right={<InsoleIndicator time="방금 전" />} />
-      {greeting ? (
-        <>
-          <main className={styles.greeting}>
-            <h1>안녕하세요! 오늘도 함께해요</h1>
-            <div className={styles.greetCharacter}>
-              <Ieumi motion="greet" size={294} />
-            </div>
-            <Card className={styles.checklist}>
-              {[
-                '의자에 앉았어요',
-                '바퀴 없는 의자예요',
-                '두 발이 바닥에 닿아요',
-              ].map((text) => (
-                <p className={styles.checkRow} key={text}>
-                  <span className={styles.check}>
-                    <img src={check} alt="" />
-                  </span>
-                  {text}
-                </p>
-              ))}
-            </Card>
-          </main>
-          <BottomActions>
-            <Button
-              onClick={() => {
-                enableBeatCue();
-                go('posture-1');
-              }}
-            >
-              준비됐어요
-            </Button>
-            <Button
-              variant="ghost"
-              size="medium"
-              onClick={() => navigate(destinations[game])}
-            >
-              건너뛰기
-            </Button>
-          </BottomActions>
-        </>
-      ) : (
-        <Measurement
-          key={screenState}
-          step={step}
-          onSuccess={() =>
-            step < 3 ? go(`posture-${step + 1}`) : navigate(destinations[game])
-          }
-        />
-      )}
-    </HeroGradient>
+    <div className={styles.viewport}>
+      <HeroGradient variant="morning-light">
+        <AppBar title="게임" right={<InsoleIndicator time="방금 전" />} />
+        {greeting ? (
+          <>
+            <main className={styles.greeting}>
+              <h1>안녕하세요! 오늘도 함께해요</h1>
+              <div className={styles.greetCharacter}>
+                <Ieumi motion="greet" size={294} />
+              </div>
+              <Card className={styles.checklist}>
+                {[
+                  '의자에 앉았어요',
+                  '바퀴 없는 의자예요',
+                  '두 발이 바닥에 닿아요',
+                ].map((text) => (
+                  <p className={styles.checkRow} key={text}>
+                    <span className={styles.check}>
+                      <img src={check} alt="" />
+                    </span>
+                    {text}
+                  </p>
+                ))}
+              </Card>
+            </main>
+            <BottomActions>
+              <Button
+                onClick={() => {
+                  enableBeatCue();
+                  go('posture-1');
+                }}
+              >
+                준비됐어요
+              </Button>
+              <Button
+                variant="ghost"
+                size="medium"
+                onClick={() => navigate(destinations[game])}
+              >
+                건너뛰기
+              </Button>
+            </BottomActions>
+          </>
+        ) : (
+          <Measurement
+            key={screenState}
+            step={step}
+            onSuccess={() =>
+              step < 3
+                ? go(`posture-${step + 1}`)
+                : navigate(destinations[game])
+            }
+          />
+        )}
+      </HeroGradient>
+    </div>
   );
 }
 

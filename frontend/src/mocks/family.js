@@ -10,6 +10,7 @@ export const familyShare = {
     walkDays: 5,
     differentDays: 2,
     weekLabel: '11월 30일 ~ 12월 6일',
-    walkedByDay: [true, true, false, true, true, true, false],
+    // 7일 전부터 오늘까지의 8칸 시연 값. 실제 걸음 집계는 연동 전입니다.
+    walkedByDay: [false, true, true, false, true, true, true, false],
   },
 };

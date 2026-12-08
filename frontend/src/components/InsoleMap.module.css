@@ -96,3 +96,49 @@
   height: var(--insole-legend-height);
   border-radius: var(--insole-legend-radius);
 }
+.statusFeet {
+  display: flex;
+  gap: var(--spacing-xs);
+  width: var(--device-sensor-map-width);
+  height: var(--device-sensor-map-height);
+}
+
+.statusFoot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.statusOutline {
+  position: absolute;
+  inset: 0;
+  color: var(--color-text-tertiary);
+}
+
+.statusOutline svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.statusMarker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: var(--device-sensor-marker-size);
+  height: var(--device-sensor-marker-size);
+  border-radius: var(--radius-pill);
+  transform: translate(-50%, -50%);
+  background: var(--color-sage);
+  color: var(--color-text-on-dark);
+  font-size: var(--device-sensor-marker-font);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.statusMarker[data-status='broken'] {
+  background: var(--color-status-critical);
+}
+.statusMarker[data-status='saturated'] {
+  background: var(--color-text-warning);
+}

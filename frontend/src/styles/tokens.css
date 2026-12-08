@@ -7,6 +7,24 @@
 @import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap");
 
 :root {
+  --device-sensor-row-gap: 6px;
+  --device-sensor-map-width: 88px;
+  --device-sensor-map-height: 98px;
+  --device-sensor-marker-size: 13px;
+  --device-sensor-marker-font: 10px;
+  --device-sensor-critical-bg: #fdecec;
+  --device-detail-font: 18px;
+  --device-chevron-width: 9px;
+  --device-chevron-height: 21px;
+  --device-disconnected-row-height: 59px;
+  --device-disconnected-section-gap: 12px;
+  --device-battery-top-gap: 8px;
+  --device-battery-line: 47px;
+  --device-settings-gap: 10px;
+  --device-card-height: 194px;
+  --family-chevron-width: 9px;
+  --family-chevron-height: 21px;
+  --motion-toggle-duration: 200ms;
   /* S-09-D 드럼 무대: Figma 하이파이 UI의 색/좌표 */
   --drum-bg: #1b1018;
   --drum-dark-text: #24131e;

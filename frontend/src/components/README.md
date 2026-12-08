@@ -337,3 +337,6 @@ Figma "Modal Dialog"와 하이파이 "내 기록 모두 지우기 · 확인 창"
 - 게임을 끝내거나 처음으로 돌아가면 `clearGameResumePath()`로 지웁니다. 적어 둔 주소가 없으면 원래대로 `/game`으로 갑니다.
 - "게임" 탭은 `/game` 아래 모든 화면(드럼·낚시·자전거)에서 선택된 상태로 보입니다.
 - 지금 쓰는 화면: S-09-F 낚시
+### InsoleMap · 기기 센서 상태
+
+선택적 `sensorStatus={{ left: ['broken', 'normal', 'normal'], right: ['normal', 'broken', 'saturated'] }}`를 전달하면 발 윤곽 위에 1~3번 상태 마커를 표시합니다. 상태는 `normal`·`broken`·`saturated`입니다. 기존 state/pressure 사용법은 유지합니다.

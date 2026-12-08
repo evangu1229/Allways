@@ -33,6 +33,12 @@ const SENSOR_POSITION = {
 
 const LEVELS = [1, 2, 3, 4, 5];
 
+// 기기 센서용 작은 윤곽 그림의 좌표. 압력 지도와 별도로 관리합니다.
+const STATUS_POSITION = {
+  left: [{ left: 70, top: 24 }, { left: 30, top: 37 }, { left: 47, top: 74 }],
+  right: [{ left: 30, top: 24 }, { left: 70, top: 37 }, { left: 53, top: 74 }],
+};
+
 // 강도 1~5만 받습니다. 값이 없거나 범위 밖이면 null(회색 원)로 둡니다.
 function toLevel(value) {
   const n = Math.round(Number(value));
@@ -96,11 +102,45 @@ function describePressure(pressure) {
 function InsoleMap({
   state = 'walking',
   pressure,
+  sensorStatus,
   showLabels = true,
   legend = true,
   className,
 }) {
   const extra = className ? ` ${className}` : '';
+
+  if (sensorStatus) {
+    return (
+      <div className={`${styles.statusFeet}${extra}`}>
+        {FEET.map(({ side }) => (
+          <div className={styles.statusFoot} key={side}>
+            <span
+              className={styles.statusOutline}
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: OUTLINE[side] }}
+            />
+            {INSOLE_SENSORS.map((sensor, index) => {
+              const pos = STATUS_POSITION[side][index];
+              const status = sensorStatus[side]?.[index] ?? 'normal';
+              return (
+                <span
+                  key={sensor}
+                  className={styles.statusMarker}
+                  data-status={status}
+                  style={{
+                    left: `${pos.left}%`,
+                    top: `${pos.top}%`,
+                  }}
+                >
+                  {index + 1}
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   if (pressure) {
     return (

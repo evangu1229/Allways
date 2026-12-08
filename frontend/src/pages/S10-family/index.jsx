@@ -31,8 +31,6 @@ const SHARE_ITEMS = [
   },
 ];
 
-const DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'];
-
 // S-10b 가족 화면: 가족이 보는 한 주 요약
 // S-10a에서 저장한 설정(settings)에서 켠 항목만 보여 줍니다.
 function FamilyWeekView() {
@@ -54,10 +52,7 @@ function FamilyWeekView() {
 
   return (
     <HeroGradient variant="morning-light">
-      <AppBar
-        title="가족의 한 주"
-        right={<span className={styles.mockBadge}>목업 화면입니다</span>}
-      />
+      <AppBar title="가족의 한 주" />
       <main
         className={`${styles.content} ${styles.weekContent}`}
         data-state="S-10b"
@@ -80,12 +75,12 @@ function FamilyWeekView() {
                   <p className={styles.daysCount}>{week.walkDays}일</p>
                 </div>
                 <ul className={styles.days}>
-                  {DAY_NAMES.map((name, index) => (
-                    <li key={name} className={styles.day}>
+                  {week.dayLabels.map((name, index) => (
+                    <li key={week.dayDates[index]} className={styles.day}>
                       <span
                         className={`${styles.dayDot} ${week.walkedByDay[index] ? styles.walked : ''}`}
                         role="img"
-                        aria-label={`${name}요일 ${week.walkedByDay[index] ? '걸었어요' : '걷지 않았어요'}`}
+                        aria-label={`${week.dayDates[index]} ${name}요일 ${week.walkedByDay[index] ? '걸었어요' : '걷지 않았어요'}`}
                       />
                       <span className={styles.dayName} aria-hidden="true">
                         {name}
@@ -105,14 +100,16 @@ function FamilyWeekView() {
                 </p>
               </Card>
             )}
-            <p className={styles.footerNote}>
-              본인이 나누기로 한 내용만 보여요. 실시간 알림은 보내지 않아요.
-            </p>
           </>
         )}
       </main>
       {/* S-10a 가족과 나누기로 돌아갑니다. */}
       <BottomActions>
+        <p className={styles.footerNote}>
+          본인이 나누기로 한 내용만 보여요.
+          <br />
+          실시간 알림은 보내지 않아요.
+        </p>
         <Button variant="secondary" onClick={() => navigate(ROUTES.FAMILY)}>
           돌아가기
         </Button>
@@ -188,14 +185,7 @@ function FamilyShareView() {
                 className={`${styles.previewCard} ${styles.previewLink}`}
                 aria-label="가족 화면 보기"
               >
-                <svg
-                  className={styles.chevron}
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M6 3l5 5-5 5" />
-                </svg>
+                <span className={styles.chevron} aria-hidden="true">›</span>
                 {settings.shareSteps && (
                   <>
                     <p className={styles.previewLabel}>이번 주 걸음</p>

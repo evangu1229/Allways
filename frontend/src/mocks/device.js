@@ -16,7 +16,7 @@ export const deviceOverview = {
   'S-01b': {
     kind: 'dashboard',
     title: '연결 상태를 확인해주세요.',
-    indicator: 'both',
+    indicator: 'right-off',
     left: { batteryPercent: 18, batteryTone: 'warning', status: 'recording', received: '수신 —' },
     right: { batteryPercent: 9, batteryTone: 'critical', status: 'waiting', received: '수신 —' },
     sensorSummary: '확인 필요',
@@ -26,12 +26,7 @@ export const deviceOverview = {
     },
     lastReceivedAt: '09:41:07',
   },
-  'S-01c-1': {
-    kind: 'onboarding',
-    leftConnection: '연결됨',
-    rightConnection: '찾는 중…',
-  },
-  'S-01c-2': {
+  disconnected: {
     kind: 'disconnected',
     title: '연결 상태를 확인해주세요.',
     indicator: 'both-off',

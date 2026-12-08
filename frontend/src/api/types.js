@@ -168,7 +168,9 @@
  * @property {number} walkDays 걸은 날 수
  * @property {number} differentDays 평소와 달랐던 날 수
  * @property {string} weekLabel 한 주의 기간. 예: "11월 30일 ~ 12월 6일"
- * @property {boolean[]} walkedByDay 월~일 순서로 그날 걸었는지 (길이 7)
+ * @property {boolean[]} walkedByDay 7일 전부터 오늘까지 날짜순으로 걸었는지 (길이 8)
+ * @property {string[]} dayLabels 날짜순 요일명 (오늘이 마지막)
+ * @property {string[]} dayDates 날짜순 YYYY-MM-DD (길이 8)
  */
 
 /**

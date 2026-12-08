@@ -1,5 +1,6 @@
 /* Figma S-10a: 내용 영역 좌우 20, 위 12, 카드 사이 16 */
 .content {
+  --toggle-transition-duration: var(--motion-toggle-duration);
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -201,14 +202,14 @@
   position: absolute;
   top: var(--spacing-lg);
   right: var(--spacing-lg);
-  width: 16px;
-  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--family-chevron-width);
+  height: var(--family-chevron-height);
   color: var(--color-text-tertiary);
-}
-
-.chevron path {
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8px;
+  font-family: var(--font-family);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-title-line);
 }
