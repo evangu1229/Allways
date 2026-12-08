@@ -15,6 +15,7 @@ import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
 import { INSOLE_STATES } from '../../components/insoleStates.js';
 import LinkCard from '../../components/LinkCard.jsx';
+import ModalDialog from '../../components/ModalDialog.jsx';
 import SettingsRow from '../../components/SettingsRow.jsx';
 import StepProgress from '../../components/StepProgress.jsx';
 import Toggle from '../../components/Toggle.jsx';
@@ -57,6 +58,7 @@ function ComponentsPage() {
   const [rowOn, setRowOn] = useState(false);
   const [progress, setProgress] = useState(12);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
   return (
     <HeroGradient variant={hero}>
@@ -259,6 +261,21 @@ function ComponentsPage() {
           </Button>
         </Section>
 
+        <Section title="ModalDialog">
+          <p className={styles.note}>
+            되돌릴 수 없는 동작 전에 묻는 확인 창입니다. [취소]에 먼저 초점이
+            갑니다.
+          </p>
+          <Button variant="secondary" onClick={() => setModalOpen(true)}>
+            확인 창 열기
+          </Button>
+          <div className={styles.chips}>
+            <Button size="medium" variant="neutral">
+              neutral (취소)
+            </Button>
+          </div>
+        </Section>
+
         <Section title="BottomActions">
           <p className={styles.note}>화면 아래에 고정된 버튼을 바꿔 봅니다.</p>
           <div className={styles.chips}>
@@ -291,6 +308,14 @@ function ComponentsPage() {
         <Button variant="primary">주요 동작</Button>
         {actionCount === 2 && <Button variant="secondary">보조 동작</Button>}
       </BottomActions>
+      <ModalDialog
+        open={modalOpen}
+        title="내 기록을 모두 지울까요?"
+        description={'기록과 평소 걸음 기준이\n모두 지워지고 되돌릴 수 없어요'}
+        confirmLabel="지우기"
+        onConfirm={() => setModalOpen(false)}
+        onCancel={() => setModalOpen(false)}
+      />
       <BottomSheet
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}

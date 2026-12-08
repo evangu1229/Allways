@@ -194,6 +194,10 @@
   --z-bottom-bar: 10;                   /* 하단 탭, 하단 고정 버튼 */
   --z-overlay: 100;                     /* 아래에서 올라오는 시트 */
 
+  /* 확인 창 (Figma "Modal Dialog") */
+  --modal-width: 312px;
+  --font-weight-bold: 700;      /* 확인 창 안내 문장 (하이파이 "내 기록 모두 지우기 · 확인 창") */
+
   /* ── 진행 막대 (Figma "Progress") ── */
   --progress-height: 8px;
 

@@ -1,0 +1,70 @@
+/* 폰 화면 틀(최대 430) 위에 겹칩니다. 하단 탭까지 덮습니다. */
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--screen-max-width);
+  margin: 0 auto;
+  padding: var(--spacing-xl);
+  box-sizing: border-box;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  width: 100%;
+  max-width: var(--modal-width);
+  padding: var(--spacing-2xl);
+  box-sizing: border-box;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+.description {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--font-body-line);
+  color: var(--color-text-brand);
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  align-self: stretch;
+}
+
+/* Figma: 버튼은 글자 폭만큼, 완전히 둥글게, 17 SemiBold */
+.action {
+  width: auto;
+  border-radius: var(--radius-full);
+  font-size: var(--font-label-size);
+  line-height: var(--font-body-line);
+}
