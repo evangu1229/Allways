@@ -1,0 +1,84 @@
+/* Figma 프로토타입 "S-12b__Stepper": 막대 4칸(75.5×6, 간격 6), 아래 글자 14 Bold */
+.header {
+  margin: 0 calc(var(--spacing-xl) * -1);
+}
+
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px var(--spacing-xl) 0;
+}
+
+.segments {
+  display: flex;
+  gap: 6px;
+}
+
+.segment {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+}
+
+/* 칸 안의 채움. 끝난 단계는 꽉 차 있고, 지금 단계는 왼쪽부터 차오름 */
+.bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.done,
+.filling {
+  background: var(--color-bg-brand);
+  transform: none;
+}
+
+.filling {
+  animation: fill 0.9s ease-in-out both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* S-12-6 연결 끊김: 하던 단계까지 채워진 칸이 버건디에서 회색으로 (Figma "완료" 칸 색) */
+.paused {
+  background: var(--color-border-strong);
+  transform: none;
+  animation: pause 0.8s ease both;
+}
+
+@keyframes pause {
+  from {
+    background: var(--color-bg-brand);
+  }
+  to {
+    background: var(--color-border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .filling,
+  .paused {
+    animation: none;
+  }
+}
+
+.label {
+  margin: 0;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 18px;
+  color: var(--color-text-secondary);
+}

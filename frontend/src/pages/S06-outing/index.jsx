@@ -1,8 +1,16 @@
-import ScreenPlaceholder from '../../app/ScreenPlaceholder.jsx';
+import { useEffect, useState } from 'react';
+import { getOuting } from '../../api/outing.js';
+import OutingDefault from './OutingDefault.jsx';
 
-// 빈 페이지입니다. 담당자가 화면을 만들면서 내용을 바꿉니다.
-function OutingPage() {
-  return <ScreenPlaceholder screenId="S-06" screenName="외출" />;
+export default function OutingPage() {
+  const [outing, setOuting] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    getOuting().then(data => { if (active) setOuting(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, []);
+  if (failed) return <p role="alert">외출 정보를 불러오지 못했어요.</p>;
+  return outing ? <OutingDefault outing={outing} /> : <main aria-busy="true" />;
 }
-
-export default OutingPage;

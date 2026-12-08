@@ -44,6 +44,34 @@
   opacity: 0.5;
 }
 
+/* 솟아오르기: 화면에 들어오기 전에는 막대가 바닥에 납작하게 있다가,
+   들어오면 아래를 기준으로 살짝 넘치게 솟았다가 제 높이에 멈춥니다. */
+.bar {
+  transform: scaleY(0);
+  transform-origin: center bottom;
+}
+
+.risen .bar {
+  animation: rise 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .risen .bar {
+    transform: none;
+    animation: none;
+  }
+}
+
 /* 걸은 칸: 초록 막대 (높이는 걸은 시간에 비례) */
 .walked {
   background: var(--color-status-good);

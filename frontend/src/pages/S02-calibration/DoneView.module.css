@@ -1,22 +1,91 @@
-/* Figma "Content · S-02-ST01": 위 24 (다른 state보다 12 더) */
-.content {
-  padding-top: var(--spacing-2xl);
+/* 보정 완료. S-12 "완료"(S12-my-walk/DoneView.module.css) 구성을 복사했습니다.
+   S-02는 상단 바를 페이지가 그리므로 높이에서 상단 바를 뺍니다. 배경 그라데이션(ambient-light)은 페이지가 깝니다. */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-md);
+  min-height: calc(100dvh - var(--app-bar-height));
+  padding: 0 var(--spacing-xl);
 }
 
-.content h3 {
+/* 이음이 방방 뛰기 (S-12는 278. 상단 바 자리만큼 줄여 250) */
+.character {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  animation: appear 0.4s ease-out both;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 제목 32 SemiBold, 줄 간격 40 (S-12와 같음) */
+.title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 40px;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* 결과 박스 (S-12 요약 박스: 안쪽 16, 줄 사이 8, 테두리) — 아래 빈자리는 버튼 위까지 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  align-self: stretch;
+  margin-bottom: auto;
+  border: 1px solid var(--color-border-default);
+}
+
+/* "보정값 저장": 초록 (Figma S-02-ST01) */
+.saved {
+  margin: 0;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 26px;
+  color: var(--color-status-good);
+}
+
+.list {
   margin: 0;
 }
 
-/* 이음이 자리 320×222. 제목과 사이 32 (기본 간격 16 + 16) */
-.character {
-  height: 222px;
-  margin-top: var(--spacing-lg);
+.row {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-body-size);
+  line-height: 26px;
 }
 
-/* "보정값 저장": Figma 24 SemiBold / 32, 초록 */
-.saved {
-  font-size: var(--font-title-size);
-  font-weight: var(--font-title-weight);
-  line-height: var(--font-title-line);
-  color: var(--color-status-good);
+.row dt {
+  color: var(--color-text-secondary);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 맨 마지막에 버튼이 떠오름 */
+.reveal {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character {
+    animation: none;
+  }
 }

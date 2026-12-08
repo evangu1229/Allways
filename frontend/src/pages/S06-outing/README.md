@@ -1,17 +1,40 @@
-# S-06 외출
+# S-06 외출·귀가
 
-- 담당: 송지원 (jiwonmarch-design)
-- 경로: `/outing`
+송지원(jiwonmarch-design) 담당. `/outing?state=<상태>`로 각 프레임에 직접 진입합니다. 주소에서 상태를 생략하면 외출 중 홈이 열립니다.
 
-## 화면 상태
+| 하이파이 UI 원본 | state |
+| --- | --- |
+| [S-06a 외출 중](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5744) | `default` |
+| [S-06b 도착 전 알림](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5770) | `pre-arrival` |
+| [S-06c 맞춤 제안](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5806) | `suggestion` |
+| [S-06d 승인 결과](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5854) | `approved` |
+| [S-06e 도착 요약 · 승인 후 냉방](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5882) | `arrival-summary` |
+| [S-06f 도착 요약 · 가전 실행 없음](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5458) | `arrival-no-action` |
+| [S-06g-01 거실 에어컨 · 꺼짐](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5485) | `ac-off` |
+| [S-06g-02 거실 에어컨 · 예약됨](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5512) | `ac-scheduled` |
+| [S-06g-03 거실 에어컨 · 냉방 중](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5540) | `ac-cooling` |
+| [S-06h-01 스마트 루틴 · 예약 없음](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5596) | `routines-empty` |
+| [S-06h-02 스마트 루틴 · 예약 있음](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5609) | `routines-scheduled` |
+| [S-06i 디바이스](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5631) | `devices` |
+| [S-06j 케어](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5699) | `care` |
+| [S-06k 메뉴](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5725) | `menu` |
+| [S-06l 준비 중 안내](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5569) | `unavailable` |
+| [S-06m 예약 상세](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5914) | `reservation` |
+| [S-06p-01 알림 내역 · 신규 제안](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5947) | `notifications-offer` |
+| [S-06p-02 알림 내역 · 예약 승인 후](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5961) | `notifications-approved` |
+| [S-06p-03 알림 내역 · 알림 없음](https://www.figma.com/design/iAu8BAFAI35YLKVWSaqxeC/?node-id=1052-5975) | `notifications-empty` |
 
-주소 끝에 `?state=<state 이름>`을 붙여 상태를 바꿉니다. 값이 없으면 `default`입니다.
-"state 이름" 칸은 담당자가 채웁니다.
+## 시연 및 복귀
 
-| Figma 프레임 (하이파이 UI) | state 이름 |
-| -------------------------- | ---------- |
-| S-06a 외출 중              |            |
-| S-06b 도착 전 알림         |            |
-| S-06c 제안 카드            |            |
-| S-06d 승인 결과            |            |
-| S-06e 도착 요약            |            |
+- 어느 S-06 화면에서든 화면 맨 위 정중앙의 48×48px 영역을 1.5초간 누르면 새 외출이 시작됩니다. 이후 브라우저 뒤로 가기로 이전 시연의 기록을 방문하면 현재 귀가의 홈이 열립니다. 수신 설정은 유지됩니다. 짧은 클릭은 무시하고 아래로 당기면 기존 알림 제스처가 동작합니다.
+
+- 새 외출은 `/outing?state=default`에서 시작합니다. 홈 진입 1초 후 귀가 제안 배너가 화면 위에서 0.8초 동안 내려옵니다. 기기의 동작 줄이기 설정이 켜져 있으면 제자리에 표시됩니다. ‘우리집’ 상단 바를 누른 채 아래로 48px 이상 당기거나 ‘귀가 모드’를 누르면 바로 시작합니다. 배너를 닫거나 제안을 보류한 뒤에도 같은 제스처로 다시 볼 수 있습니다. 제안 시트·승인 결과·예약 상세·도착 홈에서도 화면 상단을 아래로 당기면 같은 알림이 현재 상태로 펼쳐집니다. 승인 뒤에는 예약을, 도착 뒤에는 결과를 확인할 수 있습니다. 기존 읽음 상태와 예약은 유지됩니다. 배너는 세로로만 움직이며 위로 48px 이상 밀거나 Esc로 닫을 수 있고, 종 아이콘에서 다시 열 수 있습니다.
+- ‘나중에’, 닫기, Esc, 바깥 누르기, 핸들 당기기는 모두 제안을 열었던 화면으로 돌아갑니다. 알림함에서 들어왔다면 선택한 필터도 유지됩니다. 직접 진입한 시트는 귀가 중 홈으로 돌아갑니다. ‘나중에’를 선택한 제안은 만료 전에 다시 볼 수 있습니다. 제안 시트 위쪽의 회색 핸들을 아래로 64px 이상 당겨 놓아도 같은 동작을 합니다. 짧게 당겼다 놓으면 시트가 제자리로 돌아갑니다. ‘이런 제안 받지 않기’는 이번 제안을 닫고 같은 브라우저의 다음 귀가부터 새 제안과 알림 생성을 끕니다. 시연 환경에서 수신을 복원하려면 개발자 도구 콘솔에서 `localStorage.removeItem('allways.outing.suggestions-enabled')`를 실행한 뒤 새 외출을 시작합니다.
+- 에어컨이 이미 켜져 있으면 배너·알림함·시트에서 현재 냉방 상태를 안내하며 ‘확인’으로 돌아갑니다. 꺼져 있을 때 ‘켜 주세요’를 누르면 예약됩니다. 승인 결과의 ‘뒤로’에서 귀가 중 홈으로 돌아가 예약을 확인할 수 있습니다. 로컬 시연에서는 승인 30초 후 냉방을 실행합니다. 홈 하단의 ‘도착 전 냉방 실행 · 시연용’으로 기다리는 시간을 건너뛸 수 있습니다.
+- 냉방이 시작되면 홈과 디바이스에 ‘냉방 중 · 25°C’가 표시됩니다. 귀가 시작 시 표시하는 예상 도착 시간(10분)이 지나면 홈에서 S-06e로 자동 전환됩니다. 도착 시각이 되면 보고 있는 화면과 관계없이 미승인 제안은 만료됩니다. 알림함에서는 같은 카드에 결과를 표시하고 만료된 시트는 닫힙니다. 승인 결과의 ‘홈으로’는 도착 전 냉방을 먼저 보여 주고 1초 뒤 S-06e를 엽니다. 보류·거절·취소 후 도착하면 S-06f가 열립니다.
+- 즐겨 찾는 네 제품의 전원 버튼을 누르면 청록색(켜짐)과 회색(꺼짐)이 바뀝니다. 카드 본문은 기존 상세 또는 안내를 엽니다. 수동 전원은 같은 귀가에서 탭 이동과 새로고침 후에도 유지됩니다. 에어컨 예약은 별도로 유지되며 예약 실행 시 전원이 켜집니다. 이후 수동으로 끄면 도착 후에도 꺼져 있습니다. 에어컨 상세의 회색 핸들을 아래로 64px 이상 당기면 열었던 홈 또는 디바이스 탭으로 돌아갑니다. 에어컨과 스마트 루틴의 ‘예약 보기’로 예약 상세를 엽니다. ‘확인’과 ‘뒤로’는 호출 화면으로 돌아갑니다. ‘실행 취소’는 냉방 시작 전까지 가능하며, 스마트 루틴의 예약 없음 화면으로 이동합니다.
+- 종 아이콘에서 이번 귀가의 알림을 확인합니다. ‘모두 읽음’과 알림 동작은 읽음 상태를 저장합니다. 현재 화면에서 배너의 ‘결과 보기’를 눌러도 읽음으로 처리합니다. 배너와 내역은 같은 제목·본문을 사용하고, 상태가 갱신된 시각을 기준으로 경과 시간을 표시합니다. 승인 후에는 같은 알림에서 ‘예약 보기’, 도착 후에는 ‘결과 보기’를 누를 수 있습니다. 탭을 이동하거나 새로고침해도 같은 귀가의 예약과 읽음 상태가 유지됩니다.
+- 디바이스·케어·메뉴에서 ‘준비 중’ 행을 누르면 호출 화면 위에 S-06l 안내가 열립니다. 디바이스의 ‘제품 추가’와 예약 상세의 ‘예약 설정 변경’은 비활성입니다. 메뉴의 ‘LG Allways’는 목적지가 확정될 때까지 S-06l로 연결합니다. 우리집 홈의 ‘스마트 인솔’ 카드와 디바이스 탭의 ‘스마트 인솔’ 행은 S-06 안에서 화면 중앙에 `S-03`과 ‘오늘의 걸음’을 표시하는 미리보기(`/outing?state=walk-preview`)를 엽니다. 케어 탭의 ‘오늘의 활동’과 ‘활동 리포트 보기’는 `/walk/summary`, 보행 변화는 `/change`로 연결합니다.
+- 상태표의 직접 진입 주소는 각 프레임을 독립적으로 시연하기 위한 초기값을 사용합니다. 수신 거부 등 여러 화면에 걸친 동작은 외출 홈에서 시작해 확인합니다.
+
+[ThinQ 화면 연결 명세](https://www.figma.com/design/9hX8yiJnF2CEyRNnILJc84/?node-id=528-258)

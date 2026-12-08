@@ -1,0 +1,73 @@
+/* Figma 프로토타입 S-12-2 "Group 53": 빛 124×116, 원 100×100(선 5), 숫자 34 SemiBold */
+.timer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 124px;
+  height: 116px;
+}
+
+.glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--color-timer-glow) 48%, transparent),
+    color-mix(in srgb, var(--color-timer-glow) 16%, transparent) 72%,
+    transparent
+  );
+}
+
+.ring {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  width: 100px;
+  height: 100px;
+  overflow: visible;
+}
+
+.track,
+.left {
+  fill: none;
+  stroke-width: 5;
+}
+
+.track {
+  stroke: var(--color-timer-track);
+}
+
+/* 남은 시간: 맨 위에서 시작해, 시간이 지나면서 줄어듦 */
+.left {
+  stroke-dasharray: 100 200; /* 빈 칸을 길게 해서 다 줄었을 때 선이 다시 보이지 않게 */
+  stroke-dashoffset: 0;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+}
+
+.running {
+  animation-name: drain;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes drain {
+  to {
+    stroke-dashoffset: 100;
+  }
+}
+
+.number {
+  position: relative;
+  font-size: 34px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 48px;
+  color: var(--color-status-good);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .running {
+    animation: none;
+  }
+}

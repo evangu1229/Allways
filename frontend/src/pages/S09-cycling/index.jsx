@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { getCyclingGame, saveCyclingCheckpoint } from '../../api/cycling.js';
 import { ROUTES } from '../../app/routes.js';
 import BottomSheet from '../../components/BottomSheet.jsx';
@@ -51,6 +51,7 @@ const shortName = (stop) => stop.stampName ?? stop.name;
 // "여기서 쉬기"를 누르면 받은 도장을 저장(api/cycling.js)하고, 다음에 들어오면 거기서부터 이어서 달립니다.
 function CyclingPage() {
   const state = useScreenState();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [game, setGame] = useState(null);
   const [run, setRun] = useState(null);
@@ -142,13 +143,12 @@ function CyclingPage() {
     goTo('result');
   };
 
-  // 달리기 왼쪽 위 "그만하기": 하던 판을 지우고 자전거 첫 화면(여행 지도)으로.
-  // 지도는 마지막으로 "여기서 쉬기"한 곳부터 보여 줍니다 (쉬지 않고 받은 도장은 남지 않음)
+  // 달리기 왼쪽 위 "그만하기": 하던 판을 지우고 게임 고르기(/game)로 나갑니다.
+  // 다음에 들어오면 마지막으로 "여기서 쉬기"한 곳부터 시작합니다 (쉬지 않고 받은 도장은 남지 않음)
   const stop = () => {
     clearCyclingProgress();
     clearGameResumePath();
-    setRun(createRun(game));
-    goTo('map');
+    navigate(ROUTES.GAME);
   };
 
   return (

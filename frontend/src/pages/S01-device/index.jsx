@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import {
   areWalkRecordsCleared,
   clearWalkRecords,
@@ -14,9 +14,10 @@ import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
 import ModalDialog from '../../components/ModalDialog.jsx';
 import { useScreenState } from '../../hooks/useScreenState.js';
+import ConnectView from './ConnectView.jsx';
 import styles from './DevicePage.module.css';
 
-const DEVICE_STATES = ['default', 'S-01b'];
+const DEVICE_STATES = ['default', 'S-01b', 'S-01c-1', 'S-01c-2'];
 
 const SENSOR_LABELS = {
   normal: '정상',
@@ -158,9 +159,8 @@ function SensorDetails({ sensors, disconnected = false }) {
   );
 }
 
-function DeviceDashboard({ connectedData, disconnectedData, state }) {
-  const [disconnected, setDisconnected] = useState(false);
-  const data = disconnected ? disconnectedData : connectedData;
+function DeviceDashboard({ data, state, setScreenState }) {
+  const disconnected = state === 'S-01c-2';
   const [expanded, setExpanded] = useState(false);
   const [thinqConnected, setThinqConnected] = useState(
     () =>
@@ -170,12 +170,10 @@ function DeviceDashboard({ connectedData, disconnectedData, state }) {
   const [recordsCleared, setRecordsCleared] = useState(areWalkRecordsCleared);
 
   const connect = () => {
-    setDisconnected(false);
-    setExpanded(false);
+    setScreenState('S-01c-1');
   };
   const disconnect = () => {
-    setDisconnected(true);
-    setExpanded(false);
+    setScreenState('S-01c-2');
   };
 
   const screen = (
@@ -312,6 +310,7 @@ function DeviceDashboard({ connectedData, disconnectedData, state }) {
 function DevicePage() {
   const requested = useScreenState();
   const state = DEVICE_STATES.includes(requested) ? requested : 'default';
+  const [, setSearchParams] = useSearchParams();
   const [result, setResult] = useState({
     status: 'loading',
     data: null,
@@ -319,10 +318,10 @@ function DevicePage() {
   });
 
   useEffect(() => {
+    if (state === 'S-01c-1') return undefined;
     let active = true;
-    Promise.all([getDeviceOverview(state), getDeviceOverview('disconnected')])
-      .then(([connected, disconnected]) => {
-        const data = { connected, disconnected };
+    getDeviceOverview(state === 'S-01c-2' ? 'disconnected' : state)
+      .then((data) => {
         if (active) setResult({ status: 'ready', data, state });
       })
       .catch((error) => {
@@ -335,14 +334,23 @@ function DevicePage() {
     };
   }, [state]);
 
+  const setScreenState = (nextState) =>
+    setSearchParams(nextState === 'default' ? {} : { state: nextState }, {
+      replace: true,
+    });
+
+  // S-01c-1 연결 전: 깔창 연결 화면 (ConnectView, 양민주). 연결되면 S-12 내 걸음 만들기로 이어집니다.
+  if (state === 'S-01c-1') return <ConnectView />;
+
   if (result.status !== 'ready' || result.state !== state) return null;
+
 
   return (
     <DeviceDashboard
       key={state}
-      connectedData={result.data.connected}
-      disconnectedData={result.data.disconnected}
+      data={result.data}
       state={state}
+      setScreenState={setScreenState}
     />
   );
 }

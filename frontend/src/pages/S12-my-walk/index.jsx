@@ -1,76 +1,55 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
+import ScreenPlaceholder from '../../app/ScreenPlaceholder.jsx';
 import { ROUTES } from '../../app/routes.js';
-import AppBar from '../../components/AppBar.jsx';
-import BottomActions from '../../components/BottomActions.jsx';
-import Button from '../../components/Button.jsx';
-import Card from '../../components/Card.jsx';
-import HeroGradient from '../../components/HeroGradient.jsx';
-import Ieumi from '../../components/Ieumi.jsx';
-import styles from './MyWalkPage.module.css';
+import { useScreenState } from '../../hooks/useScreenState.js';
+import DisconnectView from './DisconnectView.jsx';
+import DoneView from './DoneView.jsx';
+import LiftView from './LiftView.jsx';
+import { PAUSE_STEPS } from './pauseSteps.js';
+import PrepareView from './PrepareView.jsx';
+import StandView from './StandView.jsx';
+import StartView from './StartView.jsx';
+import WalkView from './WalkView.jsx';
 
-const STEPS = [
-  ['준비', '신발을 신고 편하게 서기'],
-  ['발 들기', '한 발씩 3초 동안 들기'],
-  ['두 발 서기', '3초 동안 선 뒤 확인 동작하기'],
-  ['걷기', '평소처럼 약 40걸음 걷기'],
-];
-
-function MyWalkPage() {
+// 시연용: 단계 화면(S-12-1~4)에서 D 키를 누르면 연결이 끊긴 것으로 보고 S-12-6을 띄웁니다.
+// 실제 깔창 연결이 붙으면 이 자리에서 연결 상태를 받아 바꿉니다.
+function useDisconnectKey(state) {
   const navigate = useNavigate();
-  const [step, setStep] = useState(-1);
-  const done = step >= STEPS.length;
+  useEffect(() => {
+    if (!PAUSE_STEPS[state]) return undefined;
+    const onKeyDown = (event) => {
+      if (event.repeat || event.code !== 'KeyD') return;
+      navigate(`${ROUTES.MY_WALK}?state=disconnected&from=${state}`);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [state, navigate]);
+}
 
-  return (
-    <HeroGradient variant="morning-light">
-      <AppBar title="내 걸음 만들기" onClose={() => navigate(ROUTES.DEVICE)} />
-      <main className={styles.content}>
-        <Ieumi motion="dance-rhythm" size={176} className={styles.ieumi} />
-        {done ? (
-          <>
-            <h2 className={styles.title}>내 걸음 준비가 끝났어요</h2>
-            <p className={styles.copy}>이번 데모에서는 걸음 기록을 저장하지 않아요.</p>
-          </>
-        ) : step < 0 ? (
-          <>
-            <h2 className={styles.title}>내 걸음 만들기</h2>
-            <p className={styles.copy}>평소 걷는 대로 걸으면 내 걸음을 기억해 둘게요. 2분 정도 걸려요.</p>
-            <Card className={styles.stepCard}>
-              {STEPS.map(([title, description], index) => (
-                <div className={styles.stepRow} key={title}>
-                  <span className={styles.stepNumber}>{index + 1}</span>
-                  <span><strong>{title}</strong><small>{description}</small></span>
-                </div>
-              ))}
-            </Card>
-          </>
-        ) : (
-          <>
-            <p className={styles.progress}>단계 {step + 1} / {STEPS.length}</p>
-            <h2 className={styles.title}>{STEPS[step][0]}</h2>
-            <p className={styles.copy}>{STEPS[step][1]}</p>
-          </>
-        )}
-      </main>
-      <BottomActions>
-        {done ? (
-          <Button onClick={() => navigate(ROUTES.DEVICE)}>기기 화면으로</Button>
-        ) : step < 0 ? (
-          <>
-            <Button onClick={() => setStep(0)}>시작하기</Button>
-            <Button variant="ghost" onClick={() => navigate(ROUTES.DEVICE)}>그만하기</Button>
-          </>
-        ) : (
-          <>
-            <Button onClick={() => setStep((current) => current + 1)}>
-              {step === STEPS.length - 1 ? '완료' : '다음'}
-            </Button>
-            <Button variant="ghost" onClick={() => navigate(ROUTES.DEVICE)}>그만하기</Button>
-          </>
-        )}
-      </BottomActions>
-    </HeroGradient>
-  );
+// S-12 내 걸음 만들기. 상태는 ?state= 로 바꿉니다 (README 참고).
+// 아직 만들지 않은 상태는 빈 페이지로 둡니다.
+function MyWalkPage() {
+  const state = useScreenState();
+  const [searchParams] = useSearchParams();
+  useDisconnectKey(state);
+
+  if (state === 'default') return <StartView />;
+  if (state === 'prepare') return <PrepareView />;
+  // key: 왼발 → 오른발로 넘어갈 때 타이머를 새로 시작
+  if (state === 'lift') return <LiftView key="left" side="left" />;
+  if (state === 'lift-right') return <LiftView key="right" side="right" />;
+  // 두 발 서기 세 장: 까치발 → 뒤꿈치 → 바깥쪽 (key: 넘어갈 때마다 확인을 새로 시작)
+  if (['tiptoe', 'heel', 'outer'].includes(state))
+    return <StandView key={state} stand={state} />;
+  if (state === 'walk') return <WalkView />;
+  if (state === 'done') return <DoneView />;
+  // S-12-6 연결 끊김: from = 끊겼을 때 하던 단계 (예: ?state=disconnected&from=lift)
+  if (state === 'disconnected') {
+    const from = searchParams.get('from') ?? 'lift';
+    return <DisconnectView key={from} from={from} />;
+  }
+  return <ScreenPlaceholder screenId="S-12" screenName="내 걸음 만들기" />;
 }
 
 export default MyWalkPage;

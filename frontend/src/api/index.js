@@ -7,11 +7,18 @@ export {
   getTodayWalk,
   getWeekWalks,
 } from './walk.js';
-export { getDeviceOverview, getDeviceStatus } from './device.js';
+export { getDeviceOverview, getDeviceStatus, getInsolePairing } from './device.js';
 export {
   getCalibrationOverview,
   getCalibrationResult,
   getCalibrationSteps,
 } from './calibration.js';
+export { getMyWalkPrepareChecks, getMyWalkSummary } from './myWalk.js';
 export { getNavBadges } from './nav.js';
+export {
+  getChangeDetail,
+  getChangeOverview,
+  getCompareDays,
+  getOlderCompareDays,
+} from './change.js';
 export { getFamilyShare, saveFamilyShareSettings } from './family.js';

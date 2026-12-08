@@ -1,0 +1,68 @@
+/* Figma 프로토타입 "S-12-2 발 들기" (360×780): 항목 사이 12, 남는 높이는 제목 아래와 버튼 위가 나눠 가짐 (Figma Spacer) */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 100dvh;
+  padding: 0 var(--spacing-xl);
+  background: var(--color-bg-canvas);
+}
+
+.screen > :first-child {
+  align-self: stretch;
+}
+
+/* 제목 24 SemiBold, 가운데, 두 줄 (Figma 320×64) */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+  word-break: keep-all;
+}
+
+.character {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* 자리는 250으로 두고 그림만 Figma 하이파이(269)만큼 키움 */
+.character > * {
+  transform: scale(1.076);
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "초 남았어요" 17 Regular */
+.caption {
+  margin: 0;
+  font-size: var(--font-body-size);
+  line-height: 26px;
+  color: var(--color-text-secondary);
+}
+
+/* 다음: 오른발 들기 — 3초가 지나면 회색 → 버건디로 부드럽게 */
+.next {
+  flex: none;
+  margin-top: auto;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next {
+    transition: none;
+  }
+}

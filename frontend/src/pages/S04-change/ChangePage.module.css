@@ -1,0 +1,607 @@
+/* Figma S-04: 내용 영역 좌우 20, 위 12, 아래 24, 덩어리 사이 16 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-2xl);
+}
+
+/* ---- 맨 위 비교하는 날 ---- */
+.compareHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.compareLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+/* ---- 상태 표시 (모서리 12, 안쪽 4/8) ---- */
+.chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.chip-neutral {
+  background: var(--color-border-default);
+  color: var(--color-text-secondary);
+}
+
+.chip-brand {
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+}
+
+/* ---- 이음이와 한 문장 ---- */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  text-align: center;
+}
+
+.heroTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+}
+
+.heroCopy {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-lg-line);
+}
+
+/* ---- 오늘 모은 걸음 ---- */
+.collectCard {
+  gap: var(--spacing-sm);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-subtitle-line);
+}
+
+.footBarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.footLabel {
+  width: 56px;
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+.barTrack {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-border-default);
+}
+
+.barFill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: var(--radius-pill);
+}
+
+.left {
+  background: var(--color-status-good);
+}
+
+.right {
+  background: var(--color-bg-brand);
+}
+
+.footSteps,
+.caption {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.footSteps {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.caption {
+  margin: 0;
+}
+
+/* ---- 지표별 상태 ---- */
+.metricCard {
+  gap: 0;
+}
+
+.metricList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.metricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+/* 줄 사이: 간격 12 → 1px 구분선 → 여백 12 (Figma "지표별 상태"와 같음) */
+.metricRow + .metricRow {
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.metricTitle {
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+/* ---- S-04a 변화 안내 ---- */
+.chip-good {
+  background: var(--color-status-good-subtle);
+  color: var(--color-status-good);
+}
+
+.changeCard {
+  gap: var(--spacing-sm);
+}
+
+/* 상태 표시는 카드 왼쪽에 글자 길이만큼만 */
+.changeCard > .chip {
+  align-self: flex-start;
+}
+
+.compareBarRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.compareBarLabel {
+  width: 48px;
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+/* 비교하는 날 막대는 흐리게(Figma 투명도 40%), 오늘 막대는 진하게 */
+.before {
+  background: var(--color-text-secondary);
+  opacity: 0.4;
+}
+
+.after {
+  background: var(--color-text-secondary);
+}
+
+.metricCard:has(.cardTitle) {
+  gap: var(--spacing-md);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-caption-line);
+}
+
+.nextStep {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-md);
+  background: var(--color-status-good-subtle);
+}
+
+.nextStepLabel {
+  margin: 0;
+  color: var(--color-status-good);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.nextStepText {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-subtitle-line);
+}
+
+/* ---- S-04e-1 비슷해요: 한 문장을 초록으로 ---- */
+.heroTitleGood {
+  color: var(--color-status-good);
+}
+
+/* ---- S-04b 비교할 날 없음 ---- */
+/* Figma: 내용 위 여백 48 + 간격 16 뒤에 이음이 */
+.emptyHero {
+  margin-top: calc(var(--spacing-2xl) * 2 + var(--spacing-lg));
+}
+
+.emptyGuide {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+  text-align: center;
+}
+
+/* ---- S-04c 세부 분석 ---- */
+/* 이전·이후 날짜 칸: 흰 바탕, 모서리 16, 안쪽 12, 줄 사이 2 */
+.detailDays {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.detailDayCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+  padding: var(--spacing-md);
+  border-radius: var(--radius-ms);
+  background: var(--color-bg-surface);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.detailDayCard:active {
+  background: var(--color-bg-subtle);
+}
+
+.detailDayCard:focus-visible {
+  outline: 2px solid var(--color-bg-brand);
+  outline-offset: 2px;
+}
+
+.detailDayLabel,
+.detailDayLink {
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.detailDayLabel {
+  color: var(--color-text-secondary);
+}
+
+.detailDayTitle {
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-line);
+}
+
+.detailDayLink {
+  align-self: flex-start;
+  color: var(--color-text-brand);
+  text-decoration: none;
+}
+
+/* 지표 카드: 줄 사이 10 (Figma) */
+.detailCard {
+  gap: 10px;
+}
+
+.detailTitleRow,
+.detailValueRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.detailValueName {
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-line);
+  white-space: nowrap;
+}
+
+.detailDivider {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+/* 디딘 신호 (288×62, 배경색 바탕, 모서리 12) */
+.signal,
+.wave {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+}
+
+.signalText,
+.waveText {
+  fill: var(--color-text-secondary);
+  font-family: var(--font-family);
+  font-weight: var(--font-weight-regular);
+}
+
+.signalText {
+  font-size: var(--font-overline-size);
+}
+
+.waveText {
+  font-size: var(--font-micro-size);
+}
+
+.signalLeft {
+  fill: var(--color-status-good);
+}
+
+.signalRight {
+  fill: var(--color-bg-brand);
+}
+
+/* 걸음 리듬: 실선 = 오늘, 점선 = 이전 날 */
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-primary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.legendSolid,
+.legendDashed {
+  width: 22px;
+}
+
+.legendSolid {
+  border-top: 2.5px solid var(--color-status-good);
+}
+
+.legendDashed {
+  border-top: 2px dashed var(--color-status-good);
+}
+
+.waveAxis {
+  stroke: var(--color-border-default);
+  stroke-width: 1.5;
+}
+
+.waveBefore,
+.waveAfter {
+  fill: none;
+  stroke: var(--color-status-good);
+  stroke-linecap: round;
+}
+
+.waveBefore {
+  stroke-width: 2;
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+}
+
+.waveAfter {
+  stroke-width: 2.5;
+}
+
+.rhythmDay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rhythmMark {
+  width: 18px;
+  height: 3px;
+  border-radius: var(--radius-2xs);
+  background: var(--color-status-good);
+}
+
+.rhythmMarkMuted {
+  opacity: 0.35;
+}
+
+/* 먼저 닿는 곳: 뒤꿈치(버건디) + 그 외(세이지) 한 줄 */
+.splitBar {
+  display: flex;
+  height: 10px;
+}
+
+.splitHeel,
+.splitOther {
+  flex-basis: 0;
+  border-radius: var(--radius-pill);
+}
+
+.splitHeel {
+  background: var(--color-bg-brand);
+}
+
+.splitOther {
+  background: var(--color-sage);
+}
+
+/* 걸은 양 표: 숫자 칸 76, 오른쪽 정렬 */
+.amountTable {
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+.amountTable thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.amountTable th,
+.amountTable td {
+  padding: 0;
+  text-align: right;
+}
+
+.amountTable thead th,
+.amountTable tbody td {
+  width: 76px;
+  padding-left: var(--spacing-sm);
+}
+
+.amountTable tbody th {
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+}
+
+.amountTable tbody td {
+  font-weight: var(--font-weight-semibold);
+}
+
+.amountTable thead th,
+.amountTable tbody tr:first-child > * {
+  padding-bottom: 10px;
+}
+
+.amountTable tbody tr + tr > * {
+  padding-top: 10px;
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* ---- S-04d 비교할 날 선택 시트 ---- */
+.sheetMonth {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.dayList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* 날짜 한 줄: 흰 바탕, 모서리 16, 안쪽 12/16. 고른 날은 버건디 테두리 2 */
+.dayOption {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-ms);
+  background: var(--color-bg-surface);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dayOption:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dayChecked {
+  border-color: var(--color-bg-brand);
+}
+
+.dayText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-width: 0;
+}
+
+.dayLabel {
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-line);
+}
+
+.daySummary {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-caption-line);
+}
+
+/* 선택 표시 24: 안 고르면 회색 테두리, 고르면 버건디 테두리 + 가운데 점 */
+.radio {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  border: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+.dayChecked .radio {
+  border-color: var(--color-bg-brand);
+  background: var(--color-bg-brand);
+}
+
+.dayChecked .radio::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+}

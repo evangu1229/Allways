@@ -1,42 +1,54 @@
-import Ieumi from '../../components/Ieumi.jsx';
-import glow from '../../assets/calibration/ring-glow.svg';
-import track from '../../assets/calibration/ring-track.svg';
-import remainingArc from '../../assets/calibration/ring-remaining.svg';
+// S12-my-walk/CountdownRing.jsx 복사본 (S-12 화면 구성을 S-02에도 쓰기로 한 팀장 결정)
+import { useId } from 'react';
 import styles from './CountdownRing.module.css';
 
-// 이음이 + 원형 카운트다운 (Figma "Calibration / Character Ring · 3초")
-// motion: 이음이 모션 / totalSec: 전체 시간 / remainingSec: 남은 시간
-// 남은 시간 원은 totalSec 동안 시계 방향으로 비워집니다.
-function CountdownRing({ motion, totalSec, remainingSec }) {
+// 남은 시간 원형 타이머 (Figma 프로토타입 S-12-2 "남은 시간" 100×100 + 부드러운 빛 124×116)
+// seconds: 전체 시간(초) / remaining: 지금 보여 줄 숫자
+// running: true가 되면 원이 seconds 동안 부드럽게 줄어듭니다.
+function CountdownRing({ seconds, remaining, running }) {
+  // url(#…)에 쓸 수 있게 글자·숫자만 남김
+  const gradientId = `ring${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+
   return (
-    <div className={styles.stage} style={{ '--ring-duration': `${totalSec}s` }}>
-      {/* 그림 파일은 Figma 크기 그대로이고, 화면에서만 1.2배로 그립니다 (팀장 결정). */}
-      <img className={styles.glow} src={glow} width="149" height="139" alt="" />
-      <img
-        className={styles.ring}
-        src={track}
-        width="120"
-        height="120"
-        alt=""
-      />
-      <img
-        className={`${styles.ring} ${styles.remaining}`}
-        src={remainingArc}
-        width="120"
-        height="120"
-        alt=""
-      />
-      <p
-        className={styles.time}
-        role="timer"
-        aria-label={`${remainingSec}초 남음`}
-      >
-        <span>
-          <span className={styles.number}>{remainingSec}</span>
-          <span className={styles.unit}>초</span>
-        </span>
-      </p>
-      <Ieumi className={styles.ieumi} motion={motion} size={160} />
+    <div className={styles.timer}>
+      <span className={styles.glow} aria-hidden="true" />
+      <svg className={styles.ring} viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <linearGradient
+            id={gradientId}
+            x1="0"
+            y1="0"
+            x2="71.4286"
+            y2="71.4286"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop style={{ stopColor: 'var(--color-timer-ring-start)' }} />
+            <stop
+              offset="0.55"
+              style={{ stopColor: 'var(--color-timer-ring-mid)' }}
+            />
+            <stop
+              offset="1"
+              style={{ stopColor: 'var(--color-timer-ring-end)' }}
+            />
+          </linearGradient>
+        </defs>
+        <circle className={styles.track} cx="50" cy="50" r="47.5" />
+        <circle
+          className={`${styles.left} ${running ? styles.running : ''}`}
+          style={{
+            animationDuration: `${seconds}s`,
+            stroke: `url(#${gradientId})`,
+          }}
+          cx="50"
+          cy="50"
+          r="47.5"
+          pathLength="100"
+        />
+      </svg>
+      <span className={styles.number} aria-live="polite">
+        {remaining}
+      </span>
     </div>
   );
 }
