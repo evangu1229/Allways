@@ -1,0 +1,110 @@
+/* Figma 하이파이 UI "S-12-4 걷기" (360×780): 항목 사이 12, 남는 높이는 이음이 위아래와 버튼 위가 나눠 가짐 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 100dvh;
+  padding: 0 var(--spacing-xl);
+  background: var(--color-bg-canvas);
+}
+
+.screen > :first-child {
+  align-self: stretch;
+}
+
+/* 제목 24 SemiBold 가운데 */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+/* "잘했어요!" 아래 작은 회색 안내 14 Medium */
+.sub {
+  margin: calc(var(--spacing-sm) * -1) 0 0;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  line-height: 20px;
+  text-align: center;
+  color: var(--color-text-tertiary);
+}
+
+/* 다 걸었을 때 "잘했어요!"와 안내 */
+.cheer {
+  display: inline-block;
+  animation: cheer 0.5s ease-out both;
+}
+
+@keyframes cheer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 이음이 걷는 중 (Figma 305×305, 세로 자리가 모자라 280) */
+.character {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+.overlay {
+  position: absolute;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+/* 진행 막대 + "앞으로 약 20걸음" (Figma: 막대 top 478, 글 top 530) */
+.status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  align-self: stretch;
+}
+
+/* 키를 누를 때마다 막대가 부드럽게 늘어남 */
+.progress > :last-child > * {
+  transition: width 0.25s ease-out;
+}
+
+.left {
+  margin: 0;
+  font-size: var(--font-body-size);
+  line-height: 26px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* 내 걸음 완성 — 40걸음이 되면 회색 → 버건디로 부드럽게 */
+.next {
+  flex: none;
+  margin-top: auto;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease,
+    background-color 0.4s ease,
+    color 0.4s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cheer {
+    animation: none;
+  }
+
+  .progress > :last-child > *,
+  .next {
+    transition: none;
+  }
+}

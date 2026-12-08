@@ -272,4 +272,11 @@
   --color-game-stamp-blossom: #e04848; /* 꽃길 도장 */
   --color-game-stamp-sea: #1f7a8c;     /* 바다 도장 (Figma에 없음, 임의 결정 [확인 필요]) */
   --color-game-scene-dim: rgba(0, 0, 0, 0.35); /* 쉼터 도착 도장 카드 뒤 어둡게 */
+
+  /* ── 남은 시간 원형 타이머 (Figma 프로토타입 › S-12-2 발 들기 "남은 시간") ── */
+  --color-timer-glow: #dcece5;       /* 원 뒤 부드러운 빛 */
+  --color-timer-track: #dde7e1;      /* 원 바탕 */
+  --color-timer-ring-start: #c3ded1; /* 남은 시간 원 (그라데이션 시작) */
+  --color-timer-ring-mid: #93bdaa;
+  --color-timer-ring-end: #729b88;
 }

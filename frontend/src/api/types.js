@@ -128,4 +128,20 @@
  * @property {InsolePairItem[]} insoles 왼발, 오른발 순서
  */
 
+/**
+ * 내 걸음 만들기 준비 확인 항목 (S-12-1 준비 "왼발 연결 · 연결됨")
+ * @typedef {Object} MyWalkPrepareCheck
+ * @property {'left' | 'right' | 'sensor'} id 항목
+ * @property {string} label 항목 이름 (예: '왼발 연결')
+ * @property {string} resultText 확인 결과 (예: '연결됨', '양발 모두 정상')
+ */
+
+/**
+ * S-12-5 완료: 만들어진 내 걸음 요약
+ * @typedef {Object} MyWalkSummary
+ * @property {number} stepsPerMinute 분당 걸음. 예: 104
+ * @property {string} contactBalanceText 좌우 디디는 시간 한마디 (예: '비슷해요')
+ * @property {string} stepIntervalText 발걸음 간격 한마디 (예: '고르게 이어져요')
+ */
+
 export {};
