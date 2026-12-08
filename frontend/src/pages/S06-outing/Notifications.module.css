@@ -1,0 +1,28 @@
+.inbox { padding-bottom: var(--spacing-2xl); }
+.inbox header { height: 56px; }
+.inbox header .markRead {
+  margin: -6px 0 0 auto; padding: 0; width: auto; min-width: var(--touch-target); height: var(--touch-target);
+  color: var(--muted); font-size: var(--font-footnote-size); justify-content: flex-end;
+}
+.inbox header .markRead:disabled { background: transparent; opacity: .65; cursor: default; }
+.filters { display: flex; gap: var(--spacing-sm); }
+.filters button { width: auto; height: var(--touch-target); border: 0; border-radius: var(--radius-pill); padding: 0; }
+.filters span { display: grid; place-items: center; height: 36px; width: 78px; background: var(--color-bg-surface);
+  border-radius: inherit; color: var(--muted); font-size: var(--font-caption-size); }
+.filters button:last-child span { width: 100px; }
+.filters button[aria-pressed=true] span { background: #e4eff1; color: var(--teal); }
+.inbox .today { margin: 14px 0 10px; line-height: var(--font-label-line); }
+.inbox .notice { padding: 0 var(--spacing-lg) var(--spacing-lg); gap: 13px; }
+.noticeText { position: relative; padding: 15px 0 var(--spacing-sm) 44px; min-height: 155px; border-bottom: 1px solid var(--line); }
+.noticeText .icon, .empty > span { display: grid; place-items: center; border-radius: 50%; }
+.icon { position: absolute; left: -2px; top: 18px; width: 34px; height: 34px; background: #ddedf0; }
+.dot { position: absolute; top: 15px; right: -4px; width: var(--spacing-sm); height: var(--spacing-sm); background: #e54545; border-radius: 50%; }
+.noticeText small { display: block; line-height: var(--font-caption-line); }
+.noticeText h3 { margin: 7px 0 var(--spacing-sm); font-size: var(--font-body-size); }
+.noticeText p { color: var(--muted); margin-bottom: var(--spacing-xs); line-height: 22px; }
+.noticeText strong { display: block; margin-top: var(--spacing-xs); color: var(--teal); }
+.inbox .action { height: var(--touch-target); background: var(--primary); color: var(--color-text-on-dark); font-size: var(--font-body-md-size); }
+.empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: max(var(--spacing-xl), calc(50dvh - 209px)); }
+.empty > span { width: 92px; height: 92px; background: var(--line); }
+.empty h2 { margin: var(--spacing-2xl) 0 var(--spacing-sm); font-size: 21px; }
+.empty p { color: var(--muted); }
