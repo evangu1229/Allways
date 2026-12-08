@@ -1,4 +1,5 @@
 import { deviceStatus } from '../mocks/common.js';
+import { deviceOverview } from '../mocks/device.js';
 import { respond } from './respond.js';
 
 /**
@@ -7,4 +8,13 @@ import { respond } from './respond.js';
  */
 export function getDeviceStatus() {
   return respond(deviceStatus);
+}
+
+/**
+ * S-01 기기 화면의 시연 데이터
+ * @param {string} state 화면 상태
+ * @returns {Promise<import('./types.js').DeviceOverview>}
+ */
+export function getDeviceOverview(state = 'default') {
+  return respond(deviceOverview[state] ?? deviceOverview.default);
 }

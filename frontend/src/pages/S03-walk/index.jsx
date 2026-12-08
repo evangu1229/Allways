@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import {
   getAnalysisProgress,
+  areWalkRecordsCleared,
   getDeviceStatus,
   getTodayWalk,
   getWeekWalks,
@@ -37,7 +38,7 @@ function useWalkData() {
         if (active)
           setResult({
             status: 'ready',
-            data: { today, week, device, analysis },
+            data: { today, week, device, analysis, cleared: areWalkRecordsCleared() },
           });
       })
       .catch((error) => {
@@ -106,7 +107,7 @@ function WalkPage() {
         title="오늘의 걸음"
         right={
           !failed &&
-          data && (
+          data && !data.cleared && (
             <InsoleIndicator
               state={data.device.connection}
               time={formatTimeAgo(data.today.lastRecordedAt)}
@@ -115,7 +116,13 @@ function WalkPage() {
         }
       />
       {failed && <ErrorView onRetry={retry} />}
-      {!failed && data && <View data={data} {...props} />}
+      {!failed && data?.cleared && (
+        <main style={{ padding: '24px', textAlign: 'center' }}>
+          <h2>기록이 없습니다</h2>
+          <p>기기 화면에서 새 걸음을 만들면 기록을 다시 시작할 수 있어요.</p>
+        </main>
+      )}
+      {!failed && data && !data.cleared && <View data={data} {...props} />}
     </HeroGradient>
   );
 }
