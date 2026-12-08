@@ -221,3 +221,22 @@ frontend/src/
   - 다른 사람의 화면 폴더(`pages/`)를 고치지 않았는가
   - 공통 파일을 고쳤다면: 기존 props·필드 이름·토큰 값을 바꾸거나 지우지 않았는가, PR 제목에 `[공통]`을 붙였는가, `/dev/components`에서 확인했는가
   - 화면이 `mocks/`를 직접 import하지 않는가
+
+## F12. 화면 ↔ 백엔드 이름 규칙
+
+화면(React)과 FastAPI·Supabase가 같은 값을 같은 이름으로 부르기 위한 규칙입니다. 이름 대응표는 `docs/evangu1229/04_화면_백엔드_이름_대응표.md`에 있습니다.
+
+| 어디 | 표기 | 예 |
+| --- | --- | --- |
+| 화면, `api/types.js`, `mocks/` | camelCase | `contactTime.leftSec`, `walkMinutes` |
+| FastAPI JSON, Supabase 테이블·열 | snake_case | `contact_left_sec`, `walk_minutes` |
+| CSV 열 (기능명세서 REQ-03.2) | snake_case (서버와 같음) | `stance_sec`, `strike_type` |
+
+- **기준은 `api/types.js` 하나입니다.** 새 필드는 types.js에 먼저 적고, 서버 이름은 그 이름을 snake_case로 바꿔 만듭니다. 중첩된 객체는 앞 이름을 붙여 펼칩니다. 예: `contactTime.leftSec` → `contact_left_sec`, `landingAngle.leftDeg` → `landing_angle_left_deg`.
+- **이름 변환은 `api/` 안에서만 합니다.** 화면 컴포넌트는 camelCase만 봅니다. 서버 응답을 그대로 화면에 넘기지 않습니다.
+- **단위는 이름 끝에 붙입니다.** `Sec`/`_sec`(초), `Ms`/`_ms`(밀리초), `Minutes`/`_minutes`(분), `Percent`/`_percent`(%, 0~100), `Deg`/`_deg`(도). 단위 없는 숫자는 개수(`steps`)나 1~5 단계(`pressure`)입니다.
+- **날짜·시각:** 날짜는 `YYYY-MM-DD` 문자열(이름 끝 `Date`/`_date`), 시각은 ISO 8601 문자열(이름 끝 `At`/`_at`). 서버는 시각을 UTC로 저장합니다.
+- **정해진 값(enum)은 바꾸지 않습니다.** `'right-off'`, `'heel'`처럼 소문자 영어와 하이픈으로 쓰고, 화면과 서버가 같은 글자를 씁니다.
+- **모든 서버 행에 `participant_id`(가명 ID, 예: `P01`)와 `source`(`'real'` | `'demo'` | `'simulated'`)를 넣습니다.** 이름·연락처·나이는 받지 않습니다 (기능명세서 REQ-07.2).
+- **원시 측정값(frames)은 서버로 보내지 않습니다.** 서버에는 걸음 요약, 걸음 단위 기록, 이벤트, 내 걸음, 게임 결과만 보냅니다 (기능명세서 v2.5 REQ-07.2).
+- 기존 이름을 바꾸거나 지울 때는 types.js와 대응표를 같은 PR에서 함께 고치고, 단톡에 먼저 공유합니다.
