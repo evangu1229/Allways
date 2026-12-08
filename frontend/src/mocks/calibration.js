@@ -9,6 +9,13 @@ export const calibrationOverview = [
   { title: '3. 센서 반응 확인', detail: '까치발 · 뒤꿈치 · 바깥쪽' },
 ];
 
+/** @type {import('../api/types.js').CalibrationResult} */
+export const calibrationResult = {
+  // Figma "S-02-ST01 · 보정 완료" › "완료" 카드
+  checkedAreas: '앞발·뒤꿈치·바깥쪽',
+  statusLabel: '확인 완료',
+};
+
 /** @type {import('../api/types.js').CalibrationStep[]} */
 export const calibrationSteps = [
   // Figma "S-02-STEP01 · 왼발 들기"

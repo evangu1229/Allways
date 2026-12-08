@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   getCalibrationOverview,
+  getCalibrationResult,
   getCalibrationSteps,
   getDeviceStatus,
   getTodayWalk,
@@ -9,6 +10,7 @@ import { useScreenState } from '../../hooks/useScreenState.js';
 import AppBar from '../../components/AppBar.jsx';
 import HeroGradient from '../../components/HeroGradient.jsx';
 import InsoleIndicator from '../../components/InsoleIndicator.jsx';
+import DoneView from './DoneView.jsx';
 import IntroView from './IntroView.jsx';
 import StepView from './StepView.jsx';
 import { formatTimeAgo } from './format.js';
@@ -24,16 +26,18 @@ function useCalibrationData() {
     Promise.all([
       getCalibrationOverview(),
       getCalibrationSteps(),
+      getCalibrationResult(),
       getDeviceStatus(),
       getTodayWalk(),
     ])
-      .then(([overview, steps, device, today]) => {
+      .then(([overview, steps, result, device, today]) => {
         if (active)
           setResult({
             status: 'ready',
             data: {
               overview,
               steps,
+              result,
               device,
               lastRecordedAt: today.lastRecordedAt,
             },
@@ -58,8 +62,8 @@ function useCalibrationData() {
 }
 
 // state별 화면과 상단 그라데이션 (Figma 하이파이 UI 각 프레임 기준)
-// 나머지 state(done, retry)는 하나씩 추가합니다.
-// props: 화면에 더 넘길 값
+// 나머지 state(retry)는 하나씩 추가합니다.
+// title: 상단 바 제목 (없으면 "센서 보정") / props: 화면에 더 넘길 값
 const stepView = (stepId) => ({
   gradient: 'focus-light',
   View: StepView,
@@ -74,6 +78,7 @@ const VIEWS = {
   tiptoe: stepView('tiptoe'),
   heel: stepView('heel'),
   'outer-edge': stepView('outer-edge'),
+  done: { gradient: 'ambient-light', View: DoneView, title: '보정 완료' },
 };
 
 // S-02 센서 보정. 지원하는 ?state= 값은 README.md를 봅니다.
@@ -82,12 +87,12 @@ function CalibrationPage() {
   const [{ status, data }, reload] = useCalibrationData();
   // 모르는 state 값이면 기본 상태로 보여줍니다.
   const viewKey = Object.hasOwn(VIEWS, requested) ? requested : 'default';
-  const { gradient, View, props } = VIEWS[viewKey];
+  const { gradient, View, props, title = '센서 보정' } = VIEWS[viewKey];
 
   return (
     <HeroGradient variant={gradient}>
       <AppBar
-        title="센서 보정"
+        title={title}
         right={
           data && (
             <InsoleIndicator

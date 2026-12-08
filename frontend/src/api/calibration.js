@@ -1,4 +1,8 @@
-import { calibrationOverview, calibrationSteps } from '../mocks/calibration.js';
+import {
+  calibrationOverview,
+  calibrationResult,
+  calibrationSteps,
+} from '../mocks/calibration.js';
 import { respond } from './respond.js';
 
 /**
@@ -7,6 +11,14 @@ import { respond } from './respond.js';
  */
 export function getCalibrationOverview() {
   return respond(calibrationOverview);
+}
+
+/**
+ * 센서 보정 결과 (S-02-ST01 보정 완료 카드)
+ * @returns {Promise<import('./types.js').CalibrationResult>}
+ */
+export function getCalibrationResult() {
+  return respond(calibrationResult);
 }
 
 /**

@@ -108,6 +108,13 @@
  */
 
 /**
+ * 센서 보정 결과 (S-02-ST01 "보정값 저장" 카드)
+ * @typedef {Object} CalibrationResult
+ * @property {string} checkedAreas 확인한 부위. 예: "앞발·뒤꿈치·바깥쪽"
+ * @property {string} statusLabel 확인 결과. 예: "확인 완료"
+ */
+
+/**
  * 센서 보정 동작 한 단계 (S-02-STEP01~06)
  * @typedef {Object} CalibrationStep
  * @property {'lift-left' | 'lift-right' | 'stand' | 'tiptoe' | 'heel' | 'outer-edge'} id 단계 이름 (화면 주소의 ?state= 값과 같음)

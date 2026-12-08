@@ -7,7 +7,6 @@ import Ieumi from '../../components/Ieumi.jsx';
 import LoadError from './LoadError.jsx';
 import { STEP_ORDER } from './steps.js';
 import pageStyles from './CalibrationPage.module.css';
-import styles from './IntroView.module.css';
 
 // 보정 안내 첫 화면 (state=default, Figma "S-02 · 센서 보정")
 // status: 'loading' | 'ready' | 'error' / data: { overview: CalibrationOverviewRow[] }
@@ -25,16 +24,16 @@ function IntroView({ status, data, onRetry }) {
         </p>
       </div>
 
-      <div className={styles.character}>
+      <div className={pageStyles.character}>
         <Ieumi motion="greet" size={160} />
       </div>
 
       {status === 'ready' && (
-        <Card as="ol" className={styles.steps}>
+        <Card as="ol" className={pageStyles.softCard}>
           {data.overview.map((row) => (
-            <li key={row.title} className={styles.step}>
-              <p className={styles.stepTitle}>{row.title}</p>
-              <p className={styles.stepDetail}>{row.detail}</p>
+            <li key={row.title} className={pageStyles.row}>
+              <p className={pageStyles.rowTitle}>{row.title}</p>
+              <p className={pageStyles.rowDetail}>{row.detail}</p>
             </li>
           ))}
         </Card>
