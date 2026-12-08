@@ -63,8 +63,16 @@ const formatSeconds = (ms) => `${(ms / 1000).toFixed(1).replace(/\.0$/, '')}초`
 // 새로 그려지지 않고 이어집니다. 바뀌는 부분은 서서히 바뀝니다.
 // phase: 'today-sea' | 'cast' | 'waiting' | 'bite' | 'reel'
 // game: getFishingGame() 값 / foundFishIds: 지금 도감
-// onPhaseDone(phase): 한 단계를 마쳤을 때 (부모가 다음 단계로 넘김)
-function SeaGame({ phase, game, foundFishIds, onPhaseDone }) {
+// onPhaseDone(phase): 한 단계를 마쳤을 때 (부모가 다음 단계로 넘김) / onStop(): 왼쪽 위 "그만하기"
+// onCollection(): 오늘의 바다 오른쪽 위 "도감 보기"
+function SeaGame({
+  phase,
+  game,
+  foundFishIds,
+  onPhaseDone,
+  onStop,
+  onCollection,
+}) {
   const config = PHASES[phase];
   const [thrown, setThrown] = useState(false);
   const onDoneRef = useRef(onPhaseDone);
@@ -129,6 +137,8 @@ function SeaGame({ phase, game, foundFishIds, onPhaseDone }) {
       motion={config.motion}
       showBucket={playing}
       bucketLabel={game.bucketLabel}
+      onStop={onStop}
+      onCollection={phase === 'today-sea' ? onCollection : undefined}
     >
       <div
         className={waterClass}
