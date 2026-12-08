@@ -59,6 +59,12 @@
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: var(--radius-pill);
+  transition: width 1.4s ease-in-out;
+}
+
+/* 오른발 막대는 왼발보다 살짝 늦게 */
+.contactRow + .contactRow .fill {
+  transition-delay: 0.15s;
 }
 
 .left {
@@ -119,9 +125,10 @@
   color: var(--color-text-primary);
 }
 
-/* 뒤꿈치 74 : 그 외 26 막대 */
+/* 뒤꿈치 74 : 그 외 26 막대. 양 끝에 붙여 두어 서로 반대쪽에서 차올라 만납니다. */
 .share {
   display: flex;
+  justify-content: space-between;
   height: 10px;
 }
 
@@ -129,6 +136,8 @@
 .shareOther {
   height: 100%;
   border-radius: var(--radius-pill);
+  /* 1.4초에 걸쳐 천천히 차올라 가운데에서 만남 */
+  transition: width 1.4s ease-in-out;
 }
 
 .shareHeel {
@@ -158,8 +167,41 @@
   height: 65px;
 }
 
-.wave > img {
+/* 파동 선: 화면에 들어오면 왼쪽에서 오른쪽으로 2초 동안 이어 그려짐 */
+.waveLine {
   display: block;
+  clip-path: inset(-2px 100% -2px 0);
+}
+
+.waveShown .waveLine {
+  animation: draw 2s linear both;
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-2px 100% -2px 0);
+  }
+  to {
+    clip-path: inset(-2px 0 -2px 0);
+  }
+}
+
+/* 발 이름: 선이 그 자리에 닿을 때 나타남 (지연 시간은 GaitRecordCard.jsx) */
+.waveLabel {
+  opacity: 0;
+}
+
+.waveShown .waveLabel {
+  animation: label-in 0.3s ease-out both;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .waveLabel {
@@ -183,4 +225,24 @@
   font-size: var(--font-overline-size);
   font-weight: var(--font-weight-regular);
   color: var(--color-text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill,
+  .shareHeel,
+  .shareOther {
+    transition: none;
+  }
+
+  .waveLine,
+  .waveShown .waveLine {
+    clip-path: none;
+    animation: none;
+  }
+
+  .waveLabel,
+  .waveShown .waveLabel {
+    opacity: 1;
+    animation: none;
+  }
 }
