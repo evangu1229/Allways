@@ -1,0 +1,580 @@
+/* CS-02 ~ CS-06 달리기·쉼터 도착. 위치는 Figma 360×780 프레임 값(px)입니다. */
+
+.scene {
+  position: relative;
+  flex: 1;
+  /* Figma 프레임 높이 780에서 하단 탭을 뺀 만큼 (길가는 탭 위에서 끝남) */
+  min-height: calc(max(100dvh, 780px) - var(--bottom-nav-height));
+  overflow: hidden;
+  background: var(--color-bg-canvas);
+  animation: fade-in 300ms ease-out both;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 400ms ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 땅: 화면 아래에 붙은 Figma 0~707 구간. 화면이 길어져도 길·이음이·발 안내가 함께 아래에 붙습니다.
+   (배경 Scenery의 land와 같은 높이) */
+.land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(780px - var(--bottom-nav-height));
+  /* 땅의 빈 곳은 눌림을 그대로 통과시켜, 위쪽 "그만하기" 등을 가리지 않게 */
+  pointer-events: none;
+}
+
+.land > * {
+  pointer-events: auto;
+}
+
+/* ── 위: 그만하기 · 페달 수 ── */
+.top {
+  position: absolute;
+  top: 18px;
+  right: var(--spacing-lg);
+  left: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top .stopButton {
+  width: auto;
+  height: 44px;
+  padding: 0 var(--spacing-lg);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 95%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line);
+}
+
+.top .stopButton:active {
+  background: var(--color-bg-subtle);
+}
+
+.pedalPill {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin: 0;
+  padding: 0 15px;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 95%, transparent);
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-subtitle-line);
+}
+
+/* 페달을 밟을 때마다 숫자가 톡 */
+.pedalCount {
+  display: inline-block;
+  animation: pop 250ms ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* ── 진행 막대 (출발 · 강변 · 꽃길 · 바다) ── */
+.route {
+  position: absolute;
+  top: 72px;
+  right: var(--spacing-lg);
+  left: var(--spacing-lg);
+  height: 60px;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
+}
+
+.track {
+  position: absolute;
+  top: 21px;
+  right: var(--spacing-2xl);
+  left: var(--spacing-2xl);
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+}
+
+/* 페달을 밟는 만큼 바로바로 늘어남 */
+.trackFill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-brand);
+  transition: width 250ms ease-out;
+}
+
+.point {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-bg-brand);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+  transform: translate(-50%, -50%);
+}
+
+.pointDone {
+  background: var(--color-bg-brand);
+}
+
+.routeLabels {
+  position: absolute;
+  top: 38px;
+  right: 23px;
+  left: var(--spacing-2xl);
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+.routeNext {
+  color: var(--color-text-brand);
+  font-weight: var(--font-title-weight);
+}
+
+/* ── 쉼터까지 남은 페달 ── */
+.remain {
+  position: absolute;
+  top: 146px;
+  left: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 170px;
+  height: 40px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-bg-surface) 92%, transparent);
+  color: var(--color-text-brand);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-body-line);
+}
+
+/* ── 꽃길에 들어섰어요! ── */
+.toast {
+  position: absolute;
+  top: 214px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 48px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-surface);
+  color: var(--color-text-brand);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-subtitle-line);
+  transform: translateX(-50%);
+  transition:
+    opacity 400ms ease,
+    transform 400ms ease;
+}
+
+.toastHidden {
+  opacity: 0;
+  transform: translate(-50%, -12px);
+}
+
+/* ── 자전거 탄 이음이 ── */
+.rider {
+  position: absolute;
+  top: 410px;
+  left: calc(50% - 101px);
+}
+
+/* 쉼터에 닿으면 앞으로 조금 더 굴러가며 멈춤 */
+.riderArriving {
+  animation: roll-in 700ms ease-out both;
+}
+
+@keyframes roll-in {
+  to {
+    transform: translateX(-28px);
+  }
+}
+
+/* ── 아래 발 안내 ──
+   자전거 바퀴(이음이 그림 아래 603px)가 가려지지 않도록 Figma(595, 높이 96)보다 아래로 내리고 낮춤 */
+.guide {
+  position: absolute;
+  right: var(--spacing-lg);
+  bottom: var(--spacing-sm);
+  left: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2xl);
+  height: 84px;
+  padding-left: 23px;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.feet {
+  display: flex;
+  gap: 3px;
+}
+
+.guideText {
+  display: flex;
+  flex-direction: column;
+}
+
+.guideTitle {
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: 36px;
+  animation: fade-in 300ms ease-out;
+}
+
+.brand {
+  color: var(--color-text-brand);
+}
+
+.guideDescription {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+/* 카드 왼쪽 절반 = 왼발, 오른쪽 절반 = 오른발 */
+.footButton {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.footLeft {
+  left: 0;
+  border-radius: var(--radius-md) 0 0 var(--radius-md);
+}
+
+.footRight {
+  right: 0;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+}
+
+.footButton:active {
+  background: color-mix(in srgb, var(--color-bg-brand) 6%, transparent);
+}
+
+.footButton:focus-visible {
+  outline: 2px solid var(--color-bg-brand);
+  outline-offset: -2px;
+}
+
+/* ── 쉼터 도착 도장 (CS-05) ── */
+.arrival {
+  position: absolute;
+  inset: 0;
+}
+
+.restStop {
+  position: absolute;
+  top: 430px;
+  left: calc(50% + 40px);
+  width: 130px;
+  height: 130px;
+  animation: fade-in 500ms ease-out both;
+}
+
+.restStop img {
+  display: block;
+  width: 130px;
+  height: 130px;
+}
+
+.restStop span {
+  position: absolute;
+  top: 76px;
+  right: 0;
+  left: 0;
+  color: var(--color-text-on-dark);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-title-weight);
+  line-height: 21px;
+  text-align: center;
+}
+
+.bike {
+  position: absolute;
+  top: 526px;
+  left: calc(50% - 73px);
+  width: 145px;
+  height: 91px;
+  animation: fade-in 500ms ease-out both;
+}
+
+.restingIeumi {
+  position: absolute;
+  top: 440px;
+  left: calc(50% - 179px);
+  animation: fade-in 500ms ease-out both;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-game-scene-dim);
+  animation: fade-in 400ms ease-out 200ms both;
+}
+
+/* 도장 색: 쉼터마다 */
+.river {
+  --stamp-color: var(--color-game-stamp-river);
+}
+
+.blossom {
+  --stamp-color: var(--color-game-stamp-blossom);
+}
+
+.sea {
+  --stamp-color: var(--color-game-stamp-sea);
+}
+
+/* 카드가 뜨고, 도장이 찍히는 순간 살짝 눌림 */
+.stampCard {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  width: 300px;
+  min-height: 330px;
+  margin: 0 0 0 -150px;
+  padding: 22px var(--spacing-xl) var(--spacing-2xl);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  text-align: center;
+  animation:
+    card-pop 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 200ms both,
+    card-thump 220ms ease-out 1010ms;
+}
+
+@keyframes card-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-thump {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(3px) scale(0.99);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.stampTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: 36px;
+}
+
+/* 도장: 크게 기울어져 내려오다가 쾅 찍힘 */
+.stamp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 156px;
+  height: 156px;
+  margin: var(--spacing-2xl) auto 0;
+  border: 5px solid var(--stamp-color);
+  border-radius: var(--radius-full);
+  color: var(--stamp-color);
+  animation: stamp-press 600ms cubic-bezier(0.3, 0, 0.4, 1) 650ms both;
+}
+
+.stamp::after {
+  position: absolute;
+  inset: 7px;
+  border: 2px solid var(--stamp-color);
+  border-radius: var(--radius-full);
+  content: '';
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(2.4) rotate(-16deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-3deg);
+  }
+  75% {
+    transform: scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* 찍히는 순간 잉크가 번지듯 퍼지는 테두리 */
+.stampInk {
+  position: absolute;
+  inset: -5px;
+  border: 3px solid var(--stamp-color);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  animation: ink-burst 600ms ease-out 980ms;
+}
+
+@keyframes ink-burst {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+.stampPetals {
+  position: absolute;
+  top: 27px;
+  left: 17px;
+  width: 112px;
+  height: 92px;
+}
+
+.stampName {
+  position: relative;
+  font-size: 28px;
+  font-weight: var(--font-number-weight);
+  line-height: 42px;
+}
+
+.stampDate {
+  position: relative;
+  font-size: var(--font-body-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--font-body-line);
+}
+
+.stampMessage {
+  margin: 19px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+.stampNext {
+  margin: 5px 0 0;
+  color: var(--color-text-brand);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-title-weight);
+  line-height: 21px;
+}
+
+.arrivalActions {
+  position: absolute;
+  top: 635px;
+  right: var(--spacing-lg);
+  left: var(--spacing-lg);
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.arrivalActions > * {
+  flex: 1;
+}
+
+/* 도장이 찍힌 뒤 문구 → 다음 문구 → 버튼 차례로 */
+.reveal1,
+.reveal2,
+.reveal3 {
+  animation: rise-in 400ms ease-out both;
+}
+
+.reveal1 {
+  animation-delay: 1400ms;
+}
+
+.reveal2 {
+  animation-delay: 1750ms;
+}
+
+.reveal3 {
+  animation-delay: 2100ms;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stampCard,
+  .stamp,
+  .stampInk,
+  .reveal1,
+  .reveal2,
+  .reveal3,
+  .riderArriving,
+  .pedalCount {
+    animation: none;
+  }
+}

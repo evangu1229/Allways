@@ -1,0 +1,288 @@
+/* 자전거 배경. 그림의 위치·크기는 Figma 360×780 프레임 값(px) 그대로입니다.
+   하늘·땅·길은 화면 너비에 맞게 늘어나고, 산·나무 띠는 화면 너비 한 장씩 이어 붙여 흐릅니다. */
+
+.scenery {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scenery img {
+  position: absolute;
+  display: block;
+}
+
+/* 풍경 한 벌(하늘·산·땅·풍경 그림). 바뀔 때 서서히 겹쳐 바뀜 */
+.set {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1.2s ease;
+}
+
+.setHidden {
+  opacity: 0;
+}
+
+.scenery .sky {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 땅: 화면 아래에 붙은 Figma 0~707 구간 (780 프레임에서 하단 탭을 뺀 높이).
+   안의 위치(top)는 Figma 값 그대로입니다. */
+.land {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(780px - var(--bottom-nav-height));
+}
+
+/* ── 흐르는 띠 ──
+   세 장(가운데는 뒤집힘)을 이어 붙인 띠를 왼쪽 끝 → 처음 자리로 옮기면 끝없이 오른쪽으로 흐릅니다.
+   moving이 아니면 그 자리에서 멈췄다가, 다시 달리면 이어서 흐릅니다. */
+.strip {
+  position: absolute;
+  left: 0;
+  display: flex;
+  width: 300%;
+  animation: scroll-right var(--strip-duration, 60s) linear infinite;
+  animation-play-state: paused;
+}
+
+.moving .strip {
+  animation-play-state: running;
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-66.6667%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.tile {
+  position: relative;
+  flex: 0 0 33.3333%;
+  height: 100%;
+}
+
+.tileMirrored {
+  transform: scaleX(-1);
+}
+
+.strip .tile img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* 먼 산은 천천히, 가까운 언덕은 조금 빠르게, 길가 풍경은 빠르게 (멀수록 느림) */
+.far {
+  top: 270px;
+  height: 150px;
+  --strip-duration: 120s;
+}
+
+.near {
+  top: 340px;
+  height: 100px;
+  --strip-duration: 60s;
+}
+
+.fast {
+  --strip-duration: 18s;
+}
+
+.slowFar {
+  --strip-duration: 30s;
+}
+
+.ground {
+  top: 430px;
+  left: 0;
+  width: 100%;
+  height: 140px;
+}
+
+/* 강변길 */
+.river {
+  top: 450px;
+  left: 0;
+  width: 100%;
+  height: 46px;
+}
+
+.riverShine {
+  top: 450px;
+  height: 46px;
+}
+
+.trees {
+  top: 472px;
+  height: 54px;
+}
+
+.reeds {
+  top: 477px;
+  height: 24px;
+}
+
+/* 꽃길 */
+.blossomTrees {
+  top: 414px;
+  height: 116px;
+}
+
+/* 바닷길 */
+.sea {
+  top: 430px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+}
+
+.seaShine {
+  top: 430px;
+  height: 60px;
+}
+
+.lighthouse {
+  top: 368px;
+  height: 102px;
+}
+
+.strip.lighthouse .tile img {
+  inset: 0 auto auto calc(300 / 360 * 100%);
+  width: 32px;
+  height: 102px;
+}
+
+/* ── 해·구름: 늘 둥둥 ── */
+.sun {
+  top: 208px;
+  right: 36px;
+  width: 48px;
+  height: 48px;
+  animation: sun-float 6s ease-in-out infinite alternate;
+}
+
+@keyframes sun-float {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-6px) scale(1.05);
+  }
+}
+
+.cloudLarge {
+  top: 192px;
+  right: calc(100% - 286px);
+  width: 86px;
+  height: 36px;
+  animation: cloud-float 7s ease-in-out infinite alternate;
+}
+
+.cloudSmall {
+  top: 236px;
+  left: 40px;
+  width: 60px;
+  height: 16px;
+  animation: cloud-float 9s ease-in-out -3s infinite alternate-reverse;
+}
+
+@keyframes cloud-float {
+  from {
+    transform: translate(-8px, 0);
+  }
+  to {
+    transform: translate(10px, -5px);
+  }
+}
+
+/* ── 길 ── */
+.road {
+  top: 560px;
+  left: 0;
+  width: 100%;
+  height: 74px;
+}
+
+/* 차선: 짧은 흰 줄이 70px마다. 가장 빨리 흐름 */
+.roadDashes {
+  position: absolute;
+  top: 594px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: url('../../assets/cycling/road-dash.svg') repeat-x 0 0 / 70px 6px;
+  animation: dash-right 0.8s linear infinite;
+  animation-play-state: paused;
+}
+
+.moving .roadDashes {
+  animation-play-state: running;
+}
+
+@keyframes dash-right {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: 70px;
+  }
+}
+
+.verge {
+  top: 634px;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 634px);
+}
+
+/* ── 벚꽃잎: 오른쪽 아래로 살랑살랑 흩날림 ── */
+.petal {
+  width: 9px;
+  height: 8px;
+  animation: petal-fall 7s linear infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-30px, -60px) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(0, 0) rotate(90deg);
+  }
+  65% {
+    transform: translate(40px, 50px) rotate(200deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(70px, 110px) rotate(320deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip,
+  .roadDashes,
+  .sun,
+  .cloudLarge,
+  .cloudSmall,
+  .petal {
+    animation: none;
+  }
+}

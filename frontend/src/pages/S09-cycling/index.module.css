@@ -1,0 +1,9 @@
+/* "다시 할까요?" 시트의 두 버튼을 나란히 */
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.actions > * {
+  flex: 1;
+}
