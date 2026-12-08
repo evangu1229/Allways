@@ -44,6 +44,10 @@
   border-radius: var(--radius-pill);
 }
 
+.done {
+  background: var(--color-status-good);
+}
+
 .current {
   background: var(--gradient-step-current);
 }

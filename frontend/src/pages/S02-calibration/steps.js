@@ -12,4 +12,5 @@ export const STEP_ORDER = Object.freeze([
 // 단계별 이음이 모션 (Figma "이음이 GIF · 10_왼발_들어_올리기" 등)
 export const STEP_MOTION = Object.freeze({
   'lift-left': 'lift-left',
+  'lift-right': 'lift-right',
 });
