@@ -4,7 +4,7 @@ import DrumStage from './DrumStage.jsx';
 import { StopButton } from './DrumPlay.jsx';
 import styles from './Drum.module.css';
 
-export default function DrumSongs({ songs, unlocked, onChoose, onExit }) {
+export default function DrumSongs({ songs, onChoose, onExit }) {
   return (
     <DrumStage>
       <StopButton onStop={onExit} />
@@ -16,22 +16,20 @@ export default function DrumSongs({ songs, unlocked, onChoose, onExit }) {
         <Ieumi motion="wink" size={294} />
       </div>
       <div className={styles.songs} role="group" aria-label="곡 선택">
-        {songs.map((song, index) => {
-          const locked = song.locked && !unlocked;
+        {songs.map((song) => {
+          const locked = song.locked;
           return (
             <Button
               key={song.id}
               variant="ghost"
               className={styles.song}
-              data-first={index === 0}
+              data-unlocked={!locked}
               disabled={locked}
               onClick={() => onChoose(song)}
             >
               <span>
                 <strong>{song.title}</strong>
-                <small>
-                  {song.id === 'disco' && unlocked ? '' : song.description}
-                </small>
+                {song.description && <small>{song.description}</small>}
               </span>
               <b>{song.bpm} BPM</b>
             </Button>

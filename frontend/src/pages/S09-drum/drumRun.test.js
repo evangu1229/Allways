@@ -51,10 +51,10 @@ test('카운트다운 중 입력은 점수를 주지 않는다', () => {
 });
 test('정확한 방향키와 노트 도착 시점이 일치할 때만 성공한다', () => {
   assert.equal(hit(game, song, playing(), 'right', 2000).hits, 0);
-  assert.equal(hit(game, song, playing(), 'left', 1639).hits, 0);
-  assert.equal(hit(game, song, playing(), 'left', 1640).hits, 1);
-  assert.equal(hit(game, song, playing(), 'left', 2360).hits, 1);
-  assert.equal(hit(game, song, playing(), 'left', 2361).hits, 0);
+  assert.equal(hit(game, song, playing(), 'left', 1719).hits, 0);
+  assert.equal(hit(game, song, playing(), 'left', 1720).hits, 1);
+  assert.equal(hit(game, song, playing(), 'left', 2280).hits, 1);
+  assert.equal(hit(game, song, playing(), 'left', 2281).hits, 0);
 });
 test('같은 노트는 중복 입력해도 한 번만 성공한다', () => {
   const s = hit(game, song, playing(), 'left', 2000);

@@ -89,6 +89,13 @@ export default function PreparationPage({ screenState }) {
             >
               준비됐어요
             </Button>
+            <Button
+              variant="ghost"
+              size="medium"
+              onClick={() => navigate(destinations[game])}
+            >
+              건너뛰기
+            </Button>
           </BottomActions>
         </>
       ) : (
@@ -123,66 +130,68 @@ function Measurement({ step, onSuccess }) {
           ? ''
           : ` (${Math.min(state.count + 1, RULES.repetitions)}/${RULES.repetitions})`}
       </p>
-      <div className={styles.mascot}>
-        {step === 2 && <img className={styles.spot} src={spot} alt="" />}
-        <Ieumi motion={data.motion} size={step === 3 ? 280 : 294} />
-      </div>
-      <div className={styles.feedback}>
-        {step === 1 ? (
-          <>
-            <img className={styles.arrows} src={arrows} alt="" />
-            <div
-              className={styles.countdown}
-              role="timer"
-              aria-label={`${remaining}초 남음`}
-            >
-              <svg viewBox="0 0 80 80" aria-hidden="true">
-                <circle className={styles.track} cx="40" cy="40" r="34" />
-                {state.holdElapsed > 0 && (
-                  <circle
-                    className={styles.progress}
-                    cx="40"
-                    cy="40"
-                    r="34"
-                    pathLength="1"
-                    strokeDasharray={`${Math.min(state.holdElapsed / RULES.hold, 1)} 1`}
-                  />
-                )}
-              </svg>
-              <strong>{remaining}</strong>
-            </div>
-          </>
-        ) : (
-          <>
-            {step === 3 && (
+      <div className={styles.measurementVisual}>
+        <div className={styles.mascot}>
+          {step === 2 && <img className={styles.spot} src={spot} alt="" />}
+          <Ieumi motion={data.motion} size={step === 3 ? 280 : 294} />
+        </div>
+        <div className={styles.feedback}>
+          {step === 1 ? (
+            <>
+              <img className={styles.arrows} src={arrows} alt="" />
               <div
-                className={styles.beat}
-                data-growing={beat.growing}
-                data-ready={beat.canHit}
-                aria-label={beat.canHit ? '지금 밟아 주세요' : '박자 대기'}
+                className={styles.countdown}
+                role="timer"
+                aria-label={`${remaining}초 남음`}
               >
-                <span
-                  style={{
-                    width: `calc(var(--prep-beat-inner) * ${beat.scale})`,
-                    height: `calc(var(--prep-beat-inner) * ${beat.scale})`,
-                  }}
-                />
+                <svg viewBox="0 0 80 80" aria-hidden="true">
+                  <circle className={styles.track} cx="40" cy="40" r="34" />
+                  {state.holdElapsed > 0 && (
+                    <circle
+                      className={styles.progress}
+                      cx="40"
+                      cy="40"
+                      r="34"
+                      pathLength="1"
+                      strokeDasharray={`${Math.min(state.holdElapsed / RULES.hold, 1)} 1`}
+                    />
+                  )}
+                </svg>
+                <strong>{remaining}</strong>
               </div>
-            )}
-            <div
-              className={styles.dots}
-              role="progressbar"
-              aria-label="완료 횟수"
-              aria-valuemin={0}
-              aria-valuemax={3}
-              aria-valuenow={state.count}
-            >
-              {[0, 1, 2].map((index) => (
-                <span key={index} data-complete={index < state.count} />
-              ))}
-            </div>
-          </>
-        )}
+            </>
+          ) : (
+            <>
+              {step === 3 && (
+                <div
+                  className={styles.beat}
+                  data-growing={beat.growing}
+                  data-ready={beat.canHit}
+                  aria-label={beat.canHit ? '지금 밟아 주세요' : '박자 대기'}
+                >
+                  <span
+                    style={{
+                      width: `calc(var(--prep-beat-inner) * ${beat.scale})`,
+                      height: `calc(var(--prep-beat-inner) * ${beat.scale})`,
+                    }}
+                  />
+                </div>
+              )}
+              <div
+                className={styles.dots}
+                role="progressbar"
+                aria-label="완료 횟수"
+                aria-valuemin={0}
+                aria-valuemax={3}
+                aria-valuenow={state.count}
+              >
+                {[0, 1, 2].map((index) => (
+                  <span key={index} data-complete={index < state.count} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
       </div>
       <Card className={styles.guide}>
         <img src={feet} alt="" />

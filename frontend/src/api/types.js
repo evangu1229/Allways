@@ -5,6 +5,11 @@
  * @property {string} title
  * @property {string} description
  * @property {string} record
+ * @property {number} [lastHits] 드럼 지난 성공 횟수
+ * @property {number} [collectionCount] 발견한 물고기 종류 수
+ * @property {number} [collectionTotal] 전체 물고기 종류 수
+ * @property {number} [stampCount] 저장한 도장 수
+ * @property {number} [stampTotal] 전체 도장 수
  */
 
 // 데이터 형식 (JSDoc). 화면과 api/ 함수는 여기 정의된 필드만 씁니다. (AGENTS.md F9)
@@ -143,6 +148,7 @@ export {};
  * @property {string} description
  * @property {number} bpm
  * @property {number} previousHits
+ * @property {boolean} [hasRecord] 해당 곡의 저장 기록 유무
  * @property {boolean} locked
  * @property {string|null} audioUrl
  * @property {{atMs: number, side: 'left'|'right'}[]|null} chart

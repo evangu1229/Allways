@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router';
-import { getDrumGame } from '../../api/drum.js';
+import { getDrumGame, getDrumSongs, saveDrumResult } from '../../api/drum.js';
 import { ROUTES } from '../../app/routes.js';
+import BottomSheet from '../../components/BottomSheet.jsx';
+import Button from '../../components/Button.jsx';
+import styles from './Drum.module.css';
 import {
   clearGameResumePath,
   setGameResumePath,
@@ -9,12 +12,10 @@ import {
 import DrumSongs from './DrumSongs.jsx';
 import DrumPlay, { DrumCountdown } from './DrumPlay.jsx';
 import DrumResult from './DrumResult.jsx';
-import { createRun, canUnlockDisco, stopRun } from './drumRun.js';
+import { createRun, stopRun } from './drumRun.js';
 import {
-  isDiscoUnlocked,
   loadDrumRun,
   saveDrumRun,
-  unlockDisco,
 } from './drumProgress.js';
 import { useDrumRun } from './useDrumRun.js';
 import { enableDrumAudio } from './drumAudio.js';
@@ -36,8 +37,11 @@ export default function DrumPage() {
 function initialRun(game, params) {
   const state = params.get('state');
   const song =
-    game.songs.find((item) => item.id === params.get('song')) ?? game.songs[0];
-  if (!state || state === 'default') return loadDrumRun(game);
+    game.songs.find((item) => item.id === params.get('song') && !item.locked) ?? game.songs[0];
+  if (!state || state === 'default') {
+    const saved = loadDrumRun(game);
+    return game.songs.some((item) => item.id === saved?.songId && !item.locked) ? saved : null;
+  }
   if (state === 'song-select') return null;
   const run = createRun(game, song);
   if (state === 'countdown') return run;
@@ -82,19 +86,27 @@ function initialRun(game, params) {
 function DrumSession({ game }) {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const [unlocked, setUnlocked] = useState(isDiscoUnlocked);
-  const [initial] = useState(() => initialRun(game, params));
+  const [songs, setSongs] = useState(game.songs);
+  const [entry] = useState(() => {
+    const candidate = params.has('state') ? null : loadDrumRun(game);
+    const offer = game.songs.some((item) => item.id === candidate?.songId && !item.locked) ? candidate : null;
+    return { offer, initial: offer ? null : initialRun(game, params) };
+  });
+  const [resumeOffer, setResumeOffer] = useState(entry.offer);
+  const initial = entry.initial;
   const song =
     game.songs.find(
-      (item) => item.id === (initial?.songId ?? params.get('song')),
+      (item) => item.id === (resumeOffer?.songId ?? initial?.songId ?? params.get('song')) && !item.locked,
     ) ?? game.songs[0];
   // 실행 중인 곡을 별도 상태로 유지하여 한 번 더/곡 변경에도 판정 BPM이 정확하게 바뀝니다.
   const [activeSong, setActiveSong] = useState(song);
-  const [run, setRun, press] = useDrumRun(game, activeSong, initial);
+  const [run, setRun, press] = useDrumRun(game, activeSong, initial, Boolean(resumeOffer));
   const phase = run?.phase ?? 'song-select';
   const songId = run?.songId;
-  const newlyUnlocked = !unlocked && Boolean(run && canUnlockDisco(run));
+  const nextSong = songs[songs.findIndex((item) => item.id === run?.songId) + 1];
+  const newlyUnlocked = Boolean(nextSong?.locked && run?.completed && run.hits > 0);
   useEffect(() => {
+    if (resumeOffer) return;
     if (['countdown', 'playing'].includes(phase)) {
       setGameResumePath(ROUTES.GAME_DRUM);
     } else clearGameResumePath();
@@ -102,15 +114,17 @@ function DrumSession({ game }) {
       { state: phase, ...(songId ? { song: songId } : {}) },
       { replace: true },
     );
-  }, [phase, songId, setParams]);
+  }, [phase, songId, setParams, resumeOffer]);
   useEffect(() => {
-    if (newlyUnlocked) unlockDisco();
-  }, [newlyUnlocked]);
+    if (run?.phase === 'result' && run.completed) saveDrumResult(run);
+  }, [run]);
   const start = (chosen) => {
-    if (chosen.locked && !unlocked) return;
+    const currentSongs = getDrumSongs();
+    const available = currentSongs.find((item) => item.id === chosen.id);
+    if (!available || available.locked) return;
+    setSongs(currentSongs);
     enableDrumAudio();
-    setActiveSong(chosen);
-    setUnlocked(unlocked || newlyUnlocked);
+    setActiveSong(available);
     const next = createRun(game, chosen);
     saveDrumRun(next);
     setGameResumePath(ROUTES.GAME_DRUM);
@@ -124,14 +138,33 @@ function DrumSession({ game }) {
   };
   if (!run)
     return (
+      <>
       <DrumSongs
-        songs={game.songs}
-        unlocked={unlocked}
+        songs={songs}
         onChoose={start}
         onExit={exit}
       />
+      <BottomSheet open={Boolean(resumeOffer)} title="다시 할까요?">
+        <div className={styles.resumeActions}>
+          <Button variant="secondary" onClick={() => {
+            saveDrumRun(null);
+            clearGameResumePath();
+            setResumeOffer(null);
+            setRun(null);
+            setParams({ state: 'song-select' }, { replace: true });
+          }}>그만하기</Button>
+          <Button onClick={() => {
+            enableDrumAudio();
+            setRun(resumeOffer);
+            setResumeOffer(null);
+            setGameResumePath(ROUTES.GAME_DRUM);
+          }}>확인</Button>
+        </div>
+      </BottomSheet>
+      </>
     );
   const stop = () => {
+    if (run?.phase === 'playing') saveDrumResult(stopRun(run));
     saveDrumRun(null);
     setRun((current) => stopRun(current));
   };
@@ -152,6 +185,7 @@ function DrumSession({ game }) {
       run={run}
       song={activeSong}
       newlyUnlocked={newlyUnlocked}
+      unlockedTitle={nextSong?.title}
       onAgain={() => start(activeSong)}
       onExit={exit}
     />

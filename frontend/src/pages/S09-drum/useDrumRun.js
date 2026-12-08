@@ -4,7 +4,7 @@ import { advance, hit } from './drumRun.js';
 import { saveDrumRun } from './drumProgress.js';
 import { playDrumSound } from './drumAudio.js';
 
-export function useDrumRun(game, song, initial) {
+export function useDrumRun(game, song, initial, suspended = false) {
   const [run, renderRun] = useState(initial);
   const latest = useRef(run);
   // 이동 직전에도 최신 판을 저장합니다. 종료한 판이 이전 값으로 복원되지 않게 합니다.
@@ -26,10 +26,10 @@ export function useDrumRun(game, song, initial) {
     );
     playDrumSound(side);
   };
-  useFootInput({ enabled: run?.phase === 'playing', onPress: press });
+  useFootInput({ enabled: !suspended && run?.phase === 'playing', onPress: press });
   useEffect(() => {
     clock.current = performance.now();
-    if (!['countdown', 'playing'].includes(run?.phase)) return undefined;
+    if (suspended || !['countdown', 'playing'].includes(run?.phase)) return undefined;
     const timer = setInterval(() => {
       const now = performance.now();
       const delta = now - clock.current;
@@ -51,8 +51,9 @@ export function useDrumRun(game, song, initial) {
       });
     }, 25);
     return () => clearInterval(timer);
-  }, [run?.phase, game, song, setRun]);
+  }, [run?.phase, game, song, setRun, suspended]);
   useEffect(() => {
+    if (suspended) return undefined;
     const save = () => saveDrumRun(latest.current);
     const timer = setInterval(save, 500);
     window.addEventListener('pagehide', save);
@@ -61,6 +62,6 @@ export function useDrumRun(game, song, initial) {
       window.removeEventListener('pagehide', save);
       save();
     };
-  }, []);
+  }, [suspended]);
   return [run, setRun, press];
 }

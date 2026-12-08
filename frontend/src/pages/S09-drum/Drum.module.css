@@ -22,10 +22,7 @@
   pointer-events: none;
 }
 .scene {
-  left: 50%;
-  width: var(--screen-width);
-  margin-left: calc(var(--screen-width) / -2);
-  height: var(--drum-scene-height);
+  height: 100%;
 }
 .scenery img {
   position: absolute;
@@ -131,15 +128,15 @@
   font-size: var(--font-body-size);
   white-space: nowrap;
 }
-.songs .song[data-first='true'] {
+.songs .song[data-unlocked='true'] {
   background: var(--color-bg-surface);
   outline: var(--drum-song-border) solid var(--drum-gold);
   color: var(--color-text-primary);
 }
-.song[data-first='true'] small {
+.song[data-unlocked='true'] small {
   color: var(--color-text-tertiary);
 }
-.song[data-first='true'] b {
+.song[data-unlocked='true'] b {
   color: var(--color-text-brand);
 }
 .songs .song:disabled {
@@ -183,8 +180,9 @@
 .kit {
   position: absolute;
   top: var(--drum-kit-top);
-  left: 0;
-  width: 100%;
+  left: 50%;
+  margin-left: calc(var(--screen-width) / -2);
+  width: var(--screen-width);
   height: var(--drum-kit-height);
 }
 .hihat {
@@ -276,7 +274,7 @@
 .lanes {
   position: absolute;
   top: var(--drum-lane-top);
-  left: var(--drum-lanes-left);
+  left: calc(50% - var(--drum-lanes-width) / 2);
   width: var(--drum-lanes-width);
   height: var(--drum-lane-height);
 }
@@ -331,7 +329,7 @@
 .footTargets {
   position: absolute;
   top: var(--drum-zone-page-top);
-  left: var(--drum-lanes-left);
+  left: calc(50% - var(--drum-lanes-width) / 2);
   width: var(--drum-lanes-width);
   display: flex;
   gap: var(--spacing-md);
@@ -345,7 +343,7 @@
   position: fixed;
   bottom: calc(var(--bottom-nav-height) + var(--spacing-lg));
   left: 50%;
-  width: calc(var(--screen-width) - var(--spacing-lg) * 2);
+  width: calc(min(100%, var(--screen-max-width)) - var(--spacing-lg) * 2);
   transform: translateX(-50%);
   height: var(--prep-guide-height);
   min-height: 0;
@@ -353,7 +351,7 @@
   flex-direction: row;
   align-items: center;
   gap: var(--spacing-xl);
-  padding: var(--spacing-xl);
+  padding: var(--spacing-lg) var(--spacing-xl);
   border: var(--game-card-border) solid var(--color-border-default);
   color: var(--color-text-primary);
 }
@@ -375,7 +373,7 @@
 .tempoBanner {
   position: absolute;
   top: var(--drum-tempo-top);
-  left: var(--drum-tempo-left);
+  left: calc(50% - var(--drum-tempo-width) / 2);
   width: var(--drum-tempo-width);
   min-height: var(--drum-tempo-height);
   display: grid;
@@ -391,7 +389,7 @@
 .confetti {
   position: absolute;
   top: var(--spacing-2xl);
-  left: var(--drum-confetti-left);
+  left: calc(50% - var(--screen-width) / 2 + var(--drum-confetti-left));
 }
 .resultMascot {
   top: var(--drum-result-mascot-top);
@@ -472,7 +470,7 @@
   position: fixed;
   bottom: calc(var(--bottom-nav-height) + var(--spacing-lg));
   left: 50%;
-  width: calc(var(--screen-width) - var(--spacing-lg) * 2);
+  width: calc(min(100%, var(--screen-max-width)) - var(--spacing-xl) * 2);
   transform: translateX(-50%);
   display: flex;
   gap: var(--spacing-sm);
@@ -481,10 +479,57 @@
 .resultActions button {
   flex: 1 1 0;
   min-width: 0;
-  height: var(--drum-control-height);
+  height: var(--button-height-lg);
   font-size: var(--font-body-size);
 }
 .resultActions button:first-child {
   color: var(--color-text-on-dark);
   background: var(--drum-glass);
+}
+
+.songHeading,
+.songMascot,
+.countdownMascot,
+.playMascot,
+.resultMascot {
+  animation: drumFadeIn 300ms ease-out both;
+}
+
+.songs,
+.guide,
+.resultCard,
+.encore,
+.unlocked,
+.resultActions,
+.tempoBanner {
+  animation: drumRiseIn 400ms ease-out both;
+}
+
+@keyframes drumFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drumRiseIn {
+  from {
+    opacity: 0;
+    translate: 0 var(--spacing-md);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none; }
+}
+.resumeActions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.resumeActions > * {
+  flex: 1;
+  min-width: 0;
 }
