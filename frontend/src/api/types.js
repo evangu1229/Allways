@@ -104,6 +104,21 @@
  */
 
 /**
+ * S-01 기기 화면의 Figma 시연 데이터
+ * @typedef {Object} DeviceOverview
+ * @property {'dashboard'|'onboarding'|'disconnected'} kind 화면 구성
+ * @property {string} [title] 화면 안내 문구
+ * @property {'both'|'both-off'} [indicator] 상단 인솔 아이콘 상태
+ * @property {{batteryPercent:number|null,batteryTone:string,status:string,received:string}} [left] 왼발 깔창
+ * @property {{batteryPercent:number|null,batteryTone:string,status:string,received:string}} [right] 오른발 깔창
+ * @property {string} [sensorSummary] 센서 상태 요약
+ * @property {{left:string[],right:string[]}} [sensorDetails] 발별 앞발 안쪽·앞발 바깥쪽·뒤꿈치 상태
+ * @property {string} [lastReceivedAt] 마지막 수신 시각
+ * @property {string} [leftConnection] 연결 전 화면의 왼발 상태
+ * @property {string} [rightConnection] 연결 전 화면의 오른발 상태
+ */
+
+/**
  * 하단 탭 배지
  * @typedef {Object} NavBadges
  * @property {number} change 변화 탭 숫자 배지 (0이면 숨김)
@@ -142,6 +157,140 @@
  * @property {number} stepsPerMinute 분당 걸음. 예: 104
  * @property {string} contactBalanceText 좌우 디디는 시간 한마디 (예: '비슷해요')
  * @property {string} stepIntervalText 발걸음 간격 한마디 (예: '고르게 이어져요')
+ */
+
+/**
+ * 센서 보정 단계 요약 한 줄 (S-02 "보정 단계" 카드)
+ * @typedef {Object} CalibrationOverviewRow
+ * @property {string} title 단계 이름. 예: "1. 양발을 차례로 들기"
+ * @property {string} detail 걸리는 시간이나 동작. 예: "각 3초"
+ */
+
+/**
+ * 센서 보정 결과 (S-02-ST01 "보정값 저장" 카드)
+ * @typedef {Object} CalibrationResult
+ * @property {string} checkedAreas 확인한 부위. 예: "앞발·뒤꿈치·바깥쪽"
+ * @property {string} statusLabel 확인 결과. 예: "확인 완료"
+ */
+
+/**
+ * 센서 보정 동작 한 단계 (S-02-STEP01~06)
+ * @typedef {Object} CalibrationStep
+ * @property {'lift-left' | 'lift-right' | 'stand' | 'tiptoe' | 'heel' | 'outer-edge'} id 단계 이름 (화면 주소의 ?state= 값과 같음)
+ * @property {string} title 단계 제목. 예: "왼발 들기"
+ * @property {string} instruction 동작 안내. 예: "왼발을 살짝 들어 주세요."
+ * @property {number} holdSec 자세를 유지하는 시간 (초). 예: 3
+ * @property {string} nextLabel 다음 단계 버튼 글자. 예: "다음: 오른발 들기"
+ */
+
+/**
+ * S-04 변화: 지표 한 줄의 비교 상태
+ * @typedef {'collecting' | 'similar' | 'changed'} ChangeMetricStatus
+ * collecting: 모으는 중 / similar: 비슷해요 / changed: 달라졌어요
+ */
+
+/**
+ * S-04 변화: 지표 한 줄
+ * @typedef {Object} ChangeMetric
+ * @property {'contact-time' | 'rhythm' | 'cadence' | 'first-contact'} id 두 발을 디딘 시간 / 걸음의 리듬 / 분당 걸음 수 / 먼저 닿는 곳
+ * @property {string} title 화면에 보이는 이름. 예: "두 발을 디딘 시간"
+ * @property {ChangeMetricStatus} status
+ */
+
+/**
+ * S-04a 변화 안내: 달라진 지표 하나 (어제와 오늘 막대 두 개)
+ * @typedef {Object} ChangeItem
+ * @property {ChangeMetric['id']} id
+ * @property {string} summary 한 문장. 예: "어제보다 천천히 걷고 있어요."
+ * @property {string} detail 지표 이름. 예: "분당 걸음 수"
+ * @property {number} barMax 막대를 가득 채우는 값. 예: 144
+ * @property {{ value: number, label: string }} before 비교하는 날. 예: { value: 108, label: "108걸음" }
+ * @property {{ value: number, label: string }} after 오늘
+ */
+
+/**
+ * S-04 변화 화면 데이터
+ * @typedef {Object} ChangeOverview
+ * @property {'collecting' | 'changed' | 'similar'} kind 화면 구성. collecting: 걸음 모으는 중 (S-04e-2) / changed: 달라진 점이 있음 (S-04a) / similar: 비슷해요 (S-04e-1)
+ * @property {string} compareDay 비교하는 날을 부르는 말. 예: "어제"
+ * @property {string} compareDate 비교하는 날짜. 예: "12월 3일(목)"
+ * @property {AnalysisProgress} [progress] 오늘 모은 걸음 (collecting)
+ * @property {ChangeItem[]} [changes] 달라진 지표 (changed)
+ * @property {ChangeMetric[]} metrics 지표별 상태. changed에서는 비슷한 지표만
+ * @property {string} [nextStep] 다음 걸음 제안 (changed). 예: "오늘은 평소 걷는 길로 천천히 걸어 보세요."
+ */
+
+/**
+ * S-04b 비교할 날 없음: 비교할 수 있는 이전 날이 하나도 없을 때
+ * @typedef {Object} ChangeEmpty
+ * @property {'empty'} kind
+ * @property {number} requiredSteps 비교할 수 있는 날이 되는 한 발 걸음 수. 예: 40 ("좌우 각 40걸음 넘게")
+ */
+
+/**
+ * S-04c 세부 분석에서 견주는 날 하나
+ * @typedef {Object} DetailDayName
+ * @property {string} date YYYY-MM-DD
+ * @property {string} title 위쪽 날짜 칸. 예: "11월 30일(월)", "오늘 · 12월 4일"
+ * @property {string} name 카드 안에서 부르는 말. 예: "11월 30일", "오늘"
+ * @property {string} short 좁은 칸에 쓰는 말. 예: "11. 30", "오늘"
+ */
+
+/**
+ * S-04c 세부 분석 화면 데이터. before = 이전 날, after = 이후 날(오늘)
+ * @typedef {Object} ChangeDetail
+ * @property {'detail'} kind
+ * @property {DetailDayName} before
+ * @property {DetailDayName} after
+ * @property {string} headline 한 문장. 예: "11월 30일과 두 발을 디딘 시간이 달라졌어요."
+ * @property {{ status: ChangeMetricStatus, description: string, before: {leftSec:number,rightSec:number,asymmetryPercent:number}, after: {leftSec:number,rightSec:number,asymmetryPercent:number} }} contactTime 두 발을 디딘 시간
+ * @property {{ status: ChangeMetricStatus, description: string, before: {averageSec:number,variationPercent:number}, after: {averageSec:number,variationPercent:number} }} rhythm 걸음의 리듬 (걸음 간격 평균·변동)
+ * @property {{ status: ChangeMetricStatus, before: {heelPercent:number}, after: {heelPercent:number} }} firstContact 먼저 닿는 곳 (뒤꿈치 비율 %, 나머지는 그 외)
+ * @property {{ status: ChangeMetricStatus, before: {stepsPerMinute:number}, after: {stepsPerMinute:number} }} cadence 분당 걸음 수
+ * @property {{ before: {steps:number,walkMinutes:number}, after: {steps:number,walkMinutes:number} }} amount 걸은 양
+ */
+
+/**
+ * S-04d 비교할 날 하나
+ * @typedef {Object} CompareDay
+ * @property {string} date YYYY-MM-DD
+ * @property {string} label 화면에 보이는 이름. 예: "어제 · 12월 3일(목)"
+ * @property {boolean} comparable 비교할 수 있는지. false면 "걸음이 모자라 비교할 수 없어요"
+ * @property {number | null} steps 걸음 수 (comparable일 때)
+ * @property {number | null} walkMinutes 걸은 시간 (분, comparable일 때)
+ */
+
+/**
+ * S-04d 비교할 날 선택 시트의 날짜 목록
+ * @typedef {Object} CompareDayList
+ * @property {string} monthLabel 목록 위 달 표시. 예: "12월"
+ * @property {string} selectedDate 지금 비교하는 날 (YYYY-MM-DD)
+ * @property {CompareDay[]} days 최근 날부터
+ */
+
+/**
+ * S-10a 가족에게 나눌 내용 (켜면 가족 화면에 보임)
+ * @typedef {Object} FamilyShareSettings
+ * @property {boolean} shareSteps 이번 주 걸음 수 합계
+ * @property {boolean} shareWalkDays 한 주에 걸은 날 수
+ * @property {boolean} shareDifferentDays 평소와 달랐던 날 수 (문장은 보내지 않음)
+ */
+
+/**
+ * 가족에게 보이는 한 주 요약
+ * @typedef {Object} FamilyWeek
+ * @property {number} weeklySteps 이번 주 걸음 수 합계
+ * @property {number} walkDays 걸은 날 수
+ * @property {number} differentDays 평소와 달랐던 날 수
+ * @property {string} weekLabel 한 주의 기간. 예: "11월 30일 ~ 12월 6일"
+ * @property {boolean[]} walkedByDay 월~일 순서로 그날 걸었는지 (길이 7)
+ */
+
+/**
+ * S-10 가족 화면 데이터
+ * @typedef {Object} FamilyShare
+ * @property {FamilyShareSettings} settings 나눌 내용 설정
+ * @property {FamilyWeek} week 가족에게 보이는 한 주 요약
  */
 
 export {};

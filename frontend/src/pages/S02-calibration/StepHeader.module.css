@@ -1,0 +1,57 @@
+/* 제목 줄 + 단계 막대 + 안내: 사이 8 */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* 제목 왼쪽, "1 / 6" 오른쪽 아래 맞춤 (Figma 320×36) */
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+/* Figma 24 SemiBold */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+/* Figma 14 Medium */
+.count {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-caption-line);
+  color: var(--color-text-secondary);
+}
+
+/* 6칸: 칸 사이 6, 높이 6 */
+.segments {
+  display: flex;
+  gap: calc(var(--spacing-xs) + var(--spacing-2xs));
+}
+
+.segment {
+  flex: 1 1 0;
+  height: calc(var(--spacing-xs) + var(--spacing-2xs));
+  border-radius: var(--radius-pill);
+}
+
+.done {
+  background: var(--color-status-good);
+}
+
+.current {
+  background: var(--gradient-step-current);
+}
+
+.pending {
+  background: var(--color-step-pending);
+}

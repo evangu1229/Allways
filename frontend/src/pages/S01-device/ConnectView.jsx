@@ -11,7 +11,7 @@ import Ieumi from '../../components/Ieumi.jsx';
 import IeumiSwitch from '../../components/IeumiSwitch.jsx';
 import styles from './ConnectView.module.css';
 
-// 연결 전 (state=connect, Figma 프로토타입 "S-01c")
+// 연결 전 (state=S-01c-1, Figma 프로토타입 "S-01c")
 // 이음이 모션은 지금 동작을 끝까지 마치고(선 자세) 다음 모션으로 넘어갑니다 (IeumiSwitch).
 // 1) 시작: 인사하는 이음이 + "연결을 시작할게요" (2초가 지나고 인사 한 번을 마치면 찾기로)
 // 2) 찾기: 로딩 중 이음이 + Figma 안내 문구, 왼발 → 오른발 깔창 줄이 차례로 나타남

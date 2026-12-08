@@ -45,7 +45,7 @@ function StartView() {
     return () => clearTimeout(timer);
   }, []);
 
-  const stop = () => navigate(`${ROUTES.DEVICE}?state=connect`);
+  const stop = () => navigate(`${ROUTES.DEVICE}?state=S-01c-1`);
 
   return (
     <main className={styles.screen}>

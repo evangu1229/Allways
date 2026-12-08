@@ -279,4 +279,8 @@
   --color-timer-ring-start: #c3ded1; /* 남은 시간 원 (그라데이션 시작) */
   --color-timer-ring-mid: #93bdaa;
   --color-timer-ring-end: #729b88;
+
+  /* ── 센서 보정 단계 막대 (Figma "Calibration / Segment · 1 of 6", S-02) ── */
+  --color-step-pending: #dfe7e2;    /* 아직 안 한 단계 */
+  --gradient-step-current: linear-gradient(173deg, #c3ded1 0%, #93bdaa 39%, #729b88 71%); /* 지금 단계 */
 }

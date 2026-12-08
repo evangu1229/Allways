@@ -1,0 +1,214 @@
+/* Figma S-10a: 내용 영역 좌우 20, 위 12, 카드 사이 16 */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-2xl);
+}
+
+/* 설정 줄 3개를 한 카드에 담습니다. 줄 사이에는 안쪽 20만큼 들인 구분선이 있습니다. */
+.shareCard {
+  gap: 0;
+  padding: var(--spacing-xs) 0;
+}
+
+.divider {
+  height: 1px;
+  margin: 0 var(--spacing-xl);
+  background: var(--color-border-default);
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.previewTitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+}
+
+.previewCard {
+  gap: var(--spacing-xs);
+}
+
+.previewLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.previewNumber {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-number-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 44px;
+}
+
+.previewLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-body-line);
+}
+
+/* 저장하기를 누른 뒤 버튼 위에 잠깐 보이는 안내 (Figma에 없는 추가 문구) */
+.savedNotice {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  text-align: center;
+}
+
+/* ---- S-10b 가족의 한 주 ---- */
+.weekContent {
+  gap: var(--spacing-lg);
+}
+
+/* "목업 화면입니다" 배지 (Figma: brandsoft 바탕, 모서리 12, 안쪽 4/8) */
+.mockBadge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-brand-subtle);
+  color: var(--color-text-brand);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+  white-space: nowrap;
+}
+
+.weekLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+.weekCard {
+  gap: var(--spacing-xs);
+}
+
+.weekCardLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--font-body-line);
+}
+
+.daysCard {
+  gap: var(--spacing-md);
+}
+
+.daysHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.daysCount {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-subtitle-line);
+}
+
+.days {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+}
+
+.dayDot {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-disabled);
+}
+
+.dayDot.walked {
+  background: var(--color-status-good);
+}
+
+.dayName {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-caption-weight);
+  line-height: var(--font-caption-line);
+}
+
+.differentCard {
+  gap: var(--spacing-sm);
+}
+
+.differentTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-line);
+}
+
+.differentNote {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+.footerNote {
+  margin: auto 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+  text-align: center;
+}
+
+/* S-10a 미리보기 카드: 누르면 S-10b로 이동. 오른쪽 위에 화살표(›) */
+.previewLink {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+
+.previewLink:active {
+  background: var(--color-bg-subtle);
+}
+
+.chevron {
+  position: absolute;
+  top: var(--spacing-lg);
+  right: var(--spacing-lg);
+  width: 16px;
+  height: 16px;
+  color: var(--color-text-tertiary);
+}
+
+.chevron path {
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8px;
+}

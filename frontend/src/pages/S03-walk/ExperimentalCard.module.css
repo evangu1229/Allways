@@ -48,9 +48,10 @@
   color: var(--color-text-secondary);
 }
 
-/* 펼친 상태: › 를 위로 돌림 */
+/* 펼친 상태: › 를 위로 돌림. 오른쪽 여백 4는 Figma 화살표 자리(카드 오른쪽에서 23.5)에 맞추려는 것 */
 .chevron {
   display: inline-block;
+  margin-right: var(--spacing-xs);
   transform: rotate(-90deg);
   font-size: var(--font-title-size);
   font-weight: var(--font-weight-semibold);
