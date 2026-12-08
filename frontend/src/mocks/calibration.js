@@ -43,4 +43,12 @@ export const calibrationSteps = [
     holdSec: 3,
     nextLabel: '다음: 뒤꿈치로 서기',
   },
+  // Figma "S-02-STEP05 · 뒤꿈치 확인" (버튼 띄어쓰기는 다른 단계와 맞춤: "다음:발" → "다음: 발")
+  {
+    id: 'heel',
+    title: '뒤꿈치',
+    instruction: '뒤꿈치로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 발 바깥쪽으로 서기',
+  },
 ];
