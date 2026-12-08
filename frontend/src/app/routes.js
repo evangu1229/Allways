@@ -23,5 +23,7 @@ export const ROUTES_WITH_BOTTOM_NAV = Object.freeze([
   ROUTES.SUMMARY,
   ROUTES.CHANGE,
   ROUTES.GAME,
+  // 낚시: Figma S-09-F 프레임에 모두 하단 탭이 있어 추가 (2026-12-08 결정, F5 표와 다름 — 팀장 확인 요청)
+  ROUTES.GAME_FISHING,
   ROUTES.DEVICE,
 ]);

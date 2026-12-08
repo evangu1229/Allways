@@ -5,13 +5,13 @@ import HeroGradient from '../../components/HeroGradient.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
 import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import resultGlow from '../../assets/fishing/result-glow.svg';
-import { FISH_ART } from './fishArt.js';
+import { largeFishArt } from './fishArt.js';
 import styles from './Result.module.css';
 
 // FS-11 결과 · Figma "S-09F-10 낚시 · 결과"
 // catches: [{ fish, isNew }] 오늘 잡은 물고기 (잡은 순서)
 // onAgain: "한 번 더 하기" / onCollection: "도감 보기"
-// 이름 강조: 전설은 금색 "이름!", 처음 잡은 물고기는 초록 굵게, 또 잡은 물고기는 보통 글자
+// 이름 강조(등급): 전설은 금색 "이름!", 드묾은 초록 굵게, 일반은 보통 글자 (Figma S-09F-10)
 function Result({ catches, onAgain, onCollection }) {
   return (
     <HeroGradient variant="morning-light">
@@ -29,16 +29,18 @@ function Result({ catches, onAgain, onCollection }) {
             오늘 잡은 물고기 {catches.length}마리
           </h3>
           <ul className={styles.list}>
-            {catches.map(({ fish, isNew }, index) => {
+            {catches.map(({ fish }, index) => {
               const legendary = fish.rarity === 'legendary';
+              // 이름 색은 등급으로: 전설 금색·드묾 초록 (Figma S-09F-10)
               let nameClass = styles.name;
               if (legendary) nameClass = `${styles.name} ${styles.legend}`;
-              else if (isNew) nameClass = `${styles.name} ${styles.new}`;
+              else if (fish.rarity === 'uncommon')
+                nameClass = `${styles.name} ${styles.uncommon}`;
               return (
                 <li key={`${fish.id}-${index}`} className={styles.item}>
                   <img
                     className={styles.fish}
-                    src={FISH_ART[fish.key].color}
+                    src={largeFishArt(fish.key)}
                     alt=""
                   />
                   <span className={nameClass}>

@@ -5,10 +5,11 @@ import rodReel from '../../assets/fishing/rod-reel.svg';
 import castArc from '../../assets/fishing/cast-arc.svg';
 import horseMackerel from '../../assets/fishing/fish-horse-mackerel.svg';
 import mackerel from '../../assets/fishing/fish-mackerel.svg';
+import rockfish from '../../assets/fishing/fish-rockfish.svg';
+import shadowFish from '../../assets/fishing/fish-tuna-silhouette.svg';
 import FootGuide from './FootGuide.jsx';
 import SeaScene from './SeaScene.jsx';
 import TodaySea from './TodaySea.jsx';
-import { FISH_ART } from './fishArt.js';
 import { useFootPartHold } from './useFootPartHold.js';
 import styles from './SeaGame.module.css';
 
@@ -61,9 +62,9 @@ const formatSeconds = (ms) => `${(ms / 1000).toFixed(1).replace(/\.0$/, '')}초`
 // 단계(phase)가 바뀌어도 이 컴포넌트는 그대로 남아 있어서, 배경·배·이음이·낚싯대·물고기·발 안내 카드가
 // 새로 그려지지 않고 이어집니다. 바뀌는 부분은 서서히 바뀝니다.
 // phase: 'today-sea' | 'cast' | 'waiting' | 'bite' | 'reel'
-// game: getFishingGame() 값 / foundFishIds: 지금 도감 / target: 이번에 걸릴 물고기
+// game: getFishingGame() 값 / foundFishIds: 지금 도감
 // onPhaseDone(phase): 한 단계를 마쳤을 때 (부모가 다음 단계로 넘김)
-function SeaGame({ phase, game, foundFishIds, target, onPhaseDone }) {
+function SeaGame({ phase, game, foundFishIds, onPhaseDone }) {
   const config = PHASES[phase];
   const [thrown, setThrown] = useState(false);
   const onDoneRef = useRef(onPhaseDone);
@@ -111,10 +112,6 @@ function SeaGame({ phase, game, foundFishIds, target, onPhaseDone }) {
   const rodThrowing = phase === 'cast' && thrown;
   const pull = rodReady ? progress : 0;
 
-  const art = target && FISH_ART[target.key];
-  // 고등어·전갱이처럼 회색 그림이 없는 물고기는 색 그림을 어둡게 칠해 그림자로 씀
-  const hasSilhouette = art && art.silhouette !== art.color;
-
   const waterClass = [
     styles.water,
     styles[`phase-${phase}`],
@@ -144,6 +141,8 @@ function SeaGame({ phase, game, foundFishIds, target, onPhaseDone }) {
         {/* 주변 물고기: 던지기부터 계속 같은 자리에서 헤엄침 */}
         <img className={styles.horseMackerel} src={horseMackerel} alt="" />
         <img className={styles.mackerel} src={mackerel} alt="" />
+        {/* 볼락: 기다리기에서만 지나감 (Figma S-09F-03) */}
+        <img className={styles.rockfish} src={rockfish} alt="" />
 
         {/* 낚싯대: 세 그림(기본·입질·끌어올리기)의 막대 위치가 같아서 겹쳐 두고 서서히 바꿈 */}
         <div className={styles.rod}>
@@ -178,18 +177,9 @@ function SeaGame({ phase, game, foundFishIds, target, onPhaseDone }) {
         <img className={styles.arc} src={castArc} alt="" />
         <span className={styles.splash} />
 
-        {/* 걸릴 물고기 그림자: 기다리기부터 나타나 단계마다 자리를 옮김 */}
-        {art && (
-          <img
-            className={
-              hasSilhouette
-                ? styles.shadow
-                : `${styles.shadow} ${styles.shadowTinted}`
-            }
-            src={hasSilhouette ? art.silhouette : art.color}
-            alt=""
-          />
-        )}
+        {/* 걸릴 물고기 그림자: 기다리기부터 나타나 단계마다 자리를 옮김.
+            무엇이 걸렸는지 모르게 항상 같은 반투명 그림자 (Figma S-09F-03~05) */}
+        <img className={styles.shadow} src={shadowFish} alt="" />
         <span className={styles.alert}>!</span>
       </div>
 
