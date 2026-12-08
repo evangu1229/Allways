@@ -109,6 +109,21 @@
  */
 
 /**
+ * S-01 기기 화면의 Figma 시연 데이터
+ * @typedef {Object} DeviceOverview
+ * @property {'dashboard'|'onboarding'|'disconnected'} kind 화면 구성
+ * @property {string} [title] 화면 안내 문구
+ * @property {'both'|'both-off'} [indicator] 상단 인솔 아이콘 상태
+ * @property {{batteryPercent:number|null,batteryTone:string,status:string,received:string}} [left] 왼발 깔창
+ * @property {{batteryPercent:number|null,batteryTone:string,status:string,received:string}} [right] 오른발 깔창
+ * @property {string} [sensorSummary] 센서 상태 요약
+ * @property {{left:string[],right:string[]}} [sensorDetails] 발별 앞발 안쪽·앞발 바깥쪽·뒤꿈치 상태
+ * @property {string} [lastReceivedAt] 마지막 수신 시각
+ * @property {string} [leftConnection] 연결 전 화면의 왼발 상태
+ * @property {string} [rightConnection] 연결 전 화면의 오른발 상태
+ */
+
+/**
  * 하단 탭 배지
  * @typedef {Object} NavBadges
  * @property {number} change 변화 탭 숫자 배지 (0이면 숨김)
