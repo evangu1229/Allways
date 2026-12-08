@@ -100,4 +100,11 @@
  * @property {number} change 변화 탭 숫자 배지 (0이면 숨김)
  */
 
+/**
+ * 센서 보정 단계 요약 한 줄 (S-02 "보정 단계" 카드)
+ * @typedef {Object} CalibrationOverviewRow
+ * @property {string} title 단계 이름. 예: "1. 양발을 차례로 들기"
+ * @property {string} detail 걸리는 시간이나 동작. 예: "각 3초"
+ */
+
 export {};

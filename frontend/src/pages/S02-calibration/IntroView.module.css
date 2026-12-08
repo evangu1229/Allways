@@ -1,0 +1,57 @@
+/* 이음이 자리 (Figma "Mascot placement · 03 · 인사하기" 320×160) */
+.character {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* "보정 단계" 카드: 연한 초록 바탕, 안쪽 여백 20, 줄 사이 12 */
+.steps {
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  list-style: none;
+  background: var(--color-status-good-subtle);
+}
+
+/* 한 줄 (Figma "Production / Record row"): 이름과 설명 사이 4 */
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Figma 18 SemiBold / 28 */
+.stepTitle {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-lg-line);
+  color: var(--color-text-primary);
+}
+
+/* Figma 17 Regular / 26 */
+.stepDetail {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}
+
+/* 불러오기 실패: 안내 한 줄 + 글자 버튼 (S-03과 같은 모양) */
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-sm);
+}
+
+.errorMessage {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-body-strong-weight);
+  line-height: var(--font-body-line);
+  color: var(--color-text-primary);
+}
+
+/* ghost 버튼 안쪽 여백(20)만큼 왼쪽으로 당겨 글자를 안내 문장과 맞춥니다. */
+.errorAction {
+  margin-left: calc(var(--spacing-xl) * -1);
+}
