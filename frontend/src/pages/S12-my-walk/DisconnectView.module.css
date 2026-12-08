@@ -1,0 +1,112 @@
+/* Figma 하이파이 "S-12-6 연결 끊김" (360×780): 항목 사이 12, 이음이·깔창 위아래는 Spacer가 나눠 가짐 */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-height: 100dvh;
+  padding: 0 var(--spacing-xl);
+  background: var(--color-bg-canvas);
+}
+
+.screen > :first-child {
+  align-self: stretch;
+}
+
+/* 제목 24 SemiBold, 가운데 */
+.title {
+  margin: 0;
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  text-align: center;
+  color: var(--color-text-primary);
+  word-break: keep-all;
+}
+
+/* 안내 17 Regular */
+.body {
+  margin: 0;
+  font-size: var(--font-body-size);
+  line-height: 26px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+.character {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+}
+
+/* 깔창 두 짝 (Figma 47×110, 사이 24) */
+.feet {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: var(--spacing-2xl);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.insoleBox {
+  position: relative;
+}
+
+.insole {
+  --insole-width: 47px;
+  --insole-height: 110px;
+  transition: opacity 0.8s ease;
+}
+
+/* 찾는 중인 발은 흐리게 (Figma 불투명도 45%) */
+.searching {
+  opacity: 0.45;
+}
+
+/* 다시 연결되면 흐린 그림 위로 선 자세 그림이 떠오름 */
+.overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+/* 발 이름 17 Regular, 찾는 중일 때만 SemiBold 진하게 */
+.footLabel {
+  font-size: var(--font-body-size);
+  line-height: 26px;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+.footLabelStrong {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+/* "다시 연결되면 ○○부터 이어서 해요" 17 SemiBold (Figma 안쪽 여백 16) */
+.resume {
+  margin: auto 0 0;
+  padding: var(--spacing-lg);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: 26px;
+  text-align: center;
+  color: var(--color-text-secondary);
+  word-break: keep-all;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .insole {
+    transition: none;
+  }
+}

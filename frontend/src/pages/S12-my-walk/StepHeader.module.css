@@ -52,8 +52,25 @@
   }
 }
 
+/* S-12-6 연결 끊김: 하던 단계까지 채워진 칸이 버건디에서 회색으로 (Figma "완료" 칸 색) */
+.paused {
+  background: var(--color-border-strong);
+  transform: none;
+  animation: pause 0.8s ease both;
+}
+
+@keyframes pause {
+  from {
+    background: var(--color-bg-brand);
+  }
+  to {
+    background: var(--color-border-strong);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .filling {
+  .filling,
+  .paused {
     animation: none;
   }
 }

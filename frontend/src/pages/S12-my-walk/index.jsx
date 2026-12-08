@@ -1,16 +1,38 @@
+import { useEffect } from 'react';
+import { useNavigate, useSearchParams } from 'react-router';
 import ScreenPlaceholder from '../../app/ScreenPlaceholder.jsx';
+import { ROUTES } from '../../app/routes.js';
 import { useScreenState } from '../../hooks/useScreenState.js';
+import DisconnectView from './DisconnectView.jsx';
 import DoneView from './DoneView.jsx';
 import LiftView from './LiftView.jsx';
+import { PAUSE_STEPS } from './pauseSteps.js';
 import PrepareView from './PrepareView.jsx';
 import StandView from './StandView.jsx';
 import StartView from './StartView.jsx';
 import WalkView from './WalkView.jsx';
 
+// 시연용: 단계 화면(S-12-1~4)에서 D 키를 누르면 연결이 끊긴 것으로 보고 S-12-6을 띄웁니다.
+// 실제 깔창 연결이 붙으면 이 자리에서 연결 상태를 받아 바꿉니다.
+function useDisconnectKey(state) {
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!PAUSE_STEPS[state]) return undefined;
+    const onKeyDown = (event) => {
+      if (event.repeat || event.code !== 'KeyD') return;
+      navigate(`${ROUTES.MY_WALK}?state=disconnected&from=${state}`);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [state, navigate]);
+}
+
 // S-12 내 걸음 만들기. 상태는 ?state= 로 바꿉니다 (README 참고).
 // 아직 만들지 않은 상태는 빈 페이지로 둡니다.
 function MyWalkPage() {
   const state = useScreenState();
+  const [searchParams] = useSearchParams();
+  useDisconnectKey(state);
 
   if (state === 'default') return <StartView />;
   if (state === 'prepare') return <PrepareView />;
@@ -22,6 +44,11 @@ function MyWalkPage() {
     return <StandView key={state} stand={state} />;
   if (state === 'walk') return <WalkView />;
   if (state === 'done') return <DoneView />;
+  // S-12-6 연결 끊김: from = 끊겼을 때 하던 단계 (예: ?state=disconnected&from=lift)
+  if (state === 'disconnected') {
+    const from = searchParams.get('from') ?? 'lift';
+    return <DisconnectView key={from} from={from} />;
+  }
   return <ScreenPlaceholder screenId="S-12" screenName="내 걸음 만들기" />;
 }
 
