@@ -74,6 +74,16 @@
   opacity: var(--button-pressed-opacity);
 }
 
+.neutral {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+.neutral:active:not(:disabled),
+.neutral[data-state='pressed'] {
+  background: var(--color-border-default);
+}
+
 /* ── 비활성: 글자만 있는 버튼은 바탕 없이 글자색만 흐리게 ── */
 .button:disabled {
   background: var(--color-bg-disabled);
