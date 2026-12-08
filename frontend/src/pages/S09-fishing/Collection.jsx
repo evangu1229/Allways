@@ -7,18 +7,15 @@ import styles from './Collection.module.css';
 
 // FS-09 바다 도감 · Figma "S-09F-09 낚시 · 바다 도감"
 // FS-10 모두 공개 · Figma "S-09F-09b 낚시 바다 도감 모두 공개" (allFound)
-// fish: 물고기 8종 / foundFishIds: 찾은 물고기 / onBack: 뒤로 가기
-function Collection({ fish, foundFishIds, allFound = false, onBack }) {
+// fish: 물고기 8종 / foundFishIds: 찾은 물고기
+// 나가는 길은 하단 탭 (Figma처럼 뒤로 가기 없음)
+function Collection({ fish, foundFishIds, allFound = false }) {
   const found = new Set(allFound ? fish.map((item) => item.id) : foundFishIds);
   const count = fish.filter((item) => found.has(item.id)).length;
 
   return (
     <HeroGradient variant="morning-light">
-      <AppBar
-        title="게임"
-        onBack={onBack}
-        right={<InsoleIndicator time="방금 전" />}
-      />
+      <AppBar title="게임" right={<InsoleIndicator time="방금 전" />} />
       <main className={styles.content}>
         <div className={styles.header}>
           <h2 className={styles.title}>바다 도감</h2>
@@ -43,7 +40,9 @@ function Collection({ fish, foundFishIds, allFound = false, onBack }) {
           {fish.map((item) => {
             const isFound = found.has(item.id);
             const art = FISH_ART[item.key];
-            const legendary = isFound && item.rarity === 'legendary';
+            // 전설 칸 금색 테두리는 모두 공개 화면에서만 (Figma S-09F-09b)
+            const legendary =
+              allFound && isFound && item.rarity === 'legendary';
             const cardClass = [
               styles.card,
               !isFound && styles.unknown,

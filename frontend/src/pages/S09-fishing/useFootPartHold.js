@@ -17,7 +17,10 @@ export const FOOT_PART_KEYS = Object.freeze({
 // duration: 다 채워야 하는 시간(ms). 생략하면 끝없이 (누르고 있는지만 봄)
 // onComplete: duration만큼 눌렀을 때 한 번 부름
 // 손을 떼면 시간이 멈추고, 다시 누르면 이어서 쌓입니다. (감점 없음, F10)
-// resetKey: 이 값이 바뀌면 쌓인 시간을 0으로 (단계가 바뀔 때). 누르고 있는 상태는 그대로 이어집니다.
+// resetKey: 이 값이 바뀌면 쌓인 시간을 0으로 (단계가 바뀔 때).
+//   같은 부위 키를 계속 누르고 있으면 다음 단계에서도 이어서 쌓입니다. (입질 → 끌어올리기)
+// 누름은 "지금 부위의 키"를 누르고 있을 때만 칩니다. 앞꿈치(W)를 누른 채 뒤꿈치 단계로 넘어가도
+// 뒤꿈치로 치지 않습니다. 화면 카드 누름은 부위가 바뀌면 풀리므로 다시 눌러야 합니다.
 // part가 null이면 입력을 받지 않습니다.
 export function useFootPartHold({
   part,
@@ -25,7 +28,9 @@ export function useFootPartHold({
   onComplete,
   resetKey,
 }) {
-  const [holding, setHolding] = useState(false);
+  // 지금 눌려 있는 발 키(event.code) 목록. 부위와 상관없이 모두 기억해 둡니다.
+  const [pressedCodes, setPressedCodes] = useState([]);
+  const [pointerHolding, setPointerHolding] = useState(false);
   const [elapsed, setElapsed] = useState(0);
   const onCompleteRef = useRef(onComplete);
 
@@ -33,28 +38,43 @@ export function useFootPartHold({
     onCompleteRef.current = onComplete;
   });
 
-  // 단계(resetKey)가 바뀌면 쌓인 시간을 0으로, 입력을 받지 않는 단계면 누름 해제 (그리는 중에 바로 반영)
+  // 단계(resetKey)가 바뀌면 쌓인 시간을 0으로 (그리는 중에 바로 반영)
   const [lastKey, setLastKey] = useState(resetKey);
   if (lastKey !== resetKey) {
     setLastKey(resetKey);
     setElapsed(0);
-    if (!part) setHolding(false);
   }
 
-  // 키보드
+  // 부위가 바뀌면 화면 카드 누름은 풀기 (다시 눌러야 새 부위로 침)
+  const [lastPart, setLastPart] = useState(part);
+  if (lastPart !== part) {
+    setLastPart(part);
+    setPointerHolding(false);
+  }
+
+  const partKeys = FOOT_PART_KEYS[part] ?? [];
+  const keyHolding = pressedCodes.some((code) => partKeys.includes(code));
+  const holding = Boolean(part) && (keyHolding || pointerHolding);
+
+  // 키보드: 발 키가 눌리고 떼지는 것을 모두 기록
   useEffect(() => {
-    const keys = FOOT_PART_KEYS[part];
-    if (!keys) return undefined;
-    const matches = (event) => keys.includes(event.code);
+    const footCodes = Object.values(FOOT_PART_KEYS).flat();
     const down = (event) => {
-      if (!matches(event)) return;
+      if (!footCodes.includes(event.code)) return;
       event.preventDefault();
-      setHolding(true);
+      setPressedCodes((prev) =>
+        prev.includes(event.code) ? prev : [...prev, event.code],
+      );
     };
     const up = (event) => {
-      if (matches(event)) setHolding(false);
+      if (!footCodes.includes(event.code)) return;
+      setPressedCodes((prev) => prev.filter((code) => code !== event.code));
     };
-    const release = () => setHolding(false);
+    // 창을 벗어나면 떼는 신호를 못 받으므로 모두 뗀 것으로
+    const release = () => {
+      setPressedCodes([]);
+      setPointerHolding(false);
+    };
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     window.addEventListener('blur', release);
@@ -63,7 +83,7 @@ export function useFootPartHold({
       window.removeEventListener('keyup', up);
       window.removeEventListener('blur', release);
     };
-  }, [part]);
+  }, []);
 
   // 누르고 있는 동안 시간 쌓기
   useEffect(() => {
@@ -90,11 +110,11 @@ export function useFootPartHold({
     onPointerDown: (event) => {
       if (!part) return;
       event.currentTarget.setPointerCapture?.(event.pointerId);
-      setHolding(true);
+      setPointerHolding(true);
     },
-    onPointerUp: () => setHolding(false),
-    onPointerCancel: () => setHolding(false),
-    onLostPointerCapture: () => setHolding(false),
+    onPointerUp: () => setPointerHolding(false),
+    onPointerCancel: () => setPointerHolding(false),
+    onLostPointerCapture: () => setPointerHolding(false),
     onContextMenu: (event) => event.preventDefault(),
   };
 

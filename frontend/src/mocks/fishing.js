@@ -74,14 +74,23 @@ const fish = [
 
 export const fishingMock = {
   fish,
-  // 게임을 시작할 때 이미 찾은 물고기 (고등어, 전갱이, 볼락 = 도감 3 / 8)
-  // Figma S-09-F-01은 볼락 대신 참돔이 공개되어 있지만, 그러면 S-09F-07에서 참돔을
-  // "새로운 친구"로 잡을 수 없어 볼락으로 바꿨다. (준비 노트 7장 결정)
-  foundFishIds: ['FISH-01', 'FISH-02', 'FISH-03'],
+  // 게임을 시작할 때 이미 찾은 물고기 (고등어, 전갱이, 참돔 = 도감 3 / 8, Figma S-09-F-01 그대로)
+  foundFishIds: ['FISH-01', 'FISH-02', 'FISH-04'],
   // 던질 때마다 잡히는 물고기 순서. 끝까지 가면 처음부터 다시 돈다.
-  // 1번째 고등어(또 만났어요 · 3 / 8) → 2번째 참돔(새로운 친구 · 4 / 8)
-  // → 3번째 황금 참치(새로운 친구 · 5 / 8) → 4번째 문어(새로운 친구 · 6 / 8)
+  // 1번째 고등어(또 만났어요 · 3 / 8) → 2번째 참돔(또 만났어요 · 3 / 8)
+  // → 3번째 황금 참치(새로운 친구 · 4 / 8) → 4번째 문어(새로운 친구 · 5 / 8)
+  // 세 마리를 잡으면 Figma 결과(S-09F-10)·도감(S-09F-09, 4 / 8)과 같아진다.
   catchOrder: ['FISH-01', 'FISH-04', 'FISH-08', 'FISH-07'],
+  // 주소(?state=)로 획득 화면에 바로 들어왔을 때 보여 줄 예시. Figma 프레임 값 그대로.
+  // dexCount: 잡은 뒤 도감 수 / isNew: "새로운 친구!"(true) · "또 만났어요"(false)
+  // S-09F-07(참돔 새로운 친구 · 4 / 8)은 S-09-F-01(참돔 이미 공개)과 숫자가 맞지 않아
+  // 실제로 한 판을 할 때는 나오지 않고, 이 예시로만 보인다. 희귀(문어)는 Figma 프레임이 없어 임의 값.
+  sampleCatches: {
+    common: { fishId: 'FISH-01', isNew: false, dexCount: 3 },
+    uncommon: { fishId: 'FISH-04', isNew: true, dexCount: 4 },
+    rare: { fishId: 'FISH-07', isNew: true, dexCount: 4 },
+    legendary: { fishId: 'FISH-08', isNew: true, dexCount: 4 },
+  },
   // 오른쪽 위 양동이 숫자 (Figma 값)
   bucketLabel: '999+',
   // 낚싯대를 던진 뒤 입질이 올 때까지 기다리는 시간(ms) [임의 결정]

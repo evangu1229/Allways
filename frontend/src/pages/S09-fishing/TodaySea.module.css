@@ -89,7 +89,7 @@
 .actions {
   position: absolute;
   right: var(--spacing-xl);
-  bottom: var(--spacing-2xl);
+  bottom: var(--spacing-lg); /* 하단 탭 위 16 (Figma) */
   left: var(--spacing-xl);
 }
 
