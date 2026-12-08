@@ -3,10 +3,10 @@
 
 /** @type {import('../api/types.js').CalibrationOverviewRow[]} */
 export const calibrationOverview = [
-  // Figma "S-02 · 센서 보정" › "보정 단계" 카드
-  { title: '1. 양발을 차례로 들기', detail: '각 3초' },
-  { title: '2. 두 발로 서기', detail: '3초' },
-  { title: '3. 센서 반응 확인', detail: '까치발 · 뒤꿈치 · 바깥쪽' },
+  // Figma "S-02 · 센서 보정" › "보정 단계" 카드. 번호는 화면이 동그라미로 붙입니다 (S-12 구성).
+  { title: '양발을 차례로 들기', detail: '각 3초' },
+  { title: '두 발로 서기', detail: '3초' },
+  { title: '센서 반응 확인', detail: '까치발 · 뒤꿈치 · 바깥쪽' },
 ];
 
 /** @type {import('../api/types.js').CalibrationResult} */
