@@ -109,6 +109,30 @@
  * @property {number} change 변화 탭 숫자 배지 (0이면 숨김)
  */
 
+/**
+ * 센서 보정 단계 요약 한 줄 (S-02 "보정 단계" 카드)
+ * @typedef {Object} CalibrationOverviewRow
+ * @property {string} title 단계 이름. 예: "1. 양발을 차례로 들기"
+ * @property {string} detail 걸리는 시간이나 동작. 예: "각 3초"
+ */
+
+/**
+ * 센서 보정 결과 (S-02-ST01 "보정값 저장" 카드)
+ * @typedef {Object} CalibrationResult
+ * @property {string} checkedAreas 확인한 부위. 예: "앞발·뒤꿈치·바깥쪽"
+ * @property {string} statusLabel 확인 결과. 예: "확인 완료"
+ */
+
+/**
+ * 센서 보정 동작 한 단계 (S-02-STEP01~06)
+ * @typedef {Object} CalibrationStep
+ * @property {'lift-left' | 'lift-right' | 'stand' | 'tiptoe' | 'heel' | 'outer-edge'} id 단계 이름 (화면 주소의 ?state= 값과 같음)
+ * @property {string} title 단계 제목. 예: "왼발 들기"
+ * @property {string} instruction 동작 안내. 예: "왼발을 살짝 들어 주세요."
+ * @property {number} holdSec 자세를 유지하는 시간 (초). 예: 3
+ * @property {string} nextLabel 다음 단계 버튼 글자. 예: "다음: 오른발 들기"
+ */
+
 export {};
 
 /**

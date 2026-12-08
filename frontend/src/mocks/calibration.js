@@ -1,0 +1,70 @@
+// S-02 센서 보정 화면의 가짜 데이터
+// 화면에서 직접 import하지 않습니다. api/calibration.js를 통해 읽습니다. (AGENTS.md F9)
+
+/** @type {import('../api/types.js').CalibrationOverviewRow[]} */
+export const calibrationOverview = [
+  // Figma "S-02 · 센서 보정" › "보정 단계" 카드
+  { title: '1. 양발을 차례로 들기', detail: '각 3초' },
+  { title: '2. 두 발로 서기', detail: '3초' },
+  { title: '3. 센서 반응 확인', detail: '까치발 · 뒤꿈치 · 바깥쪽' },
+];
+
+/** @type {import('../api/types.js').CalibrationResult} */
+export const calibrationResult = {
+  // Figma "S-02-ST01 · 보정 완료" › "완료" 카드
+  checkedAreas: '앞발·뒤꿈치·바깥쪽',
+  statusLabel: '확인 완료',
+};
+
+/** @type {import('../api/types.js').CalibrationStep[]} */
+export const calibrationSteps = [
+  // Figma "S-02-STEP01 · 왼발 들기"
+  {
+    id: 'lift-left',
+    title: '왼발 들기',
+    instruction: '왼발을 살짝 들어 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 오른발 들기',
+  },
+  // Figma "S-02-STEP02 · 오른발 들기"
+  {
+    id: 'lift-right',
+    title: '오른발 들기',
+    instruction: '오른발을 살짝 들어 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 두 발 서기',
+  },
+  // Figma "S-02-STEP03 · 두 발 서기"
+  {
+    id: 'stand',
+    title: '두 발 서기',
+    instruction: '두 발로 편하게 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 까치발로 서기',
+  },
+  // Figma "S-02-STEP04 · 까치발 확인"
+  {
+    id: 'tiptoe',
+    title: '까치발',
+    instruction: '까치발로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 뒤꿈치로 서기',
+  },
+  // Figma "S-02-STEP05 · 뒤꿈치 확인" (버튼 띄어쓰기는 다른 단계와 맞춤: "다음:발" → "다음: 발")
+  {
+    id: 'heel',
+    title: '뒤꿈치',
+    instruction: '뒤꿈치로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '다음: 발 바깥쪽으로 서기',
+  },
+  // Figma "S-02-STEP06 · 바깥쪽 확인". 마지막 단계라 버튼은 "보정 마치기" (팀장 결정,
+  // Figma 버튼 글자는 STEP05와 같은 "다음:발 바깥쪽으로 서기"로 잘못 들어가 있음)
+  {
+    id: 'outer-edge',
+    title: '바깥쪽',
+    instruction: '발 바깥쪽으로 서 주세요.',
+    holdSec: 3,
+    nextLabel: '보정 마치기',
+  },
+];

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { getFishingGame } from '../../api/fishing.js';
 import { ROUTES } from '../../app/routes.js';
 import BottomSheet from '../../components/BottomSheet.jsx';
@@ -57,10 +57,13 @@ const RARITY_BY_CATCH_STATE = Object.fromEntries(
 //   확인 → 떠났던 단계부터 이어서 / 그만하기 → 오늘의 바다(처음)부터
 function FishingPage() {
   const state = useScreenState();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const [game, setGame] = useState(null);
   const [run, setRun] = useState(null);
   const [lastRecord, setLastRecord] = useState(null);
+  // 도감을 연 화면 (도감의 뒤로 가기가 돌아갈 곳). 주소로 바로 들어오면 없음 → 오늘의 바다
+  const [collectionFrom, setCollectionFrom] = useState(null);
   // 이어 할 수 있는 저장된 판. 주소에 ?state=가 있으면(상태를 직접 볼 때) 묻지 않습니다.
   const [resumeOffer, setResumeOffer] = useState(() =>
     searchParams.has('state') ? null : loadFishingProgress(),
@@ -178,15 +181,23 @@ function FishingPage() {
       );
     }
 
+    const openCollection = (from) => {
+      setCollectionFrom(from);
+      goTo('collection');
+    };
+
     switch (state) {
       case 'collection':
       case 'collection-all': {
-        const shown = played ? run : sampleRun(game, SAMPLE_CATCH_COUNT);
+        // 게임 안에서 열었으면 지금 도감, 주소로 바로 들어왔으면 예시 판
+        const shown =
+          played || collectionFrom ? run : sampleRun(game, SAMPLE_CATCH_COUNT);
         return (
           <Collection
             fish={game.fish}
             foundFishIds={shown.foundFishIds}
             allFound={state === 'collection-all'}
+            onBack={() => goTo(collectionFrom ?? 'today-sea')}
           />
         );
       }
@@ -200,7 +211,7 @@ function FishingPage() {
           <Result
             catches={catches}
             onAgain={playAgain}
-            onCollection={() => goTo('collection')}
+            onCollection={() => openCollection('result')}
           />
         );
       }
@@ -213,6 +224,20 @@ function FishingPage() {
             phase={phase}
             game={game}
             foundFishIds={run.foundFishIds}
+            onStop={() => {
+              // 하던 판을 지우고 낚시 첫 화면(오늘의 바다)으로. 찾은 물고기(도감)는 그대로.
+              // 이미 첫 화면이면 게임 고르기(/game)로 나감
+              clearFishingProgress();
+              clearGameResumePath();
+              if (phase === 'today-sea') {
+                navigate(ROUTES.GAME);
+                return;
+              }
+              setRun({ foundFishIds: run.foundFishIds, catches: [] });
+              setLastRecord(null);
+              goTo('today-sea');
+            }}
+            onCollection={() => openCollection('today-sea')}
             onPhaseDone={(done) => {
               if (done === 'reel') handleCaught();
               else goTo(NEXT_SEA_PHASE[done]);

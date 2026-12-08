@@ -1,0 +1,75 @@
+/* S-02 여러 state가 같이 쓰는 틀 */
+
+/* 스크롤 내용 (Figma "Content · S-02"): 위 12 · 양옆 20 · 아래 24, 사이 16 */
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-md) var(--spacing-xl) var(--spacing-2xl);
+}
+
+.content p,
+.content h2 {
+  margin: 0;
+}
+
+/* 제목 + 설명: 사이 8 */
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Figma는 28 SemiBold / 36. 팀 결정으로 화면 제목 변수(24 / 32)를 씁니다. */
+.title {
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+  color: var(--color-text-primary);
+}
+
+/* Figma 18 Regular / 28 */
+.lead {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-body-lg-line);
+  color: var(--color-text-secondary);
+}
+
+/* 이음이 자리: 가운데 */
+.character {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 연한 초록 카드 ("보정 단계" · "보정값 저장"): 안쪽 여백 20, 줄 사이 12 */
+.softCard {
+  gap: var(--spacing-md);
+  padding: var(--spacing-xl);
+  list-style: none;
+  background: var(--color-status-good-subtle);
+}
+
+/* 한 줄 (Figma "Production / Record row"): 이름과 설명 사이 4 */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+/* Figma 18 SemiBold / 28 */
+.rowTitle {
+  font-size: var(--font-body-lg-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-body-lg-line);
+  color: var(--color-text-primary);
+}
+
+/* Figma 17 Regular / 26 */
+.rowDetail {
+  font-size: var(--font-body-size);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--font-body-line);
+  color: var(--color-text-secondary);
+}

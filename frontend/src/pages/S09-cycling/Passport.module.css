@@ -1,0 +1,220 @@
+/* CS-07 오늘의 자전거 여행 · 도장 수첩. 위치는 Figma 360×780 프레임 값(px)입니다. */
+
+.content {
+  position: relative;
+  padding: 28px var(--spacing-lg) 0;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: 36px;
+  text-align: center;
+}
+
+.card {
+  margin: var(--spacing-sm) 1px 0;
+  padding: 19px var(--spacing-xl) var(--spacing-md);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cardTitle,
+.count {
+  margin: 0;
+  font-size: var(--font-label-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-body-line);
+}
+
+.cardTitle {
+  color: var(--color-text-primary);
+}
+
+.count {
+  color: var(--color-text-brand);
+}
+
+/* ── 도장 세 칸 ── */
+.stamps {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px -6px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 88px;
+}
+
+.river {
+  --stamp-color: var(--color-game-stamp-river);
+}
+
+.blossom {
+  --stamp-color: var(--color-game-stamp-blossom);
+}
+
+.sea {
+  --stamp-color: var(--color-game-stamp-sea);
+}
+
+.stamp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  margin: 2px;
+  border: 4px solid var(--stamp-color);
+  border-radius: var(--radius-full);
+  color: var(--stamp-color);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-number-weight);
+  line-height: var(--font-subtitle-line);
+}
+
+.caption {
+  min-height: 21px;
+  color: var(--stamp-color);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-title-weight);
+  line-height: 21px;
+}
+
+/* 받은 도장: 차례로 쾅 찍힘 */
+.received .stamp {
+  animation: stamp-press 550ms cubic-bezier(0.3, 0, 0.4, 1) var(--delay) both;
+}
+
+.received .caption {
+  animation: fade-in 300ms ease-out calc(var(--delay) + 400ms) both;
+}
+
+/* 아직 못 받은 도장: 회색 점선, 도장을 다 찍은 뒤 나타남 */
+.empty {
+  --stamp-color: var(--color-text-tertiary);
+  animation: fade-in 400ms ease-out var(--delay) both;
+}
+
+.empty .stamp {
+  border-style: dashed;
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-14deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-2deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ── 아래 줄: 하나씩 ── */
+.stats {
+  margin: 17px 0 0;
+  padding-top: var(--spacing-md);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 36px;
+  animation: rise-in 400ms ease-out both;
+}
+
+.row dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line);
+}
+
+.row dd {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-body-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-body-line);
+}
+
+.row .number {
+  font-size: var(--font-subtitle-size);
+  line-height: 30px;
+}
+
+.better {
+  margin: 3px 0 0;
+  color: var(--color-status-good);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-title-weight);
+  line-height: 21px;
+  animation: rise-in 400ms ease-out both;
+}
+
+/* 위치·크기는 Passport.jsx가 화면 높이에 맞춰 계산 (카드 글자 아래 ~ 버튼 위 가운데) */
+.ieumi {
+  position: absolute;
+  pointer-events: none;
+  animation: rise-in 500ms ease-out both;
+}
+
+.action {
+  animation: rise-in 400ms ease-out both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .received .stamp,
+  .received .caption,
+  .empty,
+  .row,
+  .better,
+  .ieumi,
+  .action {
+    animation: none;
+  }
+}
