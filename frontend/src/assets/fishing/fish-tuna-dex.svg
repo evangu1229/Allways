@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="71.5" height="59.0294" viewBox="0 0 71.5 59.0294" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Fish_tuna">
+<path id="Vector" d="M69.9984 30.4196C52.4984 14.5529 17.4984 14.5529 8.39844 30.4196C17.4984 46.2863 52.4984 46.2863 69.9984 30.4196Z" fill="url(#paint0_linear_0_56)"/>
+<path id="Vector_2" d="M11.2 30.4196L0 18.5196L3.5 30.4196L0 42.3196L11.2 30.4196Z" fill="url(#paint1_linear_0_56)"/>
+<path id="Vector_3" d="M39.2016 19.4729L26.6016 11.3809L19.6016 20.4249L39.2016 19.4729Z" fill="url(#paint2_linear_0_56)"/>
+<path id="Vector_4" d="M69.9984 30.42C52.4984 46.2867 17.4984 46.2867 8.39844 30.42H69.9984Z" fill="#FFF1C6"/>
+<path id="Vector_5" d="M19 33.9884L22 39.9884L25 33.9884" fill="#C8901E"/>
+<path id="Vector_6" d="M23.1992 33.9884L26.1992 39.9884L29.1992 33.9884" fill="#C8901E"/>
+<path id="Vector_7" d="M27.3984 33.9884L30.3984 39.9884L33.3984 33.9884" fill="#C8901E"/>
+<path id="Vector_8" d="M31.6016 33.9884L34.6016 39.9884L37.6016 33.9884" fill="#C8901E"/>
+<path id="Vector_9" d="M35.8008 33.9884L38.8008 39.9884L41.8008 33.9884" fill="#C8901E"/>
+<path id="Vector_10" d="M40 33.9884L43 39.9884L46 33.9884" fill="#C8901E"/>
+<path id="Vector_11" d="M57.399 30.8957C58.9763 30.8957 60.255 29.617 60.255 28.0397C60.255 26.4623 58.9763 25.1837 57.399 25.1837C55.8216 25.1837 54.543 26.4623 54.543 28.0397C54.543 29.617 55.8216 30.8957 57.399 30.8957Z" fill="white"/>
+<path id="Vector_12" d="M58.8009 29.5863C59.6553 29.5863 60.3479 28.8936 60.3479 28.0393C60.3479 27.1849 59.6553 26.4923 58.8009 26.4923C57.9465 26.4923 57.2539 27.1849 57.2539 28.0393C57.2539 28.8936 57.9465 29.5863 58.8009 29.5863Z" fill="#1E1E1E"/>
+<path id="Vector_13" d="M48.9984 23.2794C46.1984 28.0394 46.1984 32.7994 48.9984 37.5594" stroke-width="1.5" stroke="black" stroke-opacity="0.2"/>
+<path id="Vector_14" d="M42 0C42 6 45 9 51 9C45 9 42 12 42 18C42 12 39 9 33 9C39 9 42 6 42 0Z" fill="white"/>
+<path id="Vector_15" d="M17.5 47.0294C17.5 51.0294 19.5 53.0294 23.5 53.0294C19.5 53.0294 17.5 55.0294 17.5 59.0294C17.5 55.0294 15.5 53.0294 11.5 53.0294C15.5 53.0294 17.5 51.0294 17.5 47.0294Z" fill="white"/>
+<path id="Vector_16" d="M66.5 39.6993C66.5 43.0326 68.1667 44.6993 71.5 44.6993C68.1667 44.6993 66.5 46.366 66.5 49.6993C66.5 46.366 64.8333 44.6993 61.5 44.6993C64.8333 44.6993 66.5 43.0326 66.5 39.6993Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_56" x1="8.39844" y1="18.5196" x2="8.39844" y2="42.3196" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6D776"/>
+<stop offset="1" stop-color="#C8901E"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_56" x1="0" y1="18.5196" x2="0" y2="42.3196" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6D776"/>
+<stop offset="1" stop-color="#C8901E"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_56" x1="19.6016" y1="11.3809" x2="19.6016" y2="20.4249" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F6D776"/>
+<stop offset="1" stop-color="#C8901E"/>
+</linearGradient>
+</defs>
+</svg>
