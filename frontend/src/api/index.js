@@ -14,3 +14,9 @@ export {
   getCalibrationSteps,
 } from './calibration.js';
 export { getNavBadges } from './nav.js';
+export {
+  getChangeDetail,
+  getChangeOverview,
+  getCompareDays,
+  getOlderCompareDays,
+} from './change.js';
