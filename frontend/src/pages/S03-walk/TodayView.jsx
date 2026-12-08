@@ -23,7 +23,7 @@ import { scrollBehavior } from './scroll.js';
 import styles from './WalkPage.module.css';
 
 // 기본 상태 (Figma "S-03 · 오늘의 걸음")와 실험 지표 펼침 (Figma "S-03a · 실험 지표 펼침")
-// "실험 지표 펼치기"를 누르면 ?state=experimental 로 바뀌고, 펼친 카드의 머리줄을 누르면 다시 접힙니다.
+// 접힌 "실험 지표" 카드를 누르면 ?state=experimental 로 바뀌고, 펼친 카드의 머리줄을 누르면 다시 접힙니다.
 // data: { today: WalkRecord, week: WeekDay[], device: DeviceStatus }
 // experimental: 실험 지표를 펼쳐 보여줄지
 function TodayView({ data, experimental = false }) {
