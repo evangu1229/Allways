@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   PLAY_ONCE_MOTIONS,
   POSTER_BY_MOTION,
@@ -21,10 +21,19 @@ const SUPPORTS_ALPHA_WEBM = canPlayAlphaWebm();
 
 // motion: 모션 이름 (IEUMI_MOTIONS 중 하나)
 // loop: 반복 재생 (기본 true, appear만 기본 false) / size: 가로·세로 크기 px (기본 140)
+// paused: true면 지금 장면에서 멈춤, false가 되면 이어서 재생 (기본 false. 예: 자전거를 멈췄을 때)
 // 자동 재생·소리 없음·인라인 재생. 영상이 안 되면 첫 프레임 그림이 멈춘 채로 보입니다.
-function Ieumi({ motion, loop, size = 140, className }) {
+function Ieumi({ motion, loop, size = 140, className, paused = false }) {
   const shouldLoop = loop ?? !PLAY_ONCE_MOTIONS.includes(motion);
   const [videoFailed, setVideoFailed] = useState(false);
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (paused) video.pause();
+    else if (video.paused) video.play().catch(() => {});
+  }, [paused, motion]);
   const src = VIDEO_BY_MOTION[motion];
   const poster = POSTER_BY_MOTION[motion];
   const box = { width: size, height: size };
@@ -51,6 +60,7 @@ function Ieumi({ motion, loop, size = 140, className }) {
   return (
     <video
       key={motion}
+      ref={videoRef}
       className={classes}
       style={box}
       src={src}
