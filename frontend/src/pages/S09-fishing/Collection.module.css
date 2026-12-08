@@ -1,0 +1,163 @@
+/* FS-09·FS-10 바다 도감. 크기는 Figma 360×780 프레임 값(px)입니다. */
+
+.content {
+  position: relative;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-2xl);
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-title-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-title-line);
+}
+
+.count {
+  color: var(--color-text-brand);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-subtitle-line);
+}
+
+.track {
+  height: var(--progress-height);
+  margin-top: var(--spacing-sm);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-brand);
+  transition: width 600ms ease-out;
+}
+
+/* 도감 카드 2열 × 4행 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px var(--spacing-sm);
+  margin: var(--spacing-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xs);
+  min-height: 118px;
+  padding: var(--spacing-sm);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  animation: pop-in 400ms ease-out both;
+}
+
+.card:nth-child(2) {
+  animation-delay: 40ms;
+}
+.card:nth-child(3) {
+  animation-delay: 80ms;
+}
+.card:nth-child(4) {
+  animation-delay: 120ms;
+}
+.card:nth-child(5) {
+  animation-delay: 160ms;
+}
+.card:nth-child(6) {
+  animation-delay: 200ms;
+}
+.card:nth-child(7) {
+  animation-delay: 240ms;
+}
+.card:nth-child(8) {
+  animation-delay: 280ms;
+}
+
+/* 그림 칸: 찾은 물고기는 하늘색, 못 찾은 물고기는 회색 */
+.picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+  border-radius: var(--radius-sm);
+  background: var(--color-game-found-subtle);
+}
+
+.picture img {
+  display: block;
+  max-height: 54px;
+  object-fit: contain;
+}
+
+.unknown .picture {
+  background: var(--color-bg-subtle);
+}
+
+/* 전설(찾은 뒤): 금색 테두리 + 연한 금색 그림 칸 */
+.legendary {
+  border: 2px solid var(--color-game-gold);
+}
+
+.legendary .picture {
+  background: var(--color-bg-warning-subtle);
+}
+
+.nameRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--spacing-xs);
+  padding: 0 var(--spacing-xs);
+}
+
+.name {
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line);
+}
+
+.unknown .name {
+  color: var(--color-text-tertiary);
+}
+
+.stars {
+  display: block;
+  height: 8px;
+}
+
+.description {
+  padding: 0 var(--spacing-xs);
+  color: var(--color-text-tertiary);
+  font-size: var(--font-overline-size);
+  line-height: var(--font-overline-line);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

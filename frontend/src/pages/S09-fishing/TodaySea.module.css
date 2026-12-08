@@ -1,0 +1,111 @@
+/* FS-01 오늘의 바다. 위치는 Figma 360×780 프레임 값(px)입니다. */
+
+/* 카드는 바다 위 280에서 시작 (Figma) */
+.content {
+  position: relative;
+  padding: 280px var(--spacing-lg) 0;
+}
+
+.card {
+  padding: 18px var(--spacing-xl) var(--spacing-2xl);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  animation: fade-in 400ms ease-out both;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-subtitle-line);
+}
+
+.description {
+  margin: var(--spacing-2xs) 0 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-body-weight);
+  line-height: var(--font-caption-line);
+}
+
+/* 도감 칸 4열 × 2행 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md) var(--spacing-sm);
+  margin: var(--spacing-sm) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* 찾은 물고기 칸 */
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 104px;
+  padding-top: var(--spacing-md);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-canvas);
+}
+
+/* 못 찾은 물고기 칸 */
+.unknown {
+  background: var(--color-bg-subtle);
+}
+
+.picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 50px;
+}
+
+.picture img {
+  display: block;
+  height: auto;
+}
+
+.name {
+  margin-top: var(--spacing-xs);
+  color: var(--color-text-primary);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-caption-line);
+}
+
+.unknown .name {
+  color: var(--color-text-tertiary);
+}
+
+.stars {
+  display: block;
+  height: 8px;
+  margin-top: var(--spacing-xs);
+}
+
+/* "낚싯대 던지기": 화면 아래 고정 (바다 위에 떠 있음) */
+.actions {
+  position: absolute;
+  right: var(--spacing-xl);
+  bottom: var(--spacing-2xl);
+  left: var(--spacing-xl);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    animation: none;
+  }
+}

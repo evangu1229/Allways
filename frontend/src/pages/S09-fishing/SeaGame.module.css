@@ -1,0 +1,487 @@
+/* FS-01 ~ FS-05 바다 화면. 그림 위치·크기는 Figma 360×780 프레임 값(px)입니다.
+   단계가 바뀌면 클래스만 바뀌고, 위치·투명도는 transition으로 서서히 옮겨 갑니다.
+   --pull: 던지기 전 앞꿈치를 누른 정도 0~1 / --progress: 끌어올린 정도 0~1 */
+
+.water {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* 배와 함께 장면을 좌우로 뒤집음 (SeaScene.module.css .mirror 참고) */
+  scale: -1 1;
+}
+
+.water img {
+  position: absolute;
+  display: block;
+  height: auto;
+}
+
+/* ── 주변 물고기: 던지기부터 나타나 계속 같은 자리에서 헤엄침 ── */
+.horseMackerel,
+.mackerel {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.playing .horseMackerel,
+.playing .mackerel {
+  opacity: 1;
+}
+
+.horseMackerel {
+  top: 404px;
+  left: 60px;
+  width: 60px;
+  animation: swim-right 6s ease-in-out infinite alternate;
+}
+
+/* 고등어는 왼쪽을 보고 헤엄침 (Figma 좌우 반전) */
+.mackerel {
+  top: 583px;
+  left: 215px;
+  width: 70px;
+  scale: -1 1;
+  animation: swim-left 7s ease-in-out infinite alternate;
+}
+
+/* ── 낚싯대 ──
+   그림 세 장(기본·입질·끌어올리기)을 겹침. 손잡이(왼쪽 아래 끝)를 축으로 돌립니다. */
+.rod {
+  position: absolute;
+  top: 126px;
+  left: 112px;
+  width: 184px;
+  height: 380px;
+  transform-origin: 1.07% 18.7%;
+  opacity: 0;
+  transition:
+    opacity 500ms ease,
+    rotate 150ms linear;
+}
+
+.playing .rod {
+  opacity: 1;
+}
+
+.water .rodLayer {
+  top: 0;
+  left: 0;
+  width: 100%;
+  transition: opacity 400ms ease;
+}
+
+/* 기본 그림은 폭이 조금 좁음 (161 / 186.75) */
+.water .rodBase {
+  width: 86.2%;
+}
+
+.water .off {
+  opacity: 0;
+}
+
+/* 던지기 준비: 막대만 보이게 자르고, 누르는 만큼 뒤로 더 기울임 */
+.rodReady .rod {
+  rotate: calc(-30deg - 25deg * var(--pull, 0));
+}
+
+.rodReady .rodBase {
+  clip-path: inset(0 53% 80% 0);
+}
+
+/* 다 누르면: 앞으로 휘두르고 → 줄과 찌가 궤적을 따라 펼쳐짐 */
+.rodThrowing .rod {
+  animation: rod-swing 420ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.rodThrowing .rodBase {
+  animation: line-reveal 600ms ease-out 300ms both;
+}
+
+/* 기다리기: 찌가 둥실, 앞꿈치를 누르면 살랑살랑 감김 */
+.phase-waiting .rod {
+  animation: bobber-float 2.4s ease-in-out infinite;
+}
+
+.phase-waiting.holding .rod {
+  animation: reel-in 0.5s ease-in-out infinite;
+}
+
+/* 입질: 찌가 위아래로 요동 */
+.phase-bite .rod {
+  animation: bobber-tug 0.35s ease-in-out infinite;
+}
+
+/* 끌어올리기: 누르고 있는 동안 낚싯대가 떨림 */
+.phase-reel.holding .rod {
+  animation: rod-strain 0.18s linear infinite;
+}
+
+/* 던지는 궤적과 물결: 던진 순간에만 */
+.arc {
+  top: 122px;
+  left: 190px;
+  width: 82px;
+  opacity: 0;
+}
+
+.rodThrowing .arc {
+  animation: arc-draw 1100ms ease-out 250ms both;
+}
+
+.splash {
+  position: absolute;
+  top: 252px;
+  left: 248px;
+  width: 32px;
+  height: 14px;
+  border: 2px solid var(--color-bg-surface);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.rodThrowing .splash {
+  animation: splash 600ms ease-out 850ms both;
+}
+
+/* ── 걸릴 물고기 그림자: 기다리기부터 나타나 단계마다 자리를 서서히 옮김 ── */
+.shadow {
+  top: 420px;
+  left: 300px;
+  width: 80px;
+  scale: -1 1;
+  opacity: 0;
+  transition:
+    top 800ms ease-in-out,
+    left 800ms ease-in-out,
+    width 800ms ease-in-out,
+    opacity 800ms ease;
+}
+
+/* 회색 그림이 없는 물고기: 색 그림을 어둡게 칠함 */
+.shadowTinted {
+  filter: brightness(0) saturate(0);
+}
+
+/* 기다리기: 멀리서 찌 쪽으로 천천히 다가옴 */
+.phase-waiting .shadow {
+  top: 347px;
+  left: 229px;
+  opacity: 1;
+  transition-duration: 2500ms;
+}
+
+.phase-waiting .shadowTinted,
+.phase-bite .shadowTinted,
+.phase-reel .shadowTinted {
+  opacity: 0.45;
+}
+
+/* 입질: 찌 아래에서 몸부림 */
+.phase-bite .shadow {
+  top: 465px;
+  left: 222px;
+  width: 90px;
+  opacity: 1;
+  animation: wiggle 0.4s ease-in-out infinite;
+}
+
+/* 끌어올리기: 누른 만큼 위로 올라옴 */
+.phase-reel .shadow {
+  top: 440px;
+  left: 222px;
+  width: 92px;
+  opacity: 1;
+  translate: 0 calc(var(--progress, 0) * -130px);
+}
+
+.phase-reel.holding .shadow {
+  animation: wiggle 0.3s ease-in-out infinite;
+}
+
+/* 입질 "!" */
+.alert {
+  position: absolute;
+  top: 150px;
+  left: 252px;
+  color: var(--color-game-alert);
+  font-size: 60px;
+  font-weight: var(--font-number-weight);
+  line-height: 1;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.phase-bite .alert {
+  opacity: 1;
+  animation: pop 0.6s ease-in-out infinite alternate;
+}
+
+/* ── 알림 알약 ── */
+.waitingPill,
+.bitePill {
+  position: absolute;
+  left: 70px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 220px;
+  margin: 0;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-label-weight);
+}
+
+.waitingPill {
+  top: 280px;
+  height: 44px;
+  background: color-mix(in srgb, var(--color-bg-surface) 90%, transparent);
+  color: var(--color-text-secondary);
+  font-size: var(--font-label-size);
+  line-height: var(--font-label-line);
+  animation:
+    fade-in 400ms ease-out both,
+    breathe 1.6s ease-in-out 400ms infinite;
+}
+
+.bitePill {
+  top: 300px;
+  height: 56px;
+  background: var(--color-game-alert);
+  color: var(--color-text-on-dark);
+  font-size: var(--font-title-size);
+  line-height: var(--font-title-line);
+  animation:
+    fade-in 250ms ease-out both,
+    shake 0.5s ease-in-out 250ms 3;
+}
+
+/* ── 힘겨루기 카드 (끌어올리기) ── */
+.tug {
+  position: absolute;
+  top: 290px;
+  right: var(--spacing-lg);
+  left: var(--spacing-lg);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  animation: fade-in 400ms ease-out both;
+}
+
+.tugHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.tugTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-subtitle-size);
+  font-weight: var(--font-title-weight);
+  line-height: var(--font-subtitle-line);
+}
+
+.tugStrong {
+  color: var(--color-game-alert);
+  font-size: var(--font-caption-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-caption-line);
+}
+
+.track {
+  height: 14px;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-brand);
+  /* 너비는 매 프레임 바뀌므로 transition을 두지 않음 (두면 막대가 실제 값보다 늦게 따라옴) */
+}
+
+.tugCaption {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+/* ── 움직임 ── */
+@keyframes swim-right {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 50px -6px;
+  }
+}
+
+@keyframes swim-left {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -60px 5px;
+  }
+}
+
+@keyframes rod-swing {
+  from {
+    rotate: -55deg;
+  }
+  60% {
+    rotate: 12deg;
+  }
+  to {
+    rotate: 0deg;
+  }
+}
+
+@keyframes line-reveal {
+  from {
+    clip-path: inset(0 53% 80% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes arc-draw {
+  0% {
+    opacity: 1;
+    clip-path: inset(0 100% 100% 0);
+  }
+  50% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes splash {
+  from {
+    opacity: 1;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes bobber-float {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 3px;
+  }
+}
+
+@keyframes reel-in {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: -2deg;
+  }
+}
+
+@keyframes bobber-tug {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 6px;
+  }
+}
+
+@keyframes rod-strain {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  50% {
+    rotate: 1.5deg;
+  }
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    rotate: -6deg;
+  }
+  50% {
+    rotate: 6deg;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: translateY(0) scale(1);
+  }
+  to {
+    transform: translateY(-8px) scale(1.12);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  25% {
+    translate: -6px 0;
+  }
+  75% {
+    translate: 6px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .water *,
+  .waitingPill,
+  .bitePill,
+  .tug {
+    animation: none !important;
+    transition-duration: 1ms !important;
+  }
+
+  .rodThrowing .rodBase {
+    clip-path: none;
+  }
+}

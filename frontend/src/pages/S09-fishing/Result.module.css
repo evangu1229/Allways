@@ -1,0 +1,136 @@
+/* FS-11 결과. 크기는 Figma 360×780 프레임 값(px)입니다. */
+
+.content {
+  position: relative;
+  padding: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+/* 이음이 274 + 뒤 원형 빛 260 */
+.hero {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 274px;
+  margin-top: var(--spacing-md);
+}
+
+.glow {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  translate: -50% 0;
+  animation: glow 3s ease-in-out infinite;
+}
+
+.ieumi {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-number-size);
+  font-weight: var(--font-number-weight);
+  line-height: 1.4;
+  text-align: center;
+}
+
+.card {
+  margin-top: var(--spacing-md);
+  padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-xl);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+.cardTitle {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-label-size);
+  font-weight: var(--font-label-weight);
+  line-height: var(--font-label-line);
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: var(--spacing-md);
+  margin: var(--spacing-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm);
+  min-width: 72px;
+  animation: pop-in 400ms ease-out both;
+}
+
+.item:nth-child(2) {
+  animation-delay: 150ms;
+}
+.item:nth-child(3) {
+  animation-delay: 300ms;
+}
+.item:nth-child(n + 4) {
+  animation-delay: 450ms;
+}
+
+.fish {
+  display: block;
+  width: 64px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.name {
+  color: var(--color-text-secondary);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line);
+}
+
+/* 처음 잡은 물고기 */
+.new {
+  color: var(--color-status-good);
+  font-weight: var(--font-label-weight);
+}
+
+/* 전설 */
+.legend {
+  color: var(--color-text-warning);
+  font-weight: var(--font-label-weight);
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.05;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow,
+  .item {
+    animation: none;
+  }
+}

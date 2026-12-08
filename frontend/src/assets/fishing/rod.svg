@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="161" height="385.332" viewBox="0 0 161 385.332" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rod">
+<path id="Rod_2" d="M2 72L72 2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke="#5B3A29"/>
+<path id="Line" d="M72 2C118.667 22 145.333 66 152 134" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="UnderLine" d="M152 146V376" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.7"/>
+<g id="Bobber">
+<path id="Vector" d="M152 143C156.971 143 161 138.971 161 134C161 129.029 156.971 125 152 125C147.029 125 143 129.029 143 134C143 138.971 147.029 143 152 143Z" fill="#E04848"/>
+<path id="Vector_2" d="M143 134C143 136.387 143.948 138.676 145.636 140.364C147.324 142.052 149.613 143 152 143C154.387 143 156.676 142.052 158.364 140.364C160.052 138.676 161 136.387 161 134H143Z" fill="white"/>
+</g>
+<path id="Hook" d="M152 376C152 382.667 149.667 385.333 145 384" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#DDE3E6"/>
+</g>
+</svg>
