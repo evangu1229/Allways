@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import {
   areWalkRecordsCleared,
   clearWalkRecords,
@@ -160,12 +160,9 @@ function SensorDetails({ sensors, disconnected = false }) {
 }
 
 function DeviceDashboard({ data, state, setScreenState }) {
+  const navigate = useNavigate();
   const disconnected = state === 'S-01c-2';
   const [expanded, setExpanded] = useState(false);
-  const [thinqConnected, setThinqConnected] = useState(
-    () =>
-      window.localStorage.getItem('allways.demo.thinq-connected') === 'true',
-  );
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [recordsCleared, setRecordsCleared] = useState(areWalkRecordsCleared);
 
@@ -196,19 +193,8 @@ function DeviceDashboard({ data, state, setScreenState }) {
           <DeviceCard side="right" device={data.right} />
         </div>
 
-        <DetailRow
-          onClick={() => {
-            const next = !thinqConnected;
-            window.localStorage.setItem(
-              'allways.demo.thinq-connected',
-              String(next),
-            );
-            setThinqConnected(next);
-          }}
-          trailing={thinqConnected ? '연동됨' : undefined}
-          pressed={thinqConnected}
-        >
-          ThinQ {thinqConnected ? '연동 해제' : '연동하기'}
+        <DetailRow onClick={() => navigate(ROUTES.OUTING)}>
+          ThinQ 연동하기
         </DetailRow>
 
         <section

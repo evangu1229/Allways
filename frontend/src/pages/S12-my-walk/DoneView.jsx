@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { getMyWalkSummary } from '../../api/index.js';
+import { getMyWalkSummary, restoreWalkRecords } from '../../api/index.js';
 import { ROUTES } from '../../app/routes.js';
 import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
@@ -66,7 +66,10 @@ function DoneView() {
         <BottomActions>
           <Button
             className={`${styles.confirm} ${revealClass(3)}`}
-            onClick={() => navigate(ROUTES.WALK)}
+            onClick={() => {
+              restoreWalkRecords();
+              navigate(ROUTES.WALK);
+            }}
           >
             확인
           </Button>
