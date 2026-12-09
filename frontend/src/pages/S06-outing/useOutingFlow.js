@@ -14,6 +14,7 @@ const newOutingId = () => crypto.getRandomValues(new Uint32Array(2)).join('-');
 const demoDelays = { approved: 30000, 'quick-return': 1000 };
 const timedTransitions = { approved: 'running', 'quick-return': 'arrived' };
 const previews = {
+  'insole-charging': 'outside',
   default: 'outside', 'pre-arrival': 'new', suggestion: 'deferred', approved: 'approved',
   'arrival-summary': 'arrived', 'arrival-no-action': 'arrived-without-action',
   'ac-off': 'outside', 'ac-scheduled': 'approved', 'ac-cooling': 'arrived',

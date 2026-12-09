@@ -24,7 +24,7 @@ function Devices({ outing, flow }) {
       {devices.map(device => {
         const isAc = !!device.afterArrival;
         const isShoeCare = device.image === 'shoecare.png';
-        const target = device.insole ? 'walk-preview' : isAc ? flow.ac : 'unavailable';
+        const target = device.insole ? 'insole-charging' : isAc ? flow.ac : 'unavailable';
         return <Button variant="ghost" key={device.name} className={isShoeCare ? styles.shoeCareRow : undefined} data-pending={target === 'unavailable'} onClick={() => flow.open(target)}>
           {isShoeCare
             ? <div className={styles.shoeCareImage}><Art file={device.image} width={54} height={60} /></div>

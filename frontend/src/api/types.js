@@ -303,6 +303,13 @@
 export {};
 
 /**
+ * S-06q-01 충전 상세 시연 데이터 (getOuting의 charging).
+ * @typedef {Object} InsoleCharging
+ * @property {boolean} notificationEnabled 충전 완료 알림의 기본값
+ * @property {Array<{side: string, label: string, batteryPercent: number}>} feet 좌우 충전 상태
+ */
+
+/**
  * @typedef {Object} PressureDemo
  * @property {number} cycleMs 양발 시연 한 주기
  * @property {number} stanceMs 한 발의 접지 구간
