@@ -23,9 +23,12 @@ function Devices({ outing, flow }) {
     <div className={styles.devices}>
       {devices.map(device => {
         const isAc = !!device.afterArrival;
+        const isShoeCare = device.image === 'shoecare.png';
         const target = device.insole ? 'walk-preview' : isAc ? flow.ac : 'unavailable';
-        return <Button variant="ghost" key={device.name} data-pending={target === 'unavailable'} onClick={() => flow.open(target)}>
-          <Art file={device.image} width={66} height={62} />
+        return <Button variant="ghost" key={device.name} className={isShoeCare ? styles.shoeCareRow : undefined} data-pending={target === 'unavailable'} onClick={() => flow.open(target)}>
+          {isShoeCare
+            ? <div className={styles.shoeCareImage}><Art file={device.image} width={54} height={60} /></div>
+            : <Art file={device.image} width={66} height={62} />}
           <span><b>{isAc ? '거실 ' : ''}{device.name}</b><small>{device.status}</small></span>
           <small>{target === 'unavailable' ? '준비 중' : '›'}</small>
         </Button>;

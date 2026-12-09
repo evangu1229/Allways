@@ -17,7 +17,7 @@ import useOutingFlow from './useOutingFlow.js';
 import styles from './OutingDefault.module.css';
 
 function DeviceCard({ device, onOpen, onToggle }) {
-  const imageSizes = { 'ac.png': [72, 80, 5], 'purifier.png': [72, 80, 5], 'tv.png': [100, 68, 12], 'oven.png': [96, 70, 10] };
+  const imageSizes = { 'ac.png': [72, 80, 5], 'purifier.png': [72, 80, 5], 'tv.png': [100, 68, 12], 'shoecare.png': [72, 80, 5] };
   const [width, height, top] = imageSizes[device.image];
   return <Card as="li" className={styles.device}>
     <span style={{ position: 'absolute', top }}><Art file={device.image} width={width} height={height} /></span>

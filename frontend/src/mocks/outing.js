@@ -40,6 +40,6 @@ export const outingDefault = {
       afterArrival: { status: '냉방 중 · 25°C' } },
     { name: '공기청정기', status: '공기 좋음', image: 'purifier.png', on: true },
     { name: 'TV', status: '꺼짐', image: 'tv.png', on: false },
-    { name: '오븐', status: '꺼짐', image: 'oven.png', on: false },
+    { name: '슈케어', status: '꺼짐', image: 'shoecare.png', on: false },
   ],
 };
