@@ -129,7 +129,7 @@ function TodayView({ data, experimental = false }) {
         <section className={styles.section}>
           <h2 className={styles.sectionTitle}>측정 기록</h2>
           <p className={styles.measureLead}>
-            깔창이 측정한 발의 눌림과 착지 기록이에요.
+            인솔이 측정한 발의 눌림과 착지 기록이에요.
           </p>
           <Card className={styles.pressureCard}>
             <h3 className={styles.cardTitle}>발에 실린 힘</h3>

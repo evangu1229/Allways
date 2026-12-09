@@ -26,7 +26,7 @@ const DOT_MS = 400; // 점 하나가 더 나타나는 간격
 const DOT_ROUNDS = 3; // 점 . → .. → ... 반복 횟수
 const DOT_STEPS = DOT_ROUNDS * 3; // 점이 바뀌는 횟수
 
-const SIDE_LABEL = { left: '왼발 깔창', right: '오른발 깔창' };
+const SIDE_LABEL = { left: '왼발 인솔', right: '오른발 인솔' };
 const ICON = { connected: connectedIcon, searching: searchingIcon };
 
 // 점 1~3개를 DOT_ROUNDS번 반복하고, 마지막 점 세 개를 보여 준 뒤 onDone(side)를 부릅니다.
@@ -122,9 +122,9 @@ function ConnectView() {
       ) : (
         <>
           <div className={`${styles.heading} ${styles.fadeIn}`}>
-            <h1 className={styles.title}>깔창을 연결해 주세요</h1>
+            <h1 className={styles.title}>인솔을 연결해 주세요</h1>
             <p className={styles.body}>
-              깔창 전원을 켜고, 휴대폰 블루투스를
+              인솔 전원을 켜고, 휴대폰 블루투스를
               <br />켠 다음 아래 버튼을 눌러 주세요.
             </p>
           </div>
