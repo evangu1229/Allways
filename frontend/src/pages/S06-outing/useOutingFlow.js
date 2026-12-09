@@ -77,6 +77,8 @@ export default function useOutingFlow(outing) {
   const notificationTime = elapsedMinutes ? `${elapsedMinutes}분 전` : '방금 전';
   const minutesToArrival = arrivalAt ? Math.min(outing.suggestion.minutesToArrival, Math.max(0, Math.ceil((arrivalAt - clock) / 60000))) : outing.suggestion.minutesToArrival;
   const running = offer === 'running' || offer === 'quick-return';
+  const powerRevealKey = offer === 'quick-return' && outingId
+    ? `allways.outing.power-revealed.${outingId}` : null;
   const hasNotification = !['outside', 'suppressed', 'arrived-suppressed'].includes(offer);
   const storedRead = outingId && sessionStorage.getItem(readKey(outingId));
   const unread = hasNotification && (storedRead == null ? ['new', 'deferred'].includes(offer) : storedRead === 'false');
@@ -263,7 +265,7 @@ export default function useOutingFlow(outing) {
   function executeCooling() { if (offer === 'approved') showState('pre-arrival', 'running'); }
   function beginReturn() { showState('pre-arrival', nextReturnOffer()); }
 
-  return { state, offer, home, ac, notificationTime, minutesToArrival, devices, togglePower, routines, parent, running, showState, open, back,
+  return { state, offer, home, ac, notificationTime, minutesToArrival, devices, togglePower, routines, parent, running, powerRevealKey, showState, open, back,
     beginReturn, optOut, suggestionsEnabled, setSuggestionsEnabled, executeCooling, finishDemo, restartDemo, hasNotification,
     inbox, unread, openInbox, markRead, openNotificationAction,
     unreadOnly: Boolean(location.state?.unreadOnly), setUnreadOnly };

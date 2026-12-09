@@ -149,4 +149,10 @@
 }
 
 /* 메뉴 > 알림 설정: 설정 줄(SettingsRow)이 자기 여백을 가지므로 카드 여백은 없앱니다. */
-.page .notificationCard { padding: 0; overflow: hidden; word-break: keep-all; }
+.page .notificationCard {
+  --color-bg-brand: var(--teal);
+  --toggle-transition-duration: 220ms;
+  padding: 0;
+  overflow: hidden;
+  word-break: keep-all;
+}
