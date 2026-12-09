@@ -7,6 +7,11 @@ export function clearWalkRecords() {
   window.localStorage.setItem(CLEARED_KEY, 'true');
 }
 
+// 새 걸음 만들기를 완료하면 시연 걸음 기록을 다시 제공합니다.
+export function restoreWalkRecords() {
+  window.localStorage.removeItem(CLEARED_KEY);
+}
+
 export function areWalkRecordsCleared() {
   return window.localStorage.getItem(CLEARED_KEY) === 'true';
 }
