@@ -14,6 +14,7 @@ import OutingApproved from './OutingApproved.jsx';
 import DemoRestartButton from './DemoRestartButton.jsx';
 import ArrivalNotification from './ArrivalNotification.jsx';
 import useOutingFlow from './useOutingFlow.js';
+import InsoleCharging from './InsoleCharging.jsx';
 import styles from './OutingDefault.module.css';
 
 function DeviceCard({ device, onOpen, onToggle }) {
@@ -148,6 +149,12 @@ export default function OutingDefault({ outing }) {
   const flow = useOutingFlow(outing);
   const { key: screenKey } = useLocation();
   const [recalledOn, setRecalledOn] = useState(null);
+  if (flow.state === 'insole-charging') {
+    return <InsoleCharging charging={outing.charging} onBack={() => {
+      if (flow.parent === 'devices') flow.back();
+      else flow.open('devices');
+    }} />;
+  }
   if (flow.state === 'walk-preview') return <div className={`${styles.outing} ${styles.walkPreview}`}>
     <ScreenPlaceholder screenId="S-03" screenName="오늘의 걸음" />
     <DemoRestartButton onRestart={flow.restartDemo} />

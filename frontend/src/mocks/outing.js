@@ -1,4 +1,11 @@
 export const outingDefault = {
+  charging: {
+    notificationEnabled: true,
+    feet: [
+      { side: 'left', label: '왼쪽 인솔', batteryPercent: 82 },
+      { side: 'right', label: '오른쪽 인솔', batteryPercent: 79 },
+    ],
+  },
   insoleName: '스마트 인솔',
   notification: {
     source: '스마트 인솔 · 맞춤 제안', title: '곧 집에 도착하시네요.',
