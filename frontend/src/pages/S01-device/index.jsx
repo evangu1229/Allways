@@ -46,7 +46,7 @@ function DeviceCard({ side, device }) {
   }[device.status];
 
   return (
-    <Card className={styles.deviceCard} aria-label={`${label} 깔창`}>
+    <Card className={styles.deviceCard} aria-label={`${label} 인솔`}>
       <h2 className={styles.footLabel}>{label}</h2>
       <p className={styles.batteryValue}>
         {device.batteryPercent === null ? '—' : `${device.batteryPercent}%`}

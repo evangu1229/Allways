@@ -124,7 +124,7 @@ function StandView({ stand: standId }) {
         <div
           className={styles.insoles}
           role="img"
-          aria-label={`깔창에서 눌려야 하는 곳: ${stand.area}`}
+          aria-label={`인솔에서 눌려야 하는 곳: ${stand.area}`}
         >
           <InsoleMap state="none" showLabels={false} className={styles.map} />
           <InsoleMap
