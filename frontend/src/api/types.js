@@ -303,6 +303,13 @@
 export {};
 
 /**
+ * @typedef {Object} PressureDemo
+ * @property {number} cycleMs 양발 시연 한 주기
+ * @property {number} stanceMs 한 발의 접지 구간
+ * @property {Array<[number, number, number]>} frames 뒤꿈치, 바깥 앞발, 안쪽 앞발의 상대 강도
+ */
+
+/**
  * 드럼 곡. 음원/정해진 박자가 없으면 1분 랜덤 박자로 대체합니다.
  * @typedef {Object} DrumSong
  * @property {string} id
