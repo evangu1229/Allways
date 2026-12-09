@@ -10,6 +10,7 @@ import { PAUSE_STEPS } from './pauseSteps.js';
 import PrepareView from './PrepareView.jsx';
 import StandView from './StandView.jsx';
 import StartView from './StartView.jsx';
+import { useLeaveMyWalk } from './useLeaveMyWalk.js';
 import WalkView from './WalkView.jsx';
 
 // 시연용: 단계 화면(S-12-1~4)에서 D 키를 누르면 연결이 끊긴 것으로 보고 S-12-6을 띄웁니다.
@@ -33,8 +34,9 @@ function MyWalkPage() {
   const state = useScreenState();
   const [searchParams] = useSearchParams();
   useDisconnectKey(state);
+  const leave = useLeaveMyWalk(); // 그만두면 들어오기 직전 기기 화면으로
 
-  if (state === 'default') return <StartView />;
+  if (state === 'default') return <StartView onLeave={leave} />;
   if (state === 'prepare') return <PrepareView />;
   // key: 왼발 → 오른발로 넘어갈 때 타이머를 새로 시작
   if (state === 'lift') return <LiftView key="left" side="left" />;
