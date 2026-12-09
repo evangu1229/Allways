@@ -46,7 +46,7 @@ function FootContactCard({ footContact }) {
         })}
       </div>
       <p className={styles.note}>발이 닿으면 해당 깔창을 강조해요.</p>
-      <p className={styles.small}>시연 예시 · 실제 센서 연동 전</p>
+      <p className={styles.small}>실제 센서 연동 전</p>
     </Card>
   );
 }
