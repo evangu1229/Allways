@@ -107,7 +107,14 @@ function ConnectView() {
           motion={motion}
           size={230}
           onChange={(next) => next === 'loading' && setPhase('pairing')}
-          onStand={() => navigate(ROUTES.MY_WALK)}
+          // replace: 연결 전 화면을 방문 기록에서 S-12-0으로 바꿔 둡니다 (뒤로 가기로 연결 전 화면이 다시 뜨지 않게).
+          // returnTo: S-12에서 닫기(X)를 누르면 연결 전 화면 대신 기기 화면으로 돌아갑니다.
+          onStand={() =>
+            navigate(ROUTES.MY_WALK, {
+              replace: true,
+              state: { returnTo: ROUTES.DEVICE },
+            })
+          }
         />
         {/* 다음 화면(S-12-0) 이음이를 미리 불러 둡니다. 넘어갔을 때 비거나 깜빡이지 않게 */}
         {leaving && (

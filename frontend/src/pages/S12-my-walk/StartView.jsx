@@ -35,7 +35,7 @@ const REVEAL_TIMES = [
   ...STEPS.map((_, i) => FIRST_STEP_MS + STEP_GAP_MS * i),
 ];
 
-// onLeave: [그만하기]·닫기(X)를 누르면 부름 (들어오기 직전 기기 화면으로 돌아감)
+// onLeave: 닫기(X)를 누르면 부름 (들어오기 직전 기기 화면으로 돌아감)
 function StartView({ onLeave }) {
   const navigate = useNavigate();
   const [settled, setSettled] = useState(false); // 이음이가 제자리에 섰는지
@@ -80,9 +80,6 @@ function StartView({ onLeave }) {
       <BottomActions>
         <Button onClick={() => navigate(`${ROUTES.MY_WALK}?state=prepare`)}>
           시작하기
-        </Button>
-        <Button variant="ghost" size="medium" onClick={onLeave}>
-          그만하기
         </Button>
       </BottomActions>
     </main>
