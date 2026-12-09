@@ -46,6 +46,19 @@
 .devices button > small { margin-left: auto; margin-right: var(--spacing-sm); }
 .devices span { display: grid; gap: var(--spacing-xs); }
 .devices img { object-position: left center; }
+.devices .shoeCareRow {
+  position: relative;
+  gap: calc(var(--spacing-md) - 1px);
+}
+.shoeCareImage {
+  flex: 0 0 66px;
+  height: 62px;
+}
+.shoeCareImage svg {
+  position: absolute;
+  left: var(--spacing-xs);
+  top: calc(var(--spacing-sm) + 0.5px);
+}
 .page .add { margin-top: 27px; height: 52px; background: var(--soft); color: var(--muted); font-size: var(--font-caption-size); }
 .subheading:has(+ .careIntro) { margin-bottom: calc(var(--spacing-sm) + 1px); }
 .careReport + .groupTitle { margin-top: var(--spacing-lg); }
