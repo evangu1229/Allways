@@ -75,7 +75,7 @@ function ExperimentalCard({ landingAngle, onCollapse }) {
           </figure>
         </div>
         <p className={styles.legend}>착지 ○ ───────── ● 발 떼기</p>
-        <p className={styles.footnote}>센서 3점 기반 근사값 · 시연 예시</p>
+        <p className={styles.footnote}>센서 3점 기반 근사값</p>
 
         <hr className={styles.divider} />
 
