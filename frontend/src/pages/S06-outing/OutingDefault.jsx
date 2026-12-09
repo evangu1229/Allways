@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
 import ScreenPlaceholder from '../../app/ScreenPlaceholder.jsx';
 import { ROUTES } from '../../app/routes.js';
 import { Art, OutingNav, RoutineTiles, Unavailable } from './OutingControls.jsx';
@@ -72,6 +72,7 @@ function NotificationPullArea({ onPull, children }) {
 }
 
 function Home({ outing, flow, state }) {
+  const navigate = useNavigate();
   const { offer, showState } = flow;
   const noAction = state === 'arrival-no-action';
   const cooling = state === 'arrival-summary';
@@ -90,7 +91,7 @@ function Home({ outing, flow, state }) {
       </span>
     </header>
     <Card className={styles.activity}>
-      <Button variant="ghost" className={styles.cardAction} aria-label={outing.insoleName + ' 오늘의 걸음'} onClick={() => flow.open('walk-preview')} />
+      <Button variant="ghost" className={styles.cardAction} aria-label={outing.insoleName + ' 오늘의 걸음'} onClick={() => navigate(ROUTES.WALK)} />
       <h2>{outing.insoleName} <Art file="right.svg" width={13} /></h2>
       <p className={styles.accent}>● 연결됨 · {travelStatus}
         {arrived && <span className={styles.routineStatus} data-inactive={noAction}>
