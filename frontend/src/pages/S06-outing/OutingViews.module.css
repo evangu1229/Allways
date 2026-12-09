@@ -134,3 +134,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .draggableSheet[data-dragging="false"] [role="dialog"] { transition: transform 160ms ease-out; }
 }
+
+/* 메뉴 > 알림 설정: 설정 줄(SettingsRow)이 자기 여백을 가지므로 카드 여백은 없앱니다. */
+.page .notificationCard { padding: 0; overflow: hidden; word-break: keep-all; }

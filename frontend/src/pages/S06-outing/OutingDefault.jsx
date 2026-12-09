@@ -174,7 +174,7 @@ export default function OutingDefault({ outing }) {
   const sheet = screen.startsWith('ac-');
   const underlying = sheet ? flow.parent : screen;
   let content;
-  if (['devices', 'care', 'menu'].includes(underlying)) {
+  if (['devices', 'care', 'menu', 'notification-settings'].includes(underlying)) {
     content = <OutingTabs screen={underlying} outing={outing} flow={flow} />;
   } else if (screen.startsWith('notifications-')) {
     content = <Notifications notification={outing.notification} detail={detail} flow={flow} />;
