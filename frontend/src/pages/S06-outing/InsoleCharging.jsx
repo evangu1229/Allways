@@ -39,7 +39,7 @@ export default function InsoleCharging({ charging, onBack }) {
     <main className={`${view.page} ${styles.screen}`}>
       <PageTitle back={onBack}>스마트 인솔</PageTitle>
       <div className={styles.hero}>
-        <Art file="insole-charger.png" width={1672} height={941} />
+        <Art file="insole-charger-red.png" width={1671} height={941} />
       </div>
       <section className={styles.summary} aria-label="충전 상태 요약">
         <h2>충전 중</h2>
