@@ -7,12 +7,14 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import HeroGradient from '../../components/HeroGradient.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
+import { hasSensorSource, saveMyWalkFromInsole } from '../../sensor/insole.js';
 import { useReveal } from './useReveal.js';
 import styles from './DoneView.module.css';
 
 // 완료 (state=done, Figma 하이파이 UI "S-12-5 완료")
 // 이음이가 방방 뛰는 가운데, 제목 → 요약 박스 → [확인] 버튼이 차례로 나타납니다.
 // [확인]을 누르면 걸음 첫 화면(/walk)으로 갑니다.
+// 깔창이 연결돼 있으면 걸은 기록을 먼저 보내 내 걸음을 저장하고(API-10), 저장된 값으로 요약을 보여 줍니다.
 
 const TITLE_MS = 300;
 const CARD_MS = 900;
@@ -25,9 +27,18 @@ function DoneView() {
 
   useEffect(() => {
     let alive = true;
-    getMyWalkSummary().then((data) => {
-      if (alive) setSummary(data);
-    });
+    const saving = hasSensorSource()
+      ? saveMyWalkFromInsole().catch((error) => {
+          // 저장하지 못하면(걸음 부족 · 서버 오류) 이전 요약을 보여 줍니다. 안내 화면은 Figma에 없음 [확인 필요]
+          if (import.meta.env.DEV)
+            console.warn('[S-12] 내 걸음을 저장하지 못했어요', error);
+        })
+      : Promise.resolve();
+    saving
+      .then(() => getMyWalkSummary())
+      .then((data) => {
+        if (alive) setSummary(data);
+      });
     return () => {
       alive = false;
     };

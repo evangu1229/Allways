@@ -14,6 +14,8 @@ import InsoleIndicator from '../../components/InsoleIndicator.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
 import ModalDialog from '../../components/ModalDialog.jsx';
 import { useScreenState } from '../../hooks/useScreenState.js';
+import { disconnectInsole, hasSensorSource } from '../../sensor/insole.js';
+import { useInsole } from '../../sensor/useInsole.js';
 import ConnectView from './ConnectView.jsx';
 import styles from './DevicePage.module.css';
 
@@ -159,8 +161,33 @@ function SensorDetails({ sensors, disconnected = false }) {
   );
 }
 
-function DeviceDashboard({ data, state, setScreenState }) {
+// 센서가 연결돼 있으면(지금은 데모 재생) 기록 상태 · 수신 속도 · 마지막 수신 시각을 실제 값으로 바꿉니다.
+// 배터리는 아직 받는 값이 없어 api/ 값을 그대로 씁니다. [확인 필요]
+function withLiveInsole(data, insole) {
+  const side = (key) => {
+    const live = insole.sides[key];
+    return {
+      ...data[key],
+      status: live.connected ? 'recording' : 'waiting',
+      received: live.hz ? `수신 ${live.hz}Hz` : '수신 —',
+    };
+  };
+  const last = [insole.sides.left.lastAt, insole.sides.right.lastAt].filter(Boolean).sort().at(-1);
+  return {
+    ...data,
+    left: side('left'),
+    right: side('right'),
+    lastReceivedAt: last
+      ? new Date(last).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false })
+      : data.lastReceivedAt,
+  };
+}
+
+function DeviceDashboard({ data: apiData, state, setScreenState }) {
   const disconnected = state === 'S-01c-2';
+  const insole = useInsole();
+  const live = !disconnected && hasSensorSource() && insole.connection === 'connected';
+  const data = live ? withLiveInsole(apiData, insole) : apiData;
   const [expanded, setExpanded] = useState(false);
   const [thinqConnected, setThinqConnected] = useState(
     () =>
@@ -173,6 +200,7 @@ function DeviceDashboard({ data, state, setScreenState }) {
     setScreenState('S-01c-1');
   };
   const disconnect = () => {
+    if (hasSensorSource()) disconnectInsole();
     setScreenState('S-01c-2');
   };
 
@@ -268,10 +296,16 @@ function DeviceDashboard({ data, state, setScreenState }) {
         title="내 기록을 모두 지울까요?"
         description={'기록과 평소 걸음 기준이\n모두 지워지고 되돌릴 수 없어요'}
         confirmLabel="지우기"
-        onConfirm={() => {
-          clearWalkRecords();
-          setRecordsCleared(true);
+        onConfirm={async () => {
           setDeleteOpen(false);
+          try {
+            await clearWalkRecords();
+            setRecordsCleared(true);
+          } catch (error) {
+            // 서버에서 지우지 못하면 [내 기록 지우기]를 그대로 두어 다시 누를 수 있게 합니다.
+            if (import.meta.env.DEV)
+              console.warn('[S-01] 내 기록을 지우지 못했어요', error);
+          }
         }}
         onCancel={() => setDeleteOpen(false)}
       />

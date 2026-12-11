@@ -3,6 +3,10 @@ import { useSearchParams } from 'react-router';
 import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
+import {
+  endCalibrationCapture,
+  startCalibrationCapture,
+} from '../../sensor/insole.js';
 import CountdownRing from './CountdownRing.jsx';
 import StepBar from './StepBar.jsx';
 import { STEP_MOTION, nextStateOf } from './steps.js';
@@ -16,6 +20,7 @@ import styles from './HoldStep.module.css';
 //    시간이 지나면 이음이가 발을 내리고(들어 올리기 영상을 거꾸로), 다음 버튼이 켜집니다.
 //    두 발 서기: 이음이가 두 발을 땅에 둔 채 끄덕이는 동안 타이머가 돌고, 시간이 지나면 다음 버튼이 켜집니다.
 // 실제 자세 감지는 이번 범위가 아니라서 시간이 지나면 다음으로 넘어갈 수 있게 합니다.
+// 깔창이 연결돼 있으면 타이머가 도는 동안의 측정값을 보정값(발 듦 · 두 발로 서기)으로 모읍니다.
 // step: CalibrationStep (제목·버튼 글자·유지 시간)
 
 // 보정 단계 묶음 (첫 화면 단계 안내와 같음): 1 발 들기 · 2 두 발 서기 · 3 센서 반응 확인
@@ -57,6 +62,16 @@ function HoldStep({ step }) {
   }, [running, remaining]);
 
   const done = remaining <= 0;
+
+  // 센서가 있으면 타이머가 도는 동안 측정값을 모아 보정값으로 씁니다 (sensor/insole.js)
+  useEffect(() => {
+    if (!running) return undefined;
+    startCalibrationCapture(step.id);
+    return undefined;
+  }, [running, step.id]);
+  useEffect(() => {
+    if (done) endCalibrationCapture(step.id);
+  }, [done, step.id]);
 
   return (
     <main className={styles.screen}>

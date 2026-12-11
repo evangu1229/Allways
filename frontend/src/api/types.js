@@ -44,7 +44,7 @@
  * 평소와 비교한 문장
  * @typedef {Object} WalkComparison
  * @property {string} message 비교 문장. 예: "오늘은 평소 이맘때보다 많이 걸었어요"
- * @property {string} baselineDate 비교 기준이 된 날 (YYYY-MM-DD). 화면에서 "11월 28일 평소 걸음과 비교했어요"로 보여줍니다
+ * @property {string} baselineDate 비교 기준이 된 날 (YYYY-MM-DD). 서버 모드에서는 3일 평소의 첫날. 화면에서 "11월 28일 평소 걸음과 비교했어요"로 보여줍니다
  */
 
 /**
@@ -326,4 +326,76 @@ export {};
  * @property {number} tempoChangeMs
  * @property {number} tempoStep
  * @property {DrumSong[]} songs
+ */
+
+// ---------------------------------------------------------------- 서버 업로드 (API-07)
+// 브라우저가 판정한 걸음·이벤트를 1분마다 서버로 보낼 때 쓰는 형식입니다. 원시값(frames)은 넣지 않습니다.
+// 서버 이름은 snake_case로 바꿔 보냅니다 (docs/gom991002/05_백엔드_API_1차.md API-07).
+
+/**
+ * 걸음 1회 (step_records 한 행, 대응표 4절)
+ * @typedef {Object} StepRecord
+ * @property {'left'|'right'} side
+ * @property {number} stepNo 발별 걸음 번호. 같은 연결 안에서 겹치지 않아야 합니다
+ * @property {string} contactAt 닿은 시각 (ISO 8601, 시간대 포함)
+ * @property {number} contactAtMs 연결 시작부터 ms (CSV 대조용)
+ * @property {number} [stanceSec]
+ * @property {number} [swingSec]
+ * @property {number} [cycleSec]
+ * @property {'heel'|'forefoot'|'unclear'} [strikeType]
+ * @property {number} [innerOuterRatio]
+ * @property {number} [impactPeakG]
+ * @property {number} [pressureForefootInner] 1~5
+ * @property {number} [pressureForefootOuter] 1~5
+ * @property {number} [pressureHeel] 1~5
+ * @property {boolean} valid
+ * @property {'flat-walk'|'slow-walk'|'stairs-up'|'stairs-down'|'standing'|'sitting'|'shake-drop'|'other'} [label]
+ * @property {string} [detector] 기본 'rule'
+ */
+
+/**
+ * 상태 변화 1회 (events 한 행). detail 안쪽은 서버 형식(snake_case) 그대로 씁니다 (DB 설계 v3 5절).
+ * @typedef {Object} WalkEvent
+ * @property {string} eventId 브라우저가 만든 UUID
+ * @property {string} occurredAt ISO 8601
+ * @property {number} [tMs]
+ * @property {string} type 'gap', 'reconnect', 'game_input' 등 13종
+ * @property {Object} [detail]
+ * @property {string} [note]
+ */
+
+/**
+ * 연결 1회 (sessions 한 행)
+ * @typedef {Object} SyncSession
+ * @property {string} sessionId 연결할 때 브라우저가 만든 UUID
+ * @property {string} startedAt ISO 8601
+ * @property {string} [endedAt]
+ * @property {string} [calibrationId]
+ * @property {string} [fwVersion]
+ * @property {string} [dashboardVersion]
+ * @property {string} [packetFormat]
+ * @property {number} [sampleRateHz] 기본 50
+ * @property {number[]} [rDivider]
+ */
+
+/**
+ * 서버로 보낼 묶음 하나. buildSyncBatches()가 만들고, 실패하면 같은 묶음을 그대로 다시 보냅니다.
+ * @typedef {Object} SyncBatch
+ * @property {string} batchId
+ * @property {'auto'|'sync-button'} trigger
+ * @property {SyncSession} session
+ * @property {StepRecord[]} steps 최대 1,000개
+ * @property {WalkEvent[]} events 최대 200개
+ * @property {number} [disconnectedSec]
+ */
+
+/**
+ * 묶음 저장 결과
+ * @typedef {Object} SyncResult
+ * @property {string} batchId
+ * @property {boolean} duplicate 이미 받은 묶음이면 true
+ * @property {number} stepsSaved
+ * @property {number} stepsSkipped 이미 저장돼 있던 걸음
+ * @property {number} eventsSaved
+ * @property {number} eventsSkipped
  */

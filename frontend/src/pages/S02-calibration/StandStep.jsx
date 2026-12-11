@@ -5,6 +5,7 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
+import { finishCalibration } from '../../sensor/insole.js';
 import StepBar from './StepBar.jsx';
 import { CHECK_STEPS, STEP_INSOLE, STEP_MOTION, nextStateOf } from './steps.js';
 import { useReveal } from './useReveal.js';
@@ -72,6 +73,11 @@ function StandStep({ step }) {
     const timer = setTimeout(() => setPassed(true), step.holdSec * 1000);
     return () => clearTimeout(timer);
   }, [checking, step.holdSec]);
+
+  // 마지막 확인(바깥쪽)을 통과하면 보정값을 저장하고 새 보정으로 판정을 이어갑니다 (깔창이 연결돼 있을 때만)
+  useEffect(() => {
+    if (passed && order === CHECK_STEPS.length - 1) finishCalibration('calibration');
+  }, [passed, order]);
 
   // 목록의 상태: 앞 동작은 통과, 지금 동작은 확인 중 → 통과, 뒤 동작은 확인 전
   const statusOf = (index) => {

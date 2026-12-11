@@ -6,6 +6,7 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
 import InsoleMap from '../../components/InsoleMap.jsx';
+import { finishCalibration } from '../../sensor/insole.js';
 import StepHeader from './StepHeader.jsx';
 import { useReveal } from './useReveal.js';
 import styles from './StandView.module.css';
@@ -90,6 +91,12 @@ function StandView({ stand: standId }) {
     const timer = setTimeout(() => setPassed(true), CHECK_SECONDS * 1000);
     return () => clearTimeout(timer);
   }, [checking]);
+
+  // 마지막 확인(바깥쪽)을 통과하면 보정값을 저장하고 새 보정으로 판정을 이어갑니다 (깔창이 연결돼 있을 때만).
+  // S-12에는 '두 발로 가만히 서기' 단계가 없어서, 실제 깔창에서는 서기 값을 따로 받아야 합니다. [확인 필요]
+  useEffect(() => {
+    if (passed && order === STANDS.length - 1) finishCalibration('my-walk');
+  }, [passed, order]);
 
   // 목록의 상태: 앞 동작은 통과, 지금 동작은 확인 중 → 통과, 뒤 동작은 확인 전
   const statusOf = (index) => {

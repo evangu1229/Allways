@@ -12,8 +12,16 @@ export {
   getCalibrationOverview,
   getCalibrationResult,
   getCalibrationSteps,
+  getLatestCalibration,
+  saveCalibration,
 } from './calibration.js';
-export { getMyWalkPrepareChecks, getMyWalkSummary } from './myWalk.js';
+export {
+  getCurrentMyWalk,
+  getMyWalkPrepareChecks,
+  getMyWalkSummary,
+  saveMyWalk,
+} from './myWalk.js';
+export { getDashboardConfig } from './config.js';
 export { getNavBadges } from './nav.js';
 export {
   getChangeDetail,
@@ -22,3 +30,12 @@ export {
   getOlderCompareDays,
 } from './change.js';
 export { getFamilyShare, saveFamilyShareSettings } from './family.js';
+export { buildSyncBatches, sendSyncBatch } from './sync.js';
+export {
+  clearSyncQueue,
+  enqueueSync,
+  flushSyncQueue,
+  getFailedSyncBatches,
+  getSyncQueueStatus,
+  subscribeSyncQueue,
+} from './syncQueue.js';

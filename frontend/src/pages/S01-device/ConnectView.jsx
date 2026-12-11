@@ -9,6 +9,8 @@ import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
 import IeumiSwitch from '../../components/IeumiSwitch.jsx';
+import { connectInsole, hasSensorSource } from '../../sensor/insole.js';
+import { useInsole } from '../../sensor/useInsole.js';
 import styles from './ConnectView.module.css';
 
 // 연결 전 (state=S-01c-1, Figma 프로토타입 "S-01c")
@@ -18,7 +20,8 @@ import styles from './ConnectView.module.css';
 //    찾는 중인 깔창은 "찾는 중" 뒤의 점이 하나씩 나타나기를 3번 반복한 뒤 연결됨으로 바뀜
 // 3) 양발 연결됨: 이음이가 다시 춤추고 [양발 연결하기]가 버건디로 켜짐
 // 4) 누르면 이음이만 남기고 나머지가 사라지고, 이음이가 춤을 마치고 서면 S-12-0으로
-// 실제 블루투스 연결은 이번 범위가 아니라서 시간이 지나면 연결된 것으로 보여 줍니다.
+// 센서가 없으면(VITE_SENSOR_SOURCE 없음) 시간이 지나면 연결된 것으로 보여 줍니다.
+// 센서가 있으면(지금은 데모 재생) 찾기 단계에서 연결을 시작하고, 측정값이 들어온 발만 연결됨으로 바꿉니다.
 
 const INTRO_MS = 2000; // 시작 문구를 보여 주는 최소 시간 (춤 한 번을 마치면 찾기로 넘어감)
 const ROW_GAP_MS = 600; // 깔창 줄이 하나씩 나타나는 간격
@@ -60,6 +63,8 @@ function ConnectView() {
   const [insoles, setInsoles] = useState([]);
   const [shownRows, setShownRows] = useState(0);
   const [leaving, setLeaving] = useState(false);
+  const insole = useInsole();
+  const sensor = hasSensorSource();
 
   useEffect(() => {
     let alive = true;
@@ -92,8 +97,16 @@ function ConnectView() {
   // 이음이가 춤을 마치고 선 자세가 되면(onStand) 이동합니다.
   const leave = () => setLeaving(true);
 
+  // 점 애니메이션이 끝났고, 센서가 있으면 그 발의 측정값도 들어왔을 때 연결됨
+  const shown = insoles.map((item) => ({
+    ...item,
+    status:
+      item.status === 'connected' && (!sensor || insole.sides[item.side]?.connected)
+        ? 'connected'
+        : 'searching',
+  }));
   const allConnected =
-    insoles.length > 0 && insoles.every((item) => item.status === 'connected');
+    shown.length > 0 && shown.every((item) => item.status === 'connected');
   // 이음이: 시작(인사) → 찾기(로딩 중) → 양발 연결(춤) → 떠날 때 선 자세로 멈춤
   let motion = 'greet';
   if (leaving) motion = null;
@@ -106,7 +119,11 @@ function ConnectView() {
         <IeumiSwitch
           motion={motion}
           size={230}
-          onChange={(next) => next === 'loading' && setPhase('pairing')}
+          onChange={(next) => {
+            if (next !== 'loading') return;
+            setPhase('pairing');
+            if (sensor) connectInsole();
+          }}
           onStand={() => navigate(ROUTES.MY_WALK)}
         />
         {/* 다음 화면(S-12-0) 이음이를 미리 불러 둡니다. 넘어갔을 때 비거나 깜빡이지 않게 */}
@@ -131,7 +148,7 @@ function ConnectView() {
 
           <Card className={`${styles.card} ${styles.fadeIn}`}>
             <ul className={styles.list}>
-              {insoles.map(({ side, deviceName, status }, index) => (
+              {shown.map(({ side, deviceName, status }, index) => (
                 <li
                   key={side}
                   className={`${styles.row} ${index < shownRows ? styles.rowShown : ''}`}

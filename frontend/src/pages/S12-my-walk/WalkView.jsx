@@ -5,13 +5,22 @@ import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
 import StepProgress from '../../components/StepProgress.jsx';
+import {
+  hasSensorSource,
+  myWalkCount,
+  startMyWalkCount,
+  stopMyWalkCount,
+} from '../../sensor/insole.js';
+import { useInsole } from '../../sensor/useInsole.js';
 import StepHeader from './StepHeader.jsx';
 import { useReveal } from './useReveal.js';
 import styles from './WalkView.module.css';
 
 // 4단계 걷기 (state=walk, Figma 하이파이 UI "S-12-4 걷기")
 // 들어오면 단계 막대 4번째 칸이 차오르고, 제목 → 이음이(걷는 중) → 진행 막대·안내·버튼이 차례로 나타납니다.
-// 실제 인솔 대신 키보드 ← / → 를 한 번 누를 때마다 한 걸음으로 셉니다. (누르고 있어도 한 번만)
+// 깔창이 연결돼 있으면(sensor/insole.js) 판정한 유효 걸음을 양발 합쳐 셉니다 (2026-12-09 결정: 양발 합계 40걸음,
+// 서버 기준은 발마다 20걸음이라 한쪽이 20걸음이 안 되면 다 걸은 것으로 보지 않습니다).
+// 깔창이 없으면 키보드 ← / → 를 한 번 누를 때마다 한 걸음으로 셉니다. (누르고 있어도 한 번만)
 // 이음이는 키를 누를 때만 걷고(한 번에 0.5초), 누르지 않으면 그 자리에서 멈춰 있습니다.
 // 40걸음(기준선, 기능명세서 REQ-05.1)을 채우면 이음이가 정면으로 서서 윙크하고(하이파이 "07 윙크하기"),
 // 제목은 "잘했어요!"로 바뀌고, [내 걸음 완성]이 켜집니다.
@@ -26,17 +35,25 @@ const STEP_MOVE_MS = 500; // 키 한 번에 이음이가 걷는 시간 (걷는 �
 function WalkView() {
   const navigate = useNavigate();
   const { revealClass, count } = useReveal([TITLE_MS, IEUMI_MS, PROGRESS_MS]);
-  const [steps, setSteps] = useState(0);
-  const [moving, setMoving] = useState(false); // 키를 눌러 이음이가 걷는 중
+  const [keySteps, setKeySteps] = useState(0);
+  const [moving, setMoving] = useState(false); // 키를 눌러(또는 깔창 걸음이 늘어) 이음이가 걷는 중
   const stopTimer = useRef(null);
   const counting = count >= 3;
+  const sensor = hasSensorSource();
+  const insole = useInsole();
+  // 깔창: 이 화면에 들어온 때부터의 유효 걸음을 셉니다
+  useState(() => sensor && startMyWalkCount());
+  const live = sensor && counting ? myWalkCount(insole) : null;
+  const steps = live ? Math.min(live.total, TOTAL_STEPS) : keySteps;
+  // 깔창 걸음이 최근 1.5초 안에 늘었으면 이음이가 걷는 중
+  const walking = live ? insole.walking : moving;
 
   useEffect(() => {
-    if (!counting) return undefined;
+    if (!counting || sensor) return undefined;
     const onKey = (event) => {
       if (event.repeat || !STEP_KEYS.includes(event.key)) return;
       event.preventDefault();
-      setSteps((n) => Math.min(n + 1, TOTAL_STEPS));
+      setKeySteps((n) => Math.min(n + 1, TOTAL_STEPS));
       // 누를 때마다 0.5초 더 걷고, 더 누르지 않으면 멈춤
       setMoving(true);
       clearTimeout(stopTimer.current);
@@ -47,9 +64,11 @@ function WalkView() {
       window.removeEventListener('keydown', onKey);
       clearTimeout(stopTimer.current);
     };
-  }, [counting]);
+  }, [counting, sensor]);
 
-  const done = steps >= TOTAL_STEPS;
+  const done = live
+    ? live.total >= TOTAL_STEPS && Math.min(live.left, live.right) >= TOTAL_STEPS / 2
+    : steps >= TOTAL_STEPS;
 
   return (
     <main className={styles.screen}>
@@ -77,7 +96,7 @@ function WalkView() {
         <Ieumi
           motion="walking"
           size={280}
-          paused={done || !moving}
+          paused={done || !walking}
           className={done ? styles.hidden : undefined}
         />
         <Ieumi
@@ -102,7 +121,10 @@ function WalkView() {
       <Button
         className={`${styles.next} ${revealClass(3)}`}
         disabled={!done}
-        onClick={() => navigate(`${ROUTES.MY_WALK}?state=done`)}
+        onClick={() => {
+          stopMyWalkCount();
+          navigate(`${ROUTES.MY_WALK}?state=done`);
+        }}
       >
         내 걸음 완성
       </Button>

@@ -4,6 +4,10 @@ import { ROUTES } from '../../app/routes.js';
 import BottomActions from '../../components/BottomActions.jsx';
 import Button from '../../components/Button.jsx';
 import Ieumi from '../../components/Ieumi.jsx';
+import {
+  endCalibrationCapture,
+  startCalibrationCapture,
+} from '../../sensor/insole.js';
 import CountdownRing from './CountdownRing.jsx';
 import StepHeader from './StepHeader.jsx';
 import { useReveal } from './useReveal.js';
@@ -17,6 +21,7 @@ import styles from './LiftView.module.css';
 // 이음이 그림은 하이파이 UI 그대로: 마주 보고 따라 하도록 왼발 화면에 "오른발 들어 올리기",
 // 오른발 화면에 "왼발 들어 올리기"를 씁니다.
 // 실제 발 들기 감지는 이번 범위가 아니라서 시간이 지나면 다음으로 넘어갈 수 있게 합니다.
+// 깔창이 연결돼 있으면 타이머가 도는 동안의 측정값을 그 발의 무부하 보정값으로 모읍니다.
 
 const SIDES = {
   left: {
@@ -62,6 +67,16 @@ function LiftView({ side = 'left' }) {
   }, [running, remaining]);
 
   const done = remaining <= 0;
+
+  // 센서가 있으면 타이머가 도는 동안 측정값을 모아 보정값으로 씁니다 (sensor/insole.js)
+  useEffect(() => {
+    if (!running) return undefined;
+    startCalibrationCapture(`lift-${side}`);
+    return undefined;
+  }, [running, side]);
+  useEffect(() => {
+    if (done) endCalibrationCapture(`lift-${side}`);
+  }, [done, side]);
 
   return (
     <main className={styles.screen}>
