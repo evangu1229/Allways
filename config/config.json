@@ -1,0 +1,47 @@
+{
+  "version": "2026-12-09.1",
+  "sensor": {
+    "sample_rate_hz": 50,
+    "r_divider": [3300, 4700, 2200]
+  },
+  "step_detection": {
+    "strike_window_sec": 0.04,
+    "pressure_level_edges": [1, 2, 3, 4]
+  },
+  "connection": {
+    "reconnect_timeout_sec": 20
+  },
+  "sync": {
+    "interval_sec": 60,
+    "max_steps_per_batch": 1000,
+    "max_events_per_batch": 200
+  },
+  "analysis": {
+    "required_steps_per_side": 20
+  },
+  "my_walk": {
+    "steps_per_side": 20
+  },
+  "comparison": {
+    "band_percent": 20,
+    "min_days": 3
+  },
+  "change": {
+    "thresholds": {
+      "contact_asymmetry_percent": { "abs": 5 },
+      "steps_per_minute": { "pct": 8 },
+      "step_interval_variation_percent": { "abs": 2 },
+      "heel_strike_percent": { "abs": 20 }
+    },
+    "observation_asymmetry_min": 5,
+    "comparable_steps_per_side": 40
+  },
+  "usual_trend_min": {
+    "steps_per_minute": { "pct": 8 },
+    "contact_asymmetry_percent": { "abs": 5 },
+    "step_interval_variation_percent": { "abs": 2 },
+    "stance_left_sec": { "pct": 10 },
+    "stance_right_sec": { "pct": 10 },
+    "heel_strike_percent": { "abs": 20 }
+  }
+}
