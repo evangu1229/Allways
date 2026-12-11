@@ -1,0 +1,193 @@
+// ALLWays 스마트 인솔 · Supabase 스키마 v3 (ERD용)
+// 원본은 migrations/0001_init.sql. 이 파일은 dbdiagram.io / VS Code DBML 확장으로 그림을 보기 위한 사본.
+// 값 목록은 DB에서 text + CHECK 이며, 여기서는 note로만 적음.
+
+Project allways_supabase {
+  database_type: 'PostgreSQL'
+  Note: '원시값(frames)은 저장하지 않음 (REQ-07.2). FastAPI만 접근 (DB 접속 문자열).'
+}
+
+Table participants {
+  participant_id text [pk, note: "'P01' 형식"]
+  source text [not null, default: 'real', note: 'real | demo | simulated']
+  research_consent boolean [not null, default: false]
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-01 참여자. 지우면 모든 기록이 함께 지워짐'
+}
+
+Table calibrations {
+  calibration_id uuid [pk]
+  participant_id text [not null]
+  source text [not null]
+  posture text [not null, note: 'standing | seated']
+  context text [not null, note: 'calibration | my-walk | game']
+  checks_passed jsonb
+  calibrated_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-02 보정 1회 (S-02, S-12, 게임 앉은 자세)'
+}
+
+Table calibration_values {
+  calibration_id uuid [not null]
+  side text [not null, note: 'left | right']
+  channel text [not null, note: 'p1_inner | p2_outer | p3_heel']
+  unloaded_raw integer
+  loaded_raw integer
+  indexes {
+    (calibration_id, side, channel) [pk]
+  }
+  Note: 'TBL-03 발·센서별 보정값'
+}
+
+Table sessions {
+  session_id uuid [pk]
+  participant_id text [not null]
+  source text [not null]
+  calibration_id uuid
+  fw_version text
+  dashboard_version text
+  packet_format text
+  sample_rate_hz smallint [not null, default: 50]
+  r_divider "integer[]"
+  started_at timestamptz [not null]
+  ended_at timestamptz
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-04 연결 1회. 출처 열을 한 번만 저장'
+}
+
+Table sync_batches {
+  batch_id uuid [pk, note: '브라우저가 만든 UUID, 중복 방지']
+  participant_id text [not null]
+  source text [not null]
+  session_id uuid
+  trigger text [not null, note: 'auto(1분) | sync-button']
+  covered_from timestamptz
+  covered_to timestamptz
+  step_count integer [not null, default: 0]
+  event_count integer [not null, default: 0]
+  disconnected_sec numeric
+  received_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-05 업로드 1회'
+}
+
+Table step_records {
+  step_id bigint [pk, increment]
+  participant_id text [not null]
+  source text [not null]
+  session_id uuid [not null]
+  batch_id uuid
+  side text [not null, note: 'left | right']
+  step_no integer [not null]
+  contact_at timestamptz [not null]
+  contact_at_ms integer [not null]
+  stance_sec numeric
+  swing_sec numeric
+  cycle_sec numeric
+  strike_type text [note: 'heel | forefoot | unclear']
+  inner_outer_ratio numeric
+  impact_peak_g numeric
+  pressure_forefoot_inner smallint [note: '1~5']
+  pressure_forefoot_outer smallint [note: '1~5']
+  pressure_heel smallint [note: '1~5']
+  valid boolean [not null]
+  label text [note: 'flat-walk | slow-walk | stairs-up | stairs-down | standing | sitting | shake-drop | other']
+  detector text [not null, default: 'rule']
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (session_id, side, step_no) [unique]
+    (participant_id, contact_at)
+  }
+  Note: 'TBL-06 걸음 1회'
+}
+
+Table events {
+  event_id uuid [pk]
+  participant_id text [not null]
+  source text [not null]
+  session_id uuid
+  batch_id uuid
+  occurred_at timestamptz [not null]
+  t_ms integer
+  type text [not null, note: 'label_start | label_end | gap | reconnect | calibration | baseline_set | change_notice | suggestion_shown | suggestion_approved | suggestion_dismissed | share_changed | game_input | location_changed']
+  detail jsonb
+  note text
+  created_at timestamptz [not null, default: `now()`]
+  indexes {
+    (participant_id, type, occurred_at)
+  }
+  Note: 'TBL-07 상태 변화 1회 (변화 안내·외출 제안·게임 입력 포함)'
+}
+
+Table my_walks {
+  my_walk_id uuid [pk]
+  participant_id text [not null]
+  source text [not null]
+  calibration_id uuid
+  name text [not null, default: '내 걸음']
+  stance_left_sec_mean numeric
+  stance_left_sec_sd numeric
+  stance_right_sec_mean numeric
+  stance_right_sec_sd numeric
+  contact_asymmetry_percent_mean numeric
+  contact_asymmetry_percent_sd numeric
+  step_interval_variation_percent numeric
+  steps_per_minute_mean numeric
+  steps_per_minute_sd numeric
+  heel_strike_percent numeric
+  forefoot_strike_percent numeric
+  unclear_strike_percent numeric
+  steps_used_left integer
+  steps_used_right integer
+  shoe_note text
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-08 내 걸음 (이전 것도 남김)'
+}
+
+Table game_results {
+  game_result_id uuid [pk]
+  participant_id text [not null]
+  source text [not null]
+  session_id uuid
+  seated_calibration_id uuid
+  game text [not null, note: 'drum | fishing | cycling']
+  character text
+  latency_ms numeric
+  success_count integer
+  attempt_count integer
+  drum_max_bpm smallint
+  drum_mean_offset_ms numeric
+  fishing_longest_hold_sec numeric
+  detail jsonb
+  ended_at timestamptz [not null]
+  created_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-09 게임 한 판'
+}
+
+Table share_settings {
+  participant_id text [pk]
+  source text [not null]
+  share_steps boolean [not null, default: false]
+  share_walk_days boolean [not null, default: false]
+  share_different_days boolean [not null, default: false]
+  updated_at timestamptz [not null, default: `now()`]
+  Note: 'TBL-10 가족 공유 범위 (목업)'
+}
+
+Ref: participants.participant_id < calibrations.participant_id [delete: cascade]
+Ref: calibrations.calibration_id < calibration_values.calibration_id [delete: cascade]
+Ref: participants.participant_id < sessions.participant_id [delete: cascade]
+Ref: calibrations.calibration_id < sessions.calibration_id [delete: set null]
+Ref: participants.participant_id < sync_batches.participant_id [delete: cascade]
+Ref: sessions.session_id < sync_batches.session_id [delete: cascade]
+Ref: participants.participant_id < step_records.participant_id [delete: cascade]
+Ref: sessions.session_id < step_records.session_id [delete: cascade]
+Ref: sync_batches.batch_id < step_records.batch_id [delete: set null]
+Ref: participants.participant_id < events.participant_id [delete: cascade]
+Ref: sessions.session_id < events.session_id [delete: cascade]
+Ref: sync_batches.batch_id < events.batch_id [delete: set null]
+Ref: participants.participant_id < my_walks.participant_id [delete: cascade]
+Ref: calibrations.calibration_id < my_walks.calibration_id [delete: set null]
+Ref: participants.participant_id < game_results.participant_id [delete: cascade]
+Ref: sessions.session_id < game_results.session_id [delete: set null]
+Ref: calibrations.calibration_id < game_results.seated_calibration_id [delete: set null]
+Ref: participants.participant_id - share_settings.participant_id [delete: cascade]
